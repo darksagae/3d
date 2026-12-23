@@ -4,6 +4,10 @@ Branch: `agent-7`. You work only on this branch and only on the films below. Rea
 
 About 149 minutes of film.
 
+## Your first film: film 49
+
+Wait until `films/49/STATUS.md` says READY TO RENDER.
+
 ## Film 47: The master gland
 
 - Folder: `films/47/`

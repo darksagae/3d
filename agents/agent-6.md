@@ -4,6 +4,10 @@ Branch: `agent-6`. You work only on this branch and only on the films below. Rea
 
 About 130 minutes of film.
 
+## Your first film: film 42
+
+Wait until `films/42/STATUS.md` says READY TO RENDER.
+
 ## Film 41: The swallow
 
 - Folder: `films/41/`

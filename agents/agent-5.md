@@ -4,6 +4,10 @@ Branch: `agent-5`. You work only on this branch and only on the films below. Rea
 
 About 122 minutes of film.
 
+## Your first film: film 39
+
+Wait until `films/39/STATUS.md` says READY TO RENDER.
+
 ## Film 34: One nephron, one drop of urine
 
 - Folder: `films/34/`

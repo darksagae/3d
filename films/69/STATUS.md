@@ -1,3 +1,1 @@
-# Film 69: Malaria
-
-Status: being prepared by the main agent
+Script written, scenes being built by the main agent. NOT ready to render.

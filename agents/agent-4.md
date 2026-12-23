@@ -4,6 +4,10 @@ Branch: `agent-4`. You work only on this branch and only on the films below. Rea
 
 About 152 minutes of film.
 
+## Your first film: film 33
+
+Wait until `films/33/STATUS.md` says READY TO RENDER.
+
 ## Film 29: The immune army
 
 - Folder: `films/29/`

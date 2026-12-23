@@ -4,6 +4,10 @@ Branch: `agent-3`. You work only on this branch and only on the films below. Rea
 
 About 121 minutes of film.
 
+## Your first film: film 22
+
+Wait until `films/22/STATUS.md` says READY TO RENDER.
+
 ## Film 21: Life and death of a cell
 
 - Folder: `films/21/`

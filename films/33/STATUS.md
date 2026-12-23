@@ -1,3 +1,1 @@
-# Film 33: When defence is missing
-
-Status: being prepared by the main agent
+Script written, scenes being built by the main agent. NOT ready to render.

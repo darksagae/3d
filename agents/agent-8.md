@@ -4,6 +4,10 @@ Branch: `agent-8`. You work only on this branch and only on the films below. Rea
 
 About 156 minutes of film.
 
+## Your first film: film 57
+
+Wait until `films/57/STATUS.md` says READY TO RENDER.
+
 ## Film 53: How nerves talk
 
 - Folder: `films/53/`

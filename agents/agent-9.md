@@ -4,6 +4,10 @@ Branch: `agent-9`. You work only on this branch and only on the films below. Rea
 
 About 148 minutes of film.
 
+## Your first film: film 69
+
+Wait until `films/69/STATUS.md` says READY TO RENDER.
+
 ## Film 64: Leprosy
 
 - Folder: `films/64/`
