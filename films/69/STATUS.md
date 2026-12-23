@@ -10,3 +10,4 @@ Agent 9, `jobs.txt`. Voice, labels and final edit: main agent.
   - the mouthpart stops at the skin surface and does not reach the vessel
   - red cells run out at the left edge of the vessel at the end (f0160)
 - net: 121 of 121 pictures, all fine. It does not show the mosq faults.
+- liver: 91 of 91 pictures, all fine.
