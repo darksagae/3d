@@ -39,6 +39,20 @@
 - Finished videos are uploaded to a GitHub release named `film-NN` if your chat can do that. Otherwise send them to the user in your chat.
 - Render in resumable steps: skip frames that already exist, and write to a temporary name first.
 
+## Saving tokens
+
+Rendering costs almost no tokens. Talking, looking at pictures and checking do. All chats on one account share one limit.
+
+1. Render only through `tools/render_bg.sh jobs.txt`. It runs in the background and restarts a crashed job by itself.
+2. While waiting, run only `tools/wait.sh jobs.txt FRAMES_DIR`. It sleeps almost ten minutes and prints one line. Write nothing between checks.
+3. Never print long logs, frame lists or whole files. Use `tail -3` or a count.
+4. Look at one contact sheet of 6 to 8 small pictures, not single full-size frames.
+5. Look again only when a scene is finished or something failed, not after every frame.
+6. Test at small size (360 to 480 pixels, 6 samples) before the full render.
+7. Use the ready scenes and tools before writing new ones.
+8. Use one chat for one film. A long chat costs more for every message, so start a new chat for the next film.
+9. Do not start helper agents inside your chat.
+
 ## Keeping a render alive
 
-A chat's computer can stop when the chat goes quiet. Check on the render regularly, and start it again if it has stopped. Finished frames are kept while that computer keeps its files.
+A chat's computer can stop some minutes after its last reply. So while a render is running, stay in the same turn with `tools/wait.sh`. If the computer stopped, `tools/wait.sh` starts the render again, and finished frames are skipped.
