@@ -1,1 +1,3 @@
-Script written, scenes being built by the main agent. NOT ready to render.
+READY TO RENDER
+
+Agent 6, `jobs.txt`. Voice, labels and final edit: main agent.

@@ -4,9 +4,15 @@ Branch: `agent-8`. You work only on this branch and only on the films below. Rea
 
 About 156 minutes of film.
 
-## Your first film: film 57
+## START HERE: film 57 (READY TO RENDER)
 
-Wait until `films/57/STATUS.md` says READY TO RENDER.
+1. `git checkout agent-8 && git pull origin main`
+2. `tools/render_bg.sh films/57/jobs.txt`
+3. Repeat `tools/wait.sh films/57/jobs.txt films/57/render` until it says OK (728 pictures, about 9 to 14 hours). Write nothing between checks.
+4. After each finished scene folder, pack it, commit and push, so nothing is lost: `python3 tools/pack.py films/57/render/SCENE films/57/frames_packed`
+5. At the end look at one contact sheet per scene, only for black, broken or missing pictures.
+6. Write "RENDERED" in `films/57/STATUS.md`, commit, push `agent-8`, open a pull request to `main`.
+7. If the chat stops, the user types "continue": run step 3 again. Finished pictures are skipped.
 
 ## Film 53: How nerves talk
 

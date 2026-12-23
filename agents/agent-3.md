@@ -4,9 +4,15 @@ Branch: `agent-3`. You work only on this branch and only on the films below. Rea
 
 About 121 minutes of film.
 
-## Your first film: film 22
+## START HERE: film 22 (READY TO RENDER)
 
-Wait until `films/22/STATUS.md` says READY TO RENDER.
+1. `git checkout agent-3 && git pull origin main`
+2. `tools/render_bg.sh films/22/jobs.txt`
+3. Repeat `tools/wait.sh films/22/jobs.txt films/22/render` until it says OK (739 pictures, about 9 to 14 hours). Write nothing between checks.
+4. After each finished scene folder, pack it, commit and push, so nothing is lost: `python3 tools/pack.py films/22/render/SCENE films/22/frames_packed`
+5. At the end look at one contact sheet per scene, only for black, broken or missing pictures.
+6. Write "RENDERED" in `films/22/STATUS.md`, commit, push `agent-3`, open a pull request to `main`.
+7. If the chat stops, the user types "continue": run step 3 again. Finished pictures are skipped.
 
 ## Film 21: Life and death of a cell
 
