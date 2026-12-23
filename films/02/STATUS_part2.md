@@ -6,3 +6,4 @@ RENDERED (agent 2, 412 frames)
 - statin: rendered, 81 frames, OK
 - lipo: rendered, 60 frames, OK
 - art_plaque: rendered, 20 frames, OK
+- art_clot2 (corrected, frames 46 to 138): rendered, 47 frames, OK. The jump is gone and it joins the old frame 44 smoothly.
