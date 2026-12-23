@@ -9,4 +9,4 @@ Agent 9, `jobs.txt`. Voice, labels and final edit: main agent.
   - the red blood meal sticks out under the belly before feeding, and covers the belly at the end
   - the mouthpart stops at the skin surface and does not reach the vessel
   - red cells run out at the left edge of the vessel at the end (f0160)
-  - `net` uses the same scene file, so it may show the same things
+- net: 121 of 121 pictures, all fine. It does not show the mosq faults.
