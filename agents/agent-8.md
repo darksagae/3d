@@ -14,6 +14,13 @@ About 156 minutes of film.
 6. Write "RENDERED" in `films/57/STATUS.md`, commit, push `agent-8`, open a pull request to `main`.
 7. If the chat stops, the user types "continue": run step 3 again. Finished pictures are skipped.
 
+## AFTER the main job is finished: corrected scenes
+
+The scenes `arrive` and `pull` were corrected by the main agent.
+1. `git pull origin main`, then `tools/render_bg.sh films/57/jobs_fix.txt`
+2. `tools/wait.sh films/57/jobs_fix.txt films/57/render/pull2` until OK (132 pictures in all).
+3. Pack each new folder (arrive2, pull2) into `films/57/frames_packed` with `tools/pack.py`, `git rm` the old packs of the same scenes (without the 2) if they are there, commit, push.
+
 ## Film 53: How nerves talk
 
 - Folder: `films/53/`
