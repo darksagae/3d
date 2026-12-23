@@ -4,6 +4,16 @@ Branch: `agent-5`. You work only on this branch and only on the films below. Rea
 
 About 122 minutes of film.
 
+## START HERE: film 39 (READY TO RENDER)
+
+1. `git checkout agent-5 && git pull origin main`
+2. `tools/render_bg.sh films/39/jobs.txt`
+3. Repeat `tools/wait.sh films/39/jobs.txt films/39/render` until it says OK (516 pictures, about 6 to 10 hours). Write nothing between checks.
+4. After each finished scene folder, pack it, commit and push, so nothing is lost: `python3 tools/pack.py films/39/render/SCENE films/39/frames_packed`
+5. At the end look at one contact sheet per scene, only for black, broken or missing pictures.
+6. Write "RENDERED" in `films/39/STATUS.md`, commit, push `agent-5`, open a pull request to `main`.
+7. If the chat stops, the user types "continue": run step 3 again. Finished pictures are skipped.
+
 ## Film 34: One nephron, one drop of urine
 
 - Folder: `films/34/`

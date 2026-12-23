@@ -1,3 +1,3 @@
-# Film 69: Malaria
+READY TO RENDER
 
-Status: being prepared by the main agent
+Agent 9, `jobs.txt`. Voice, labels and final edit: main agent.

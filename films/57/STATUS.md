@@ -1,3 +1,3 @@
-# Film 57: Stroke
+READY TO RENDER
 
-Status: being prepared by the main agent
+Agent 8, `jobs.txt`. Voice, labels and final edit: main agent.

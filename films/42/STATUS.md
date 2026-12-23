@@ -1,3 +1,3 @@
-# Film 42: Acid, ulcer and H. pylori
+READY TO RENDER
 
-Status: being prepared by the main agent
+Agent 6, `jobs.txt`. Voice, labels and final edit: main agent.
