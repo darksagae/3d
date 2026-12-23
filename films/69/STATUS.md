@@ -13,3 +13,4 @@ Agent 9, `jobs.txt`. Voice, labels and final edit: main agent.
 - liver: 91 of 91 pictures, all fine.
 - invade: 71 of 71 pictures, all fine.
 - ring: 101 of 101 pictures, all fine.
+- sticky: 81 of 81 pictures, none black, broken or missing. Seen in the scene itself, not changed: the normal red cells overlap into one tangled clump, and some cut through the infected cells.
