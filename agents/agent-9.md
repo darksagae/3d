@@ -14,6 +14,13 @@ About 148 minutes of film.
 6. Write "RENDERED" in `films/69/STATUS.md`, commit, push `agent-9`, open a pull request to `main`.
 7. If the chat stops, the user types "continue": run step 3 again. Finished pictures are skipped.
 
+## AFTER the main job is finished: one corrected scene
+
+The scene `mosq` was corrected by the main agent after you rendered it.
+1. `git pull origin main`, then `tools/render_bg.sh films/69/jobs_fix.txt`
+2. `tools/wait.sh films/69/jobs_fix.txt films/69/render/mosq2` until OK (106 pictures).
+3. `git rm films/69/frames_packed/mosq_*.tar`, `python3 tools/pack.py films/69/render/mosq2 films/69/frames_packed`, commit, push.
+
 ## Film 64: Leprosy
 
 - Folder: `films/64/`
