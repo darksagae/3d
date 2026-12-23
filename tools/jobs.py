@@ -1,0 +1,14 @@
+"""python3 tools/jobs.py : writes films/NN/jobs.txt for the films in PLAN. (folder, scene, env, frames, step)"""
+import os
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PLAN={'22':[('skin','skin','',121,2),('mast','mast','',121,2),('vessel','vessel','',160,2),('leak','leak','',121,2),('crawl','crawl','',241,2),('eat','eat','',161,2),('net','net','',121,2),('fever','fever','',121,2),('chronic','chronic','',161,2),('gran','gran','',141,2)],
+'33':[('virus','virus','',120,2),('dock','dock','',201,2),('rt','rt','',161,2),('integ','integ','',161,2),('bud','bud','',201,2),('fall','fall','',201,2),('team','team','',120,3),('team_b','team','GONE=b',120,3),('team_t','team','GONE=t',120,3),('team_n','team','GONE=n',120,3),('rt_drug','rt','DRUG=1',121,2),('integ_drug','integ','DRUG=1',151,2),('bud_drug','bud','DRUG=1',161,2),('dock_nor5','dock','DRUG=1',121,2),('rise','fall','DRUG=1',201,2)],
+'39':[('sac','sac','',150,2),('stages','stages','',271,2),('lungs','lungs','MODE=tree',120,2),('cilia','cilia','',40,1),('cilia_smoke','cilia','SMOKE=1',40,1),('sac_block','sac','BLOCK=1',150,2),('lobar','lungs','MODE=lobar',60,2),('broncho','lungs','MODE=broncho',60,2),('inter','lungs','MODE=inter',60,2)],
+'42':[('stomach','stomach','',120,2),('shield','wall','MODE=shield',120,2),('thin','wall','MODE=thin',121,2),('pylori','pylori','',201,2),('pump','pump','',120,2),('pump_drug','pump','DRUG=1',161,2),('ulcer','wall','MODE=ulcer',161,2),('bleed','wall','MODE=bleed',121,2),('perf','wall','MODE=perf',161,2),('heal','wall','MODE=heal',161,2)],
+'49':[('femur','femur','',120,2),('trab','trab','',161,2),('remodel','remodel','',241,2),('rankl','rankl','',161,2),('remodel_drug','remodel','DRUG=1',141,2),('rankl_deno','rankl','MODE=deno',121,2),('pulse','pulse','',161,2)],
+'57':[('turn','brain','MODE=turn',120,2),('neck','brain','MODE=neck',120,2),('below','brain','MODE=below',120,2),('map','brain','MODE=map',81,2),('core','brain','MODE=core',161,2),('sah','brain','MODE=sah',141,2),('slice','slice','',161,2),('arrive','clot','MODE=arrive',111,2),('lyse','clot','MODE=lyse',121,2),('pull','clot','MODE=pull',151,2),('neuron','neuron','',161,2)],
+'69':[('mosq','mosq','',50,1),('mosq','mosq','',161,2),('net','mosq','NET=1',121,1),('liver','liver','',181,2),('invade','invade','',141,2),('ring','ring','',201,2),('sticky','sticky','',161,2),('blood','blood','',120,2),('gut','gut','',201,2)]}
+for n,J in PLAN.items():
+    tot={}; o=[]
+    for d,s,e,c,k in J: fr=list(range(0,c,k)); tot.setdefault(d,set()).update(fr); o.append(f'cd "$(git rev-parse --show-toplevel)" && mkdir -p films/{n}/render/{d} && {e+" " if e else ""}python3 tools/scene.py {n} {s} {",".join(map(str,fr))} films/{n}/render/{d}/f%04d.jpg 24 720 1280')
+    open(f'{R}/films/{n}/jobs.txt','w').write('\n'.join(o)+'\n'); print(n,sum(map(len,tot.values())),'pictures')

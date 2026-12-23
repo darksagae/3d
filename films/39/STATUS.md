@@ -1,3 +1,3 @@
-# Film 39: Pneumonia
+READY TO RENDER
 
-Status: being prepared by the main agent
+Agent 5, `jobs.txt`. Voice, labels and final edit: main agent.

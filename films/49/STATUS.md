@@ -1,3 +1,3 @@
-# Film 49: Living bone
+READY TO RENDER
 
-Status: being prepared by the main agent
+Agent 7, `jobs.txt`. Voice, labels and final edit: main agent.
