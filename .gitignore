@@ -1,0 +1,13 @@
+__pycache__/
+*.tmp*
+frames/
+render/
+real/hf/cut_*.npz
+real/hf/*.npy
+real/pv/*.npy
+real/sim/rbc
+*.wav
+*.mp4
+*.onnx
+*.onnx.json
+notes/

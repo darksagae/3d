@@ -1,0 +1,22 @@
+# narration: (scene, voice, text)
+L=[
+('n','F',"Kato is nine. After a cold morning football match, he wakes up with terrible pain in his legs. To see why, we go inside his smallest blood vessels."),
+('n','F',"A healthy red cell is wider than the capillary it has to pass through. It gets through because it is soft. It folds, squeezes, and springs back."),
+('hb','M',"Each red cell is packed with about two hundred and seventy million haemoglobin molecules."),
+('hb','M',"Here is one, from its real crystal structure. It has two alpha chains and two beta chains."),
+('hb','M',"Each chain holds a haem, and each haem carries one oxygen."),
+('dock','F',"Now look at one spot on the beta chain: position six. Normally this is glutamic acid, which is charged and happy in water."),
+('dock','F',"In sickle cell disease, one letter of the gene changes, and valine sits here instead. Valine is oily. It is now a sticky patch."),
+('dock','M',"When oxygen leaves, a pocket opens on the neighbouring molecule. The valine slots straight into it, and the two molecules lock together."),
+('fibre','M',"Then a third joins, and a fourth. They stack into long strands, and fourteen strands twist together into one stiff fibre."),
+('cell','F',"Inside the cell, those fibres grow, and push the membrane out into a sickle."),
+('cell','F',"Give it oxygen, and the fibres melt. The cell recovers."),
+('cell','F',"But every cycle damages the membrane, until the cell stays sickled for good."),
+('k','M',"Now back to Kato's capillary. Cold, infection, dehydration and acidosis all make sickling more likely."),
+('k','M',"The stiff cells cannot fold. They stick to the vessel wall and jam the narrow part, and more cells pile up behind them."),
+('k','M',"Beyond the blockage, the tissue gets no oxygen. In bone, that is the pain Kato feels: a vaso-occlusive crisis. In babies, it often shows first as swollen, painful hands and feet."),
+('spleen','F',"In the spleen, macrophages swallow the damaged cells. A sickle cell lives only ten to twenty days, instead of about one hundred and twenty. That is the anaemia."),
+('spleen','F',"Over the years, repeated blockage destroys the spleen itself. So these children need penicillin and vaccines, against bacteria like the pneumococcus."),
+('hbf','M',"Hydroxyurea raises fetal haemoglobin, shown here in green. It cannot join the fibre, so the fibres stay short, and fewer cells sickle."),
+('n2','F',"So remember the chain. One changed amino acid makes a sticky molecule. Sticky molecules build stiff fibres. Fibres make a rigid cell, and rigid cells block blood flow."),
+]
