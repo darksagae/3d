@@ -1,3 +1,1 @@
-# Film 2: Atherosclerosis to heart attack
-
-Status: being prepared by the main agent
+Film 2: test pictures made, waiting for approval. NOT ready to render.
