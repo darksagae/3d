@@ -21,6 +21,7 @@ def area3():
 rng=np.random.default_rng(5)
 exec(open(f'{HERE}/scenes/{SC}.py').read())
 if PNG: scn.render.image_settings.file_format='PNG'
+os.makedirs(os.path.dirname(OUT) or '.',exist_ok=True)
 for f in FR:
     p=OUT%f
     if os.path.exists(p): continue

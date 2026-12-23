@@ -13,7 +13,7 @@ for i in range(90):
     t=np.linspace(0,1,14)[:,None]; c=P[0]*(1-t)+P[1]*t+np.sin(np.pi*t)*r_.normal(0,.35,3)*.6; me=kit.tube_mesh(f'fb{i}',c,.016,6); me.materials.clear(); me.materials.append(fb); FB.append((kit.instance('f',me),r_.uniform(40,70)))
 def frame(f):
     ck=float(sm((f-4)/14)); s=dict(H=.92,streak=1,core=1,crack=ck); setart(s); st=float(sm((f-38)/40)); vis=1-st
-    flow((min(f,40)+ (0 if f<40 else 22*(1-math.exp(-(f-40)/22))))/40,s,sp,stop=None if f<62 else 1.2)
+    flow((min(f,40)+ (0 if f<40 else 22*(1-math.exp(-(min(f,100)-40)/22))+(4*math.sin(2*math.pi*(f-100)/40) if f>100 else 0)))/40,s,sp,stop=None if f<62 else 1.2)
     if f>=56:
         for o,*_ in lanes:
             if o.location.x>-1.9+(f-56)*-.012: o.hide_render=True

@@ -4,6 +4,18 @@ Branch: `agent-1`. You work only on this branch and only on the films below. Rea
 
 About 145 minutes of film.
 
+## START HERE: film 2, part 1 (READY TO RENDER)
+
+The heart attack film is shared by agents 1 and 2. You do **part 1 only**.
+
+1. `git checkout agent-1 && git pull origin main`
+2. `tools/render_bg.sh films/02/jobs_part1.txt`
+3. Repeat `tools/wait.sh films/02/jobs_part1.txt films/02/render` until it says OK (431 frames, roughly 6 to 9 hours). Write nothing between checks.
+4. Look at one contact sheet per scene for black, broken or missing frames.
+5. For each folder in `films/02/render/`: `python3 tools/pack.py films/02/render/SCENE films/02/frames_packed`
+6. Write "RENDERED" in `films/02/STATUS_part1.md`, commit, push `agent-1`, open a pull request to `main`.
+7. If the chat stops, the user types "continue": run step 3 again. Finished frames are skipped. After each finished scene, pack it, commit and push, so nothing is lost.
+
 ## Film 2: Atherosclerosis to heart attack
 
 - Folder: `films/02/`

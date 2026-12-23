@@ -11,3 +11,4 @@ real/sim/rbc
 *.onnx
 *.onnx.json
 notes/
+films/*/voice/
