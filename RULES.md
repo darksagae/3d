@@ -58,3 +58,7 @@ Rendering costs almost no tokens. Talking, looking at pictures and checking do. 
 ## Keeping a render alive
 
 A chat's computer can stop some minutes after its last reply. So while a render is running, stay in the same turn with `tools/wait.sh`. If the computer stopped, `tools/wait.sh` starts the render again, and finished frames are skipped.
+
+## Air and blood must never look alike
+- Blood: red discs (biconcave red cells) in plasma, never plain round balls.
+- Air: small pale see-through molecules that move freely and spread out (oxygen = two joined balls), with a soft drifting mist for breath in and breath out. Never the same shape, size or colour as blood cells.

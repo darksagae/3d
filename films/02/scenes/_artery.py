@@ -1,5 +1,5 @@
 # coronary artery opened along its length. state(): plaque height H (0..1), core, crack, clot, spasm
-RL,TI,TM,TA=2.05,.10,.52,.46; NX,NA=300,150; XA,XB=-10,10; A0,A1=-math.pi*.73,math.pi*.60; PH0=A0+.55
+RL,TI,TM,TA=2.05,.10,.32,.40; NX,NA=300,150; XA,XB=-10,10; A0,A1=-math.pi*.73,math.pi*.60; PH0=A0+.55
 xs=np.linspace(XA,XB,NX); an=np.linspace(A0,A1,NA); Xg,Ag=np.meshgrid(xs,an,indexing='ij')
 def plaque(x,a,H,L=3.1,W=1.25): return H*1.95*np.exp(-np.abs(x/L)**2.6)*np.exp(-np.abs(((a-PH0+np.pi)%(2*np.pi)-np.pi)/W)**2.4)
 INT,MED,ADV=(.80,.34,.27),(.55,.10,.09),(.74,.50,.34); CAP,CORE,FOAM=(.86,.62,.50),(.78,.40,.03),(.86,.56,.12)
@@ -20,7 +20,7 @@ def setart(s):
         x=Xc; ri=lum(x,np.full_like(x,a),s); 
         if ck: ri=ri+.55*ck*np.exp(-((x-.35+.16*np.sin(6*a))/(.10+.42*ck))**2)*np.exp(-np.abs((a-A0-.25)/.62)**4)
         ckd=(ck*np.exp(-((x-.35+.16*np.sin(6*a))/(.10+.34*ck))**4)*np.exp(-np.abs((a-A0-.25)/.62)**4)).ravel() if ck else 0.; ro=rO(x,np.full_like(x,a)); r=ri+(ro-ri)*Uc; V=cyl(x,np.full_like(x,a),r); setv(o,V); q=(r).ravel(); X1=x.ravel(); hh=(RL-ri).ravel().clip(0); n=nz(np.column_stack([X1,q]),3.2,7); n2=nz(np.column_stack([X1,q]),7,8)
-        C=np.tile(np.array(INT)*.95,(len(q),1)); t=sm((q-(RL+TI)+.03*n)/.05); C=C*(1-t[:,None])+mix(MED,(.72,.26,.21),np.clip(.5+.45*np.sin(q*42+1.5*n+.4*np.sin(X1*2)),0,1))*t[:,None]; t=sm((q-(RL+TI+TM)+.05*n)/.07); C=C*(1-t[:,None])+mix(ADV,(.90,.78,.62),np.clip(.5+.5*n2,0,1))*t[:,None]
+        C=np.tile(np.array(INT)*.95,(len(q),1)); t=sm((q-(RL+TI)+.03*n)/.05); C=C*(1-t[:,None])+mix(MED,(.72,.26,.21),np.clip(.5+.45*np.sin(q*62+1.5*n+.4*np.sin(X1*2)),0,1))*t[:,None]; t=sm((q-(RL+TI+TM)+.05*n)/.07); C=C*(1-t[:,None])+mix(ADV,(.90,.78,.62),np.clip(.5+.5*n2,0,1))*t[:,None]
         dep=q-ri.ravel(); cap=(.17+.04*n)*(1-ckd)-.12*ckd; ins=np.clip(hh/.5,0,1); fib=(1-ckd)*ins*(q<RL+TI)*sm((hh-dep+.02)/.05*0+1); C=C*(1-fib[:,None])+mix(CAP,(.95,.80,.70),np.clip(.5+.4*np.sin(dep*60+2*n),0,1))*fib[:,None]
         core=s.get('core',1)*sm((dep-cap)/.07)*sm((RL-.05-q)/.08+.4)*sm((hh-.42)/.25); C=C*(1-core[:,None])+mix(CORE,(.95,.72,.22),np.clip(.5+.55*n2,0,1))*core[:,None]; st=s.get('streak',0)*np.exp(-np.abs(X1/3.4)**2.4)*(q<RL+TI)*(1-ins)*(1 if a==A0 else 0); C=C*(1-st[:,None])+np.array(FOAM)*st[:,None]
         setc(o,C.clip(0,1))

@@ -21,8 +21,8 @@ for i in range(150):
 # LDL: round particle with a belt of apoB
 R_=.17; lme=kit.mesh_obj('lme',v3*R_*(1+.03*nz(v3,6,2))[:,None],f3,ld,link=False).data; t=np.linspace(0,2*np.pi*.86,60); belt=np.column_stack([np.cos(t),np.sin(t),.28*np.sin(3*t)]); belt=belt/np.linalg.norm(belt,axis=1)[:,None]*R_*1.03; bme=kit.tube_mesh('bme',belt,.030,8); bme.materials.clear(); bme.materials.append(ap)
 LD=[]
-for i in range(78):
-    y0=r.uniform(-1.6,3.5); z0=r.uniform(.6,2.4); kind=i<44; st=-66+i*4.6+r.uniform(-.8,.8) if kind else 0; LD.append((kit.instance('l',lme),kit.instance('b',bme),y0,z0,st,kind,r.uniform(0,6,3),np.array([r.normal(gapx-1.0,1.5),r.uniform(-1.35,.4),r.uniform(-2.9,-.55)]),r.uniform(-5,5)))
+for i in range(52):
+    y0=r.uniform(-1.6,3.5); z0=r.uniform(.6,2.4); kind=i<26; st=-66+i*8.4 if kind else 0; LD.append((kit.instance('l',lme),kit.instance('b',bme),y0,z0,st,kind,r.uniform(0,6,3),np.array([r.normal(gapx-1.0,1.5),r.uniform(-1.35,.4),r.uniform(-2.9,-.55)]),r.uniform(-5,5)))
 # macrophage, front cut away
 def mshape(P): d=P/np.linalg.norm(P,axis=1)[:,None]; return 1+.085*nz(d,3.2,5)+.05*nz(d,8,6)+.42*np.exp(-((d-np.array([.72,-.1,.69]))**2).sum(1)/.05)+.30*np.exp(-((d-np.array([.97,-.1,.1]))**2).sum(1)/.03)
 V=v5*mshape(v5)[:,None]*MR; k=V[:,1]>-.42; mask=k[f5].all(1); V2=V.copy(); kit.mesh_obj('mac',V2+MC,f5[mask],mc)
@@ -49,7 +49,7 @@ def frame(f):
     for a,b,y0,z0,st,kind,rt,dst,x0 in LD:
         u=(f-st)/70.
         if kind:
-            K=np.array([[gapx-4.5,y0*.3-.4,z0],[gapx-1.4,-.9,.75],[gapx-.03,-1.25,.30],[gapx-.01,-1.25,-.15],[gapx-.1,-1.2,-.55],dst]); q=np.clip(u,0,1)*5; i=min(int(q),4); fr=q-i; p=K[i]*(1-fr)+K[i+1]*fr; hid=u<0
+            K=np.array([[gapx-4.5,y0*.3-.4,z0],[gapx-1.4,-.9,.75],[gapx-.03,-1.25,.30],[gapx-.01,-1.25,-.15],[gapx-.1,-1.2,-.55],dst]); sl=np.r_[0,np.cumsum(np.linalg.norm(np.diff(K,axis=0),axis=1))]; q=float(np.clip(u,0,1))*sl[-1]; i=min(int(np.searchsorted(sl,q,'right'))-1,4); fr=(q-sl[i])/(sl[i+1]-sl[i]); p=K[i]*(1-fr)+K[i+1]*fr; hid=u<0
             if u>1: p=dst+(MC+np.array([1.15,-.3,.5])-dst)*float(sm((u-1.15)/.9)); hid=u>2.0
         else: p=np.array([(x0+f*.055+6)%12-6,y0,z0]); hid=False
         for o in (a,b): o.hide_render=hid; o.location=tuple(p); o.rotation_euler=tuple(rt+f*.03)
