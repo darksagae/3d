@@ -18,26 +18,28 @@
 - One continuous journey: person, organ, cell, molecule. No sudden jumps.
 - Only short name labels on screen. Subtitles go in a separate .srt file.
 
-## Steps for one film
+## Who does which part
 
-1. Read every PDF listed for the film, line by line. Write each fact in `films/NN/checklist.md`.
-2. Write the script in `films/NN/say.py` (plain English, one patient or one traveller).
-3. Build the scenes. Render test pictures at small size.
-4. **STOP. Show the test pictures and wait for approval.** No long render before that.
-5. Render. Loops (such as a heartbeat) are rendered once and reused.
-6. Make the voice and edit. Copy `real/hf/tts.py` and `real/hf/comp.py` as the starting point.
-7. Check, then write the results in `films/NN/STATUS.md`:
-   - every checklist fact is in the film
-   - every pointer lands on its part in every frame (`real/anch.py` shows how)
-   - every medical word has the right sounds (piper `phonemize`)
-   - no label touches the edge, and no text is cut off
-   - picture and sound have the same length
+**The main agent** reads the PDFs, writes the script, builds every scene, tests it on small pictures, gets the user's approval, and pushes `films/NN/` with a `jobs.txt`. Later it adds the voice, labels, checks and final edit.
+
+**Agents 1 to 9 only execute.** They do not write scripts, design scenes or change the look.
+
+A film is ready for you only when `films/NN/STATUS.md` says **READY TO RENDER**. If none of your films is ready, say so in one line and stop.
+
+## Steps for agents 1 to 9
+
+1. `git pull origin main` into your branch. Find your first film marked READY TO RENDER.
+2. `tools/render_bg.sh films/NN/jobs.txt`
+3. `tools/wait.sh films/NN/jobs.txt films/NN/render` and repeat until it says OK.
+4. Look at one contact sheet per scene. Check only for black, broken or missing frames. If something is wrong, write it in `STATUS.md` and stop. Do not redesign it.
+5. `python3 tools/pack.py films/NN/render/SCENE films/NN/frames_packed` for each scene.
+6. Set `STATUS.md` to **RENDERED**, commit, push your branch, and open a pull request to `main`.
+7. Reply to the user in one short sentence.
 
 ## Files and size
 
-- Rendered frames and videos never go into git. GitHub refuses files over 100 MB.
-- Finished videos are uploaded to a GitHub release named `film-NN` if your chat can do that. Otherwise send them to the user in your chat.
-- Render in resumable steps: skip frames that already exist, and write to a temporary name first.
+- Raw frames (`render/`) and videos never go into git. Only the packed parts do, each under 45 MB.
+- Every job can be continued: frames that exist are skipped, and each frame is written under a temporary name first.
 
 ## Saving tokens
 

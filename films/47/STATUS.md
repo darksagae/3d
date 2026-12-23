@@ -1,3 +1,3 @@
 # Film 47: The master gland
 
-Status: not started
+Status: being prepared by the main agent

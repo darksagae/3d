@@ -1,6 +1,6 @@
 # Agent 7: Hormones, reproduction and sexual infections
 
-Branch: `agent-7`. You work only on this branch and only on the films below. Read `RULES.md` first.
+Branch: `agent-7`. You work only on this branch and only on the films below. Read `RULES.md` first. You only render films whose `STATUS.md` says READY TO RENDER.
 
 About 149 minutes of film.
 

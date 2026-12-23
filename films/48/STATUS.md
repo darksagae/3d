@@ -1,3 +1,3 @@
 # Film 48: The thyroid
 
-Status: not started
+Status: being prepared by the main agent

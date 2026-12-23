@@ -1,3 +1,3 @@
 # Film 17: The clot that travels
 
-Status: not started
+Status: being prepared by the main agent

@@ -4,8 +4,8 @@
 
 ## Who does what
 
-The main agent owns the `main` branch: the shared tools, the rules, the final checks and every merge.
-Agents 1 to 9 each own one branch and one group of films. Nobody else edits their folders.
+The main agent owns the `main` branch. It writes the scripts, builds and tests the scenes, adds the voices, and does the final checks and every merge.
+Agents 1 to 9 each own one branch and one group of films. They only render what is marked ready.
 
 | Agent | Branch | Group | Films | Minutes |
 |---|---|---|---|---|
@@ -23,7 +23,7 @@ Agents 1 to 9 each own one branch and one group of films. Nobody else edits thei
 
 Open a new chat with this repository connected and paste this, changing the number:
 
-> You are agent 1. Open the repository darksagae/3d. Read RULES.md and agents/agent-1.md, run setup.sh, switch to branch agent-1, and start with your first film. Stop and show me the test pictures before any long render.
+> You are agent 1. Open the repository darksagae/3d. Read RULES.md and agents/agent-1.md, run setup.sh, switch to branch agent-1, pull main, and render the first film marked READY TO RENDER. Only render and check, do not change any scene. Keep messages short.
 
 ## Folders
 
