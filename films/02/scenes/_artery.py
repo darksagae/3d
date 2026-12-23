@@ -32,11 +32,12 @@ def cells(n=150,sp=2.6):
         a,q,p0=rng.uniform(0,6.28),rng.uniform(0,1)**.5*.84,rng.uniform(0,1); k=int((XB-XA)/sp)+1
         for i in range(k): lanes.append((kit.instance('c',rme),a,q,p0,i,rng.uniform(0,6,3)))
     return sp
-def flow(ph,s,sp,stop=None,vel=1):
+def flow(ph,s,sp,stop=None,vel=1,mp=None):
     """cells move one spacing per loop; they speed up and crowd through a narrowing"""
     for o,a,q,p0,i,rt in lanes:
-        x=XA+((i+p0+ph*vel)*sp)%(XB-XA+sp); aa=a; r=np.array([lum(np.array(x),np.array(aa+2*np.pi*k),s) for k in (0,)])[0]; r=max(.25,float(r)-.36)*(.72 if -2.5<(aa-(A0-.9)+np.pi)%(2*np.pi)-np.pi<.9 and ((aa+np.pi)%(2*np.pi)-np.pi<A0 or (aa+np.pi)%(2*np.pi)-np.pi>A1) else 1); y,z=r*q*math.cos(aa),r*q*math.sin(aa); hid=x>XB
+        x=XA+((i+p0+ph*vel)*sp)%((int((XB-XA)/sp)+1)*sp); aa=a; x,gone=mp(x,q) if mp else (x,False); r=np.array([lum(np.array(x),np.array(aa+2*np.pi*k),s) for k in (0,)])[0]; r=max(.25,float(r)-.36)*(.72 if -2.5<(aa-(A0-.9)+np.pi)%(2*np.pi)-np.pi<.9 and ((aa+np.pi)%(2*np.pi)-np.pi<A0 or (aa+np.pi)%(2*np.pi)-np.pi>A1) else 1); y,z=r*q*math.cos(aa),r*q*math.sin(aa); hid=x>XB
         if stop is not None and x>stop: hid=True
+        hid=hid or gone
         # keep clear of the plaque from the other side
         o.hide_render=hid; o.location=(x,y,z); o.rotation_euler=tuple(rt+np.array([1.,.6,.3])*(x*.35))
 cam=kit.camera(42)
