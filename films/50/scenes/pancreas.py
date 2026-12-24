@@ -1,0 +1,7 @@
+# real stomach (see-through), duodenum, spleen; pancreas modelled between them. 0..119 loop
+O=organ('gut'); C0=A_([22,-130,1092.]); K=1/17.; e=empty(); P_=lambda p:(A_(p)-C0)*K
+for k,m in (('duo',F_('duo',(.80,.50,.42),bump=.4,nscale=2.2,coat=.4)),('spl',F_('spl',(.40,.12,.20),bump=.25,coat=.4)),('sto',see('stq',(.86,.50,.44),.20,rough=.3,coat=.5))): V,F=O[k]; o=obj((V-C0)*K,F,m); o.parent=e
+from scipy.interpolate import CubicSpline
+CP=A_([[-20,-134,1026],[-25,-136,1044],[-12,-140,1064],[8,-142,1073],[28,-134,1084],[50,-118,1094],[70,-104,1104],[84,-98,1112]]); RP=A_([12,19,19,11,10.5,10,8.5,4.]); t=np.linspace(0,7,140); c=CubicSpline(range(8),CP)(t); rr=np.interp(t,range(8),RP); T_=np.gradient(c,axis=0); T_/=np.linalg.norm(T_,axis=1)[:,None]; N_=np.cross(T_,[0,1,0]); N_/=np.linalg.norm(N_,axis=1)[:,None]; B_=np.cross(T_,N_); a=np.linspace(0,2*np.pi,73); end=np.sqrt(np.clip(1-np.abs(t/7*2-1)**10,.0,1)); V=(c[:,None]+(rr*end)[:,None,None]*(np.cos(a)[None,:,None]*N_[:,None]+.62*np.sin(a)[None,:,None]*B_[:,None])).reshape(-1,3); lob=np.abs(nz(V,.23,3))+.6*np.abs(nz(V,.45,5)); n=V-np.repeat(c,73,0); n/=np.linalg.norm(n,axis=1)[:,None]+1e-6; V=V+n*(1.9*np.minimum(lob,1.5)-1.2)[:,None]; pn=obj((V-C0)*K,grid(140,73)[:,::-1],F_('pan',(.92,.66,.36),bump=.45,nscale=3.4,coat=.35,mottled=.2)); pn.parent=e
+view=std((.4,-26,1.6),(.6,0,-1.2),fs=30)
+def frame(f): e.rotation_euler=(0,0,.34*math.sin(2*np.pi*f/120))
