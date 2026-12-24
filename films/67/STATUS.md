@@ -1,3 +1,3 @@
-# Film 67: Rabies and polio: riding the nerves
+# Film 67: Rabies and polio
 
-Status: being prepared by the main agent
+BEING BUILT by agent 9. Script and fact check done. Scenes next.
