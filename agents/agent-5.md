@@ -1,8 +1,12 @@
 # Agent 5: Kidney, fluids and lungs
 
-Branch: `agent-5`. You work only on this branch and only on the films below. Read `RULES.md` first. You only render films whose `STATUS.md` says READY TO RENDER.
+Branch: `agent-5`. You work only on this branch and only on the films below. Read `RULES.md` first.
 
 About 122 minutes of film.
+
+## NOW: build film 34, then film 38
+
+Read `agents/BUILD.md` and follow it. The older render and correction jobs below are finished and accepted; do not repeat them.
 
 ## START HERE: film 39 (READY TO RENDER)
 
