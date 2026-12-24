@@ -7,7 +7,7 @@ def morph(P):
     D_=er*(grow*w)[:,None]+lax*(3.*sm(u))[:,None]*1.
     wa=sm((-h+2)/14)*(1-sm((-h-34)/18))
     for c_,k in ((la,.26),(ra,.13)): d=P-c_; dd=np.linalg.norm(d,axis=1); D_+=d*(k*np.exp(-(dd/36)**4)*wa)[:,None]
-    H_=er*((-.42*rr*inner+3.2*sm((rr-20)/12))*w*(1-.85*rv))[:,None]
+    H_=er*((-.42*rr*inner+3.2*sm((rr-20)/12))*w*(1-.85*rv)*(1-.8*sm((u-.72)/.26)))[:,None]
     for c_,k in ((la,.18),): d=P-c_; dd=np.linalg.norm(d,axis=1); H_+=d*(k*np.exp(-(dd/36)**4)*wa)[:,None]
     return D_,H_
 _MC={}
