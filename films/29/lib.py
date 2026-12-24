@@ -46,3 +46,10 @@ def pack(n,inside,x,z,d,seed=1,P0=None):
         p=(q.uniform(*x),q.uniform(*z))
         if inside(*p) and (not P or ((A_(P)-A_(p))**2).sum(1).min()>d*d): P.append(p)
     return P[k0:]
+def flag(kind=1,pep=(.95,.22,.20),par=None):
+    """HLA molecule standing on a membrane: class 1 (one long chain and a small ball) or class 2 (two equal chains); a groove on top holds a peptide"""
+    e=empty(); e.parent=par; m1,m2=((F_('h1a',(.24,.56,.66),bump=.2,coat=.35),F_('h1b',(.60,.80,.82),coat=.35)) if kind==1 else (F_('h2a',(.26,.58,.40),bump=.2,coat=.35),F_('h2b',(.52,.76,.44),bump=.2,coat=.35)))
+    inst(beads([[-.05,0,-.12],[-.05,0,.02],[-.06,0,.15],[-.09,0,.30],[-.13,0,.40]],[.035,.04,.07,.075,.065],m1,l=2),par=e); inst(beads([[.08,0,.15],[.12,0,.33],[.12,0,.42]] if kind==1 else [[.06,0,-.12],[.06,0,.02],[.07,0,.15],[.10,0,.30],[.13,0,.40]],[.065,.05,.05] if kind==1 else [.035,.04,.07,.075,.065],m2 if kind!=1 else m2,l=2),par=e)
+    if kind==1: inst(beads([[.03,0,.30],[.06,0,.40],[.13,0,.36]],[.075,.055,.055],m1,l=2),par=e)
+    if pep is not None: inst(beads([[-.05,-.02,.47],[0,-.03,.49],[.05,-.02,.47]],[.036,.042,.036],glow(f'pep{pep}',pep,.35),l=2),par=e)
+    return e
