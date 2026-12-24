@@ -5,7 +5,7 @@ for x,y in ((-1.95,-.95),(.15,-.90),(2.25,-.80),(-.95,1.25),(1.35,1.6),(-3.2,1.6
     for q in range(4):        # four parts around one pore
         a=np.pi/4+q*np.pi/2; h=empty((0,0,0)); h.parent=e; inst(beads([[.33*math.cos(a),.33*math.sin(a),zz] for zz in (.46,.16,-.16,-.48)]+[[.50*math.cos(a+.25),.50*math.sin(a+.25),zz] for zz in (.60,.05,-.55)],[.19,.20,.20,.18,.17,.19,.17],pa if q%2 else pb_),par=h); H.append((h,a))
     C.append((e,H,x,y))
-ca=ball(F_('cal',(.60,.88,1.),rough=.2,coat=.7,mottled=.05),3,(.10,)*3); I=[(inst(ca),i,u,r.normal(0,1,3)) for i in range(len(C)) for u in (np.arange(9)+.5)/9]
+ca=ball(F_('cal',(.16,.55,.98),rough=.2,coat=.7,mottled=.05),3,(.10,)*3); I=[(inst(ca),i,u,r.normal(0,1,3)) for i in range(len(C)) for u in (np.arange(9)+.5)/9]
 FR=[(inst(ca),r.uniform(0,1),r.uniform(-1.3,3.2),r.uniform(.8,4.6),r.uniform(0,6,3)) for _ in range(75)]; IN=[(inst(ca),r.uniform(-4.5,4.5),r.uniform(-1.2,3.),r.uniform(-4.,-1.5),r.uniform(0,6,3)) for _ in range(6)]
 # muscle threads inside the cell, they slide together while calcium is there
 act=F_('act',(.86,.52,.26),bump=.25,nscale=9,coat=.25); myo=F_('myo',(.52,.10,.12),bump=.3,nscale=8,coat=.25); at=tubed(np.array([[x_,0,0] for x_ in np.linspace(0,2.6,12)]),.055,act,10); mt=tubed(np.array([[x_,0,0] for x_ in np.linspace(-1.15,1.15,12)]),.10,myo,12); TH=[]
