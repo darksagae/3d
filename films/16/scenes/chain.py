@@ -19,6 +19,7 @@ c9=inst(C9); c8=inst(C8) if MD=='norm' else None; c5=inst(C5); c10b=inst(C10g)
 ab=None
 if MD=='emi':   # antibody: stem and two arms of different colour
     ab=empty(); st=F_('as',(.88,.86,.80),bump=.2,coat=.4); inst(tubed([[0,0,1.05],[0,0,.62],[0,0,.20]],.15,st,12),par=ab); inst(beads([[0,.0,.95],[0,0,.62],[0,0,.32]],[.20,.20,.18],st),par=ab)
+    ab.scale=(1.35,)*3
     for s_,cc in ((-1,(.98,.70,.22)),(1,(.92,.40,.62))): inst(beads([[s_*.18,0,.14],[s_*.40,0,-.08],[s_*.62,0,-.30]],[.17,.19,.19],F_(f'ar{s_}',cc,bump=.2,coat=.4)),par=ab)
 # floating factors that are used: X -> Xa -> partner, prothrombin -> thrombin
 NX_=5 if MD=='haemo' else 26; X10=[(inst(C10,s=.62),inst(C10g,s=.62),i,r.uniform(0,6,3),r.normal(0,1,3)) for i in range(NX_)]
@@ -35,7 +36,7 @@ def frame(f):
     p9=P9+A_([0,0,w(P9[0])]); p5=P5+A_([0,0,w(P5[0])]); put(c9,p9+A_([.03*math.sin(f*.09),0,0]),(0,.1*math.sin(f*.07),0))
     w8=A_([-.10,.18,.92]); cof=ss(f,100,112)
     if c8: fly(c8,0,A_([-1.6,-.6,6.2]),p9+A_([.62,.10,.50]),max(0,(f-58)/44.),A_([2,1,3.]))
-    if ab: q=fly(ab,0,A_([.2,-1.0,6.4]),p9+A_([.62,-.22,.72]),max(0,(f-58)/44.),A_([.5,1.4,1.]))
+    if ab: q=fly(ab,0,A_([.2,-1.0,6.4]),p9+A_([.78,-.30,.92]),max(0,(f-58)/44.),A_([.5,1.4,1.]))
     fly(c5,0,A_([3.4,-.6,6.4]),p5+A_([.50,.12,.30]),max(0,(f-64)/40.),A_([1,2,1.]))
     first=ss(f,64,84); put(c10b,(1-first)*(s7+A_([.6,-.1,-.1]))+first*(p5+A_([-.34,-.12,-.10]))+A_([0,0,.5*math.sin(np.pi*first)]),hide=f<58)
     burst=MD!='haemo'
