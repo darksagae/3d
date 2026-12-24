@@ -1,6 +1,6 @@
 # film 48 shared parts. real units (mm) from BodyParts3D: x<0 is the patient's right, y smaller is the front
 def thyroid(h=1.35):   # modelled gland around the real trachea: smooth union of two lobes, isthmus. cached
-    p='/tmp/thy_mesh.npz'
+    p=HERE+'/thy_mesh.npz'
     if not os.path.exists(p):
         from skimage.measure import marching_cubes as mc
         X,Y,Z=[np.arange(a,b,h) for a,b in ((-40,40),(-135,-65),(1355,1450))]; G=np.stack(np.meshgrid(X,Y,Z,indexing='ij'),-1); D=[]
