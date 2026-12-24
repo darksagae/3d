@@ -58,7 +58,7 @@ else:
         for o,p,a,q in FR: b=ss(f,-10+40*q,10+40*q)*(1-.0); put(o,p+A_([.08*math.sin(f*.04+a),0,.08*math.cos(f*.05+a)]),(0,a,0),max(b,1e-3))
         for c,p in TL: c.at((p[0]+.08*math.sin(f*.05+p[0]),-.3,p[1]+.08*math.cos(f*.04)),(0,.05*math.sin(f*.06),0))
         for e,x,s,q,v in CX:
-            t0=134+34*q; u=ss(f,t0,t0+34); en=A_([x,.30-.42*abs(v[1])*.4-.25,VZ+s*(.50+.05*v[2]*.3)]); st=A_([x-6.5*(1 if q<.5 else 1),.05,VZ+.25*v[2]*.5]); put(e,st*(1-u)+en*u,v*2+f*.05*(1-u),hide=u<=0)
+            t0=134+34*q; u=ss(f,t0,t0+34); en=A_([x,.30-.42*abs(v[1])*.4-.25,VZ+s*(.50+.05*v[2]*.3)]); st=A_([x-10.,.05,VZ+.25*v[2]*.5]); put(e,st*(1-u)+en*u,v*2+f*.05*(1-u),hide=u<=0)
         for c,x,k in NE:
             t0=158+4*((k*3)%10); u=ss(f,t0,t0+34); m=ss(f,t0+30,t0+58) if k%2 else 0; s=1 if k%3 else -1; a=A_([x,-.30,VZ+s*.30]); b=A_([x+.2,-.55,VZ+s*1.02]); st=A_([-6.,-.1,VZ]); c.at((st*(1-u)+a*u)*(1-m)+b*m,(0,f*.04*(1-u)+k,0)); hide(c.e,u<=0)
         if hm: 
