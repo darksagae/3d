@@ -1,8 +1,12 @@
 # Agent 6: Gut, liver and nutrition
 
-Branch: `agent-6`. You work only on this branch and only on the films below. Read `RULES.md` first. You only render films whose `STATUS.md` says READY TO RENDER.
+Branch: `agent-6`. You work only on this branch and only on the films below. Read `RULES.md` first.
 
 About 130 minutes of film.
+
+## NOW: build film 46, then film 43
+
+Read `agents/BUILD.md` and follow it. The older render and correction jobs below are finished and accepted; do not repeat them.
 
 ## START HERE: film 42 (READY TO RENDER)
 
@@ -13,6 +17,13 @@ About 130 minutes of film.
 5. At the end look at one contact sheet per scene, only for black, broken or missing pictures.
 6. Write "RENDERED" in `films/42/STATUS.md`, commit, push `agent-6`, open a pull request to `main`.
 7. If the chat stops, the user types "continue": run step 3 again. Finished pictures are skipped.
+
+## AFTER the main job is finished: one corrected scene
+
+The scene `stomach` was corrected by the main agent after you rendered it.
+1. `git pull origin main`, then `tools/render_bg.sh films/42/jobs_fix.txt`
+2. `tools/wait.sh films/42/jobs_fix.txt films/42/render/stomach2` until OK (60 pictures).
+3. `git rm films/42/frames_packed/stomach_*.tar`, `python3 tools/pack.py films/42/render/stomach2 films/42/frames_packed`, commit, push.
 
 ## Film 41: The swallow
 

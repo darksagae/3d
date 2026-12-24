@@ -1,8 +1,12 @@
 # Agent 3: How disease works
 
-Branch: `agent-3`. You work only on this branch and only on the films below. Read `RULES.md` first. You only render films whose `STATUS.md` says READY TO RENDER.
+Branch: `agent-3`. You work only on this branch and only on the films below. Read `RULES.md` first.
 
 About 121 minutes of film.
+
+## NOW: build film 23, then film 24
+
+Read `agents/BUILD.md` and follow it. The older render and correction jobs below are finished and accepted; do not repeat them.
 
 ## START HERE: film 22 (READY TO RENDER)
 
@@ -13,6 +17,13 @@ About 121 minutes of film.
 5. At the end look at one contact sheet per scene, only for black, broken or missing pictures.
 6. Write "RENDERED" in `films/22/STATUS.md`, commit, push `agent-3`, open a pull request to `main`.
 7. If the chat stops, the user types "continue": run step 3 again. Finished pictures are skipped.
+
+## AFTER the main job is finished: one corrected scene
+
+The scene `vessel` was corrected by the main agent after you rendered it.
+1. `git pull origin main`, then `tools/render_bg.sh films/22/jobs_fix.txt`
+2. `tools/wait.sh films/22/jobs_fix.txt films/22/render/vessel2` until OK (80 pictures).
+3. `git rm films/22/frames_packed/vessel_*.tar`, `python3 tools/pack.py films/22/render/vessel2 films/22/frames_packed`, commit, push.
 
 ## Film 21: Life and death of a cell
 

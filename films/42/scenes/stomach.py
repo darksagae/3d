@@ -6,5 +6,5 @@ for s_ in range(26):   # small vessels lying on the stomach surface
     P=[S[r.integers(len(S))]]; d=r.normal(0,1,3)
     for _ in range(26): d=d*.86+r.normal(0,.35,3); d/=np.linalg.norm(d); P.append(S[T.query(P[-1]+d*3.2)[1]])
     P=A_(P); P=np.apply_along_axis(lambda c:np.convolve(np.r_[[c[0]]*3,c,[c[-1]]*3],np.ones(7)/7,'valid'),0,P); n=P-S.mean(0); n/=np.linalg.norm(n,axis=1)[:,None]; tube((P+n*.8-C0)*K,.030,vs,7,e)
-view=std((-1.5,-21,1.5),(-1.0,0,-.6),fs=30)
+view=std((.5,-28,1.8),(.8,0,-.5),fs=30)
 def frame(f): e.rotation_euler=(0,0,.38*math.sin(2*np.pi*f/120)); q=1+.012*math.sin(2*np.pi*f/60); e.scale=(q,1,1/q)
