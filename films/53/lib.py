@@ -1,6 +1,6 @@
 # film 53 kit: real GABA-A receptor (PDB 6HUP), cut membrane, real-shape small molecules
 import json; sys.path.insert(0,ROOT+'/s3d'); import mol3d
-MOLS=json.load(open(HERE+'/mols.json')); EL=dict(O=(.80,.10,.07),N=(.12,.24,.80),Cl=(.25,.70,.22),F=(.45,.80,.50)); NK=(.46,.50,.74)
+MOLS=json.load(open(HERE+'/mols.json')); EL=dict(O=(.80,.10,.07),N=(.12,.24,.80),Cl=(.25,.70,.22),F=(.45,.80,.50),S=(.86,.74,.12)); NK=(.46,.50,.74)
 def molecule(n,col,s=.16,r=.62,b=.22):   # one mesh, one material slot per element
     q=MOLS[n]; P=A_(q['p'])*s; V=[];F=[];M=[];o=0; mats=[]; els=sorted(set(q['el'])); v0,f0=ico(2)
     for k,e in enumerate(els):
