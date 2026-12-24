@@ -5,7 +5,7 @@ ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); FILM=sys.argv[
 SR=44100; W,HH=1080,1920; FPS=24; A=[np.load(H+f'voice/{i:02d}.npy') for i in range(len(L))]; GAP=ns.get('GAP',{}); brk={s[0] for s in SEG}; tl=[]; t=1.4
 for i,(s,v,tx) in enumerate(L):
     d=len(A[i])/SR; t+=.45 if i in brk and i else 0; tl.append(dict(start=t,dur=d,text=tx,spk=v,x=A[i],sr=SR)); t+=d+GAP.get(i,.6)
-TOT=t+2.2; B=lambda i:0 if i==0 else (TOT if i>=len(L) else tl[i]['start']-.3); T=[(B(s[0]),B(s[1]),*s[2:]) for s in SEG]; XF=.55
+TOT=t+2.2; B=lambda i:0 if i==0 else (TOT if i>=len(L) else tl[i]['start']-.3 if i==int(i) else tl[int(i)]['start']+(i-int(i))*tl[int(i)]['dur']); T=[(B(s[0]),B(s[1]),*s[2:]) for s in SEG]; XF=.55
 FR={}
 def load(clip):   # frames from the packs the agents pushed; later sources win
     d={}
@@ -98,7 +98,7 @@ def ov(sf,t,i,g):
         an=ANC[clip]; fr=np.array(an['frames'],float); uv=np.array(an['uv'][name]); f_=f
         if e[3]=='loop': n=fr[-1]+fr[1]-fr[0]; f_=f%n; fr=np.r_[fr,n]; uv=np.vstack([uv,uv[:1]])
         u,v=[np.interp(f_,fr,uv[:,k]) for k in (0,1)]; ax_,ay=tx+u*720*s,ty+v*1280*s; a=max(0,min(1,(t-t0)/.35,(t1-t)/.35)); y=yy*HH; sz=38; E.font(c,sz,True); w=c.text_extents(name).x_advance; x=44 if side=='l' else W-44 if side=='r' else W/2; al={'l':'l','r':'r','c':'c'}[side]; cx=x+w/2 if al=='l' else x-w/2 if al=='r' else x
-        if not (0<ax_<W and 0<ay<1500): a=0
+        if not (0<ax_<W and 0<ay<1560): a=0
         ey=y+18 if ay>y else y-50; c.set_source_rgba(1,.95,.9,.9*a); c.set_line_width(3.2); c.move_to(min(max(ax_,cx-w/2),cx+w/2) if abs(ay-y)>90 else cx,ey); c.line_to(ax_,ay); c.stroke(); c.arc(ax_,ay,8,0,6.3); c.fill(); pill(c,name,x,y,sz,al,a)
     for a0,b0,q,sp in CAP:
         if a0<=t<b0+.12:

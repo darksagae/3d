@@ -1,5 +1,7 @@
 # Rules for every agent
 
+**New: each agent now builds its own next two films. Read `agents/BUILD.md`. Where it differs from this page, BUILD.md wins.**
+
 ## Staying out of each other's way
 
 1. Work only on your own branch, `agent-N`. Never push to `main` and never edit another agent's branch.
