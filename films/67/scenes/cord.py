@@ -48,7 +48,7 @@ def frame(f):
         put(o,p,rt+f*.02,.95 if first else .95*max(1e-3,ss(f,t-34+22*u0,t-22+22*u0))*(1-ss(f,t+44+40*u0,t+60+40*u0))+1e-4,hide=h)
     for o,i,v,u0 in DB: t=T1(i); w=(f-t-4)/50.; c=A_([MN[i][3]*q[MN[i][4]][0],-.34,q[MN[i][4]][1]]); k=float(np.clip(w,0,1)); put(o,c+v*A_([.26,.08,.24])*k**.6,v*3,s=.055*(1-.75*k)+1e-3,hide=not 0<w<1.6)
     for c,p in MA: u=ss(f,150,186); c.at(A_([.05,-.4,-1.9])*(1-u)+p*u,(0,.2*math.sin(f*.06+p[0]*5),0),max(1e-3,min(1,u*3))); hide(c.e,u<=0)
-    dead=f>150
+    dead=f>134
     for o,j,ph in S1: Q=FR[j]; u=(f/44.+ph+.2*j)%1; p=Q[int(u*59)]+A_([0,-.10,0]); put(o,p,s=max(math.sin(math.pi*u)**.4,1e-3),hide=(j==0 and dead) or u<.02)
     for o,j,ph in S2: Q=BK[j]; u=(f/44.+ph+.1*j)%1; p=Q[int(u*59)]+A_([0,-.10,0]); put(o,p,s=max(math.sin(math.pi*u)**.4,1e-3),hide=u<.02)
     z=ss(f,54,96)*(1-ss(f,178,212)); view((2.4-1.0*z,-14.2+5.4*z,3.0-1.6*z),(.62*z,0,-.95+.02*z))
