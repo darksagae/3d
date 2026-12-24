@@ -1,3 +1,5 @@
-# Film 34: One nephron, one drop of urine
+READY FOR REVIEW
 
-Status: being prepared by the main agent
+Script (29 blocks), fact check, 11 clips, review sheets, jobs and pointers are done. No full render was started.
+Two clips (cd, water) have 324 frames instead of 240, so that both the loop and the drug fit in one clip.
+Open questions for the main agent are at the end of `FACTS.md`.
