@@ -14,11 +14,11 @@ class NM:
 G=[GA(-2.35,-.55),GA(.75,-.55,1),GA(-.75,2.3),GA(2.5,2.3,1)]; N=[NM(-.80,-.55),NM(2.35,-.55),NM(-2.6,2.3),NM(.76,-.55,0),NM(1.0,2.4,1),NM(2.7,2.4,2)]
 def gz(i,f):   # height of brake i (0 in place, down = taken inside)
     if G[i].sink is None: return 0.
-    u=ss(f,112+22*(i==3),146+22*(i==3)) if AL else 1-ss(f,196+14*(i==3),228+14*(i==3)); return -5.6*u
+    u=ss(f,112+22*(i==3),146+22*(i==3)) if AL else 1-ss(f,196+14*(i==3),228+14*(i==3)); return -12.*u
 def nzz(i,f):
     r=N[i].rise
     if r is None: return 0.
-    u=(1-ss(f,(150,128,166)[r],(186,164,202)[r])) if AL else ss(f,(168,182,190)[r],(196,214,226)[r]); return -5.6*u
+    u=(1-ss(f,(150,128,166)[r],(186,164,202)[r])) if AL else ss(f,(168,182,190)[r],(196,214,226)[r]); return -12.*u
 def eth(f): return ss(f,26,66) if AL else 1-ss(f,6,46)
 def puls(f,per,on,ph): u=(f+ph)%per; return ss(u,0,4)*(1-ss(u,on,on+4))
 def go_(i,f):
@@ -43,10 +43,10 @@ dz=molecule('diazepam',(.95,.82,.36),.066,r=.7,b=.28); DZ=[inst(dz) for _ in ran
 def frame(f):
     x_=np.mean([no_(i,f+d) for i in range(6) for d in (-6,-3,0,3,6)])*3.0; st=0 if AL else ss(f,40,62)*(1-ss(f,146,176)); hot=np.clip(.25*x_+.75*st*(.8+.2*math.sin(f*.9)),0,1); cool=max(eth(f)*(1-ss(f,130,190)) if AL else 0, 0 if AL else ss(f,160,186)*.6)
     setc(wall,np.clip(paint(paint(wc,.65*cool,(.14,.20,.42)),hot*.92,(1.,.46,.12)),0,1)); wall.data.update(); lp.data.energy=420*hot
-    for i,g in enumerate(G): z=gz(i,f); put(g.e,(g.x,g.y,ZT+.10+z),(.0,.25*abs(z)/5.6,0)); g.g.set(1.0*go_(i,f)); hide(g.e,z<-5.5)
-    for i,n in enumerate(N): z=nzz(i,f); put(n.e,(n.x,n.y,ZT-.02+z),(0,.25*abs(z)/5.6,0)); n.open(no_(i,f)); hide(n.e,z<-5.5)
+    for i,g in enumerate(G): z=gz(i,f); put(g.e,(g.x,g.y,ZT+.10+z),(.0,.25*abs(z)/12.,0)); g.g.set(1.0*go_(i,f)); hide(g.e,z<-11.9)
+    for i,n in enumerate(N): z=nzz(i,f); put(n.e,(n.x,n.y,ZT-.02+z),(0,.25*abs(z)/12.,0)); n.open(no_(i,f)); hide(n.e,z<-11.9)
     for o,x,y,t,p0,p1,h,_ in I:
-        w=.10*A_([math.sin(f*.05+h[0]),0,math.cos(f*.043+h[1])]); a=ss(f,t-22,t-4); m_=np.clip((f-t+4)/9.,0,1); e=ss(f,t+5,t+34); p=(p0+w)*(1-a)+A_([x,y-.05,2.15])*a; p=p*(1-m_)+A_([x,y-.05,-1.05])*m_; put(o,p*(1-e)+(p1+w)*e)
+        w=.10*A_([math.sin(f*.05+h[0]),0,math.cos(f*.043+h[1])]); a=ss(f,t-22,t-4); m_=np.clip((f-t+4)/12.,0,1); e=ss(f,t+5,t+34); p=(p0+w)*(1-a)+A_([x,y-.05,2.15])*a; p=p*(1-m_)+A_([x,y-.05,-1.05])*m_; put(o,p*(1-e)+(p1+w)*e)
     e=eth(f)
     for B_,up in ((ET,1),(EB,-1)):
         B_.go(f)

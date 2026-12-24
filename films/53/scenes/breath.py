@@ -29,7 +29,7 @@ def frame(f):
             h=True
             for a,n,d in BT:
                 u=(f-a-3-4*j)/16.
-                if 0<=u<=1: put(o,P[int(u*119)]+A_([0,-.03,0]),s=.055*(.5+.5*d)); h=False
+                if 0<=u<=1: put(o,P[int(u*119)]+A_([0,-.03,0]),s=.055*(.5+.5*d)*math.sin(np.pi*u)**.6+1e-4); h=False
             put(o,hide=h)
     for i,(o,u,w,sd) in enumerate(AIR):   # air: in from the mouth side, down the trachea, back out
         # position along the path follows the breathed volume, so it stops when breathing stops

@@ -1,0 +1,5 @@
+Brain, brainstem, lungs and airways: BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0 (modified).
+GABA-A receptor: Protein Data Bank entry 6HUP (Masiulis et al., Nature 2019;565:454). PDB files are free of copyright (CC0).
+Small molecules: shapes calculated with RDKit (BSD licence) from their chemical formulas.
+Cells, vessels, membranes and all other proteins: modelled for this film, larger than life.
+Voices: Piper lessac and ryan: non-commercial use only.
