@@ -8,6 +8,7 @@
 | A stitched cut is covered by epithelium in 24 to 48 hours; the cells travel less than 1 mm | emedicine.com/ent/topic13.htm | yes |
 | VEGF from oxygen-poor tissue, tip cell leads the sprout | textbook | yes |
 | Collagen: prolyl and lysyl hydroxylase need vitamin C | pubmed 18505499 | yes |
+| Hydroxyl groups are added to the single chains, before the rope winds | textbook; the scene shows this order | yes |
 | Scurvy: old scars can break down | textbook, historical reports | yes, rare |
 | First collagen mostly type III, replaced by type I | textbook. Strictly, type III is raised in early tissue, and type I is still plentiful. "Mostly" is a simplification | please check wording |
 | Strength about one tenth in the first week or two | Lecturio table: about 10 % in week 2; University of Bristol: under 10 % at 2 weeks; textbook: about 10 % at 1 week | sources differ on the week, so the script says "first week or two" |
