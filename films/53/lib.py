@@ -47,3 +47,24 @@ class Bg:    # molecules drifting gently, no loop needed
     def pos(s,i,f): _,p,h=s.o[i]; return p+s.a*A_([math.sin(f*.045+h[0]),math.sin(f*.037+h[1]),math.sin(f*.041+h[2])])
     def rt(s,i,f): h=s.o[i][2]; return h[3:]+A_([.02,.013,.017])*f
     def go(s,f): [put(o,s.pos(i,f),s.rt(i,f)) for i,(o,_,_) in enumerate(s.o)]
+from scipy.interpolate import PchipInterpolator as _PI
+class Shell:   # body of revolution around z, open at the front (y<0 removed), painted cut edge. P: list of (r,z)
+    def __init__(s,P,wall=.11,col=(.56,.60,.80),inn=(.74,.72,.86),edge=(.90,.80,.72),n=150,m=64,x0=0,wob=.05,seed=1):
+        P=A_(P,float); t=np.linspace(0,1,len(P)); u=np.linspace(0,1,n); r,z=_PI(t,P[:,0])(u),_PI(t,P[:,1])(u); g=np.gradient(np.column_stack([r,z]),axis=0); g/=np.linalg.norm(g,axis=1)[:,None]+1e-9; N=np.column_stack([g[:,1],-g[:,0]]); 
+        if (N[:,0]*r).sum()<0: N=-N
+        s.r,s.z=r,z; ri,zi=np.clip(r-N[:,0]*wall,0,None),z-N[:,1]*wall; a=np.linspace(0,np.pi,m); mt=vmat('shl',rough=.42,bump=.22,ns=4,coat=.3,mott=.12)
+        def rev(r_,z_): 
+            R,Z=np.repeat(r_,m),np.repeat(z_,m); A=np.tile(a,n); V=np.column_stack([x0+R*np.cos(A),R*np.sin(A),Z]); return V+np.column_stack([np.zeros(len(V)),wob*R*nz(V,1.1,seed)*np.sin(A)**1,np.zeros(len(V))])
+        g_=grid(n,m); s.Vo,s.Vi=rev(r,z),rev(ri,zi); s.co=np.tile(A_(col),(n*m,1)); s.ci=np.tile(A_(inn),(n*m,1)); s.o=cmesh('sho',s.Vo,g_,s.co,mt); s.i=cmesh('shi',s.Vi,g_[:,::-1],s.ci,mt); s.e=[]
+        for sg in (1,-1): V=np.stack([np.column_stack([x0+sg*r,0*r-.004,z]),np.column_stack([x0+sg*ri,0*r-.004,zi])],1).reshape(-1,3); s.e.append((cmesh('she',V,grid(n,2) if sg<0 else grid(n,2)[:,::-1],np.tile(A_(edge),(2*n,1)),mt),V,np.tile(A_(edge),(2*n,1))))
+    def band(s,z0,w,k,col=(1.,.70,.16)):   # bright band of excitation at height z0
+        for o,V,c in [(s.o,s.Vo,s.co),(s.i,s.Vi,s.ci)]+s.e: setc(o,paint(c,k*np.exp(-((V[:,2]-z0)/w)**2),col)); o.data.update()
+class Gate:   # simple two-part receptor or channel seen from the side; open(k)
+    def __init__(s,p,m1,m2,h=.62,w=.17,par=None,top=.26,rot_=0):
+        s.e=empty(p); s.e.parent=par; s.w=w; s.h=[]; s.e.rotation_euler=(0,rot_,0)
+        for sg,m in ((-1,m1),(1,m2)): s.h.append((inst(beads([[0,0,top],[.03*sg,-.02,top*.35],[0,0,-h*.35],[.01*sg,.02,-h*.7],[.06*sg,-.05,top*1.3]],[.17,.15,.14,.14,.11],m,l=2),par=s.e),sg))
+        s.open(0)
+    def open(s,k): [put(o,(sg*(s.w*.62+.13*k),0,0),(0,sg*.16*k,0)) for o,sg in s.h]
+class Ves:   # vesicle with its load
+    def __init__(s,p,load,nl=9,R=.23,seed=1):
+        q=R3(seed); s.p=A_(p,float); s.R=R; s.o=inst(ball(see('vesm',(.86,.80,.62),.42),3,b=.03),p,s=R); s.d=q.normal(0,1,(nl,3)); s.d*=(q.uniform(.2,.62,nl)*R/np.linalg.norm(s.d,axis=1))[:,None]; s.l=[inst(load,s.p+d,q.uniform(0,6,3)) for d in s.d]; s.u=q.uniform(0,1,nl)
