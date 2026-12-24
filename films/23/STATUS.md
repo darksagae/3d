@@ -1,3 +1,1 @@
-# Film 23: How a wound heals
-
-Status: being prepared by the main agent
+IN WORK (agent 3): script and fact check done, scenes being built.
