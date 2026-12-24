@@ -17,18 +17,19 @@ for (P,L),lg,i in FB:
         c=q.mean(0); t=np.linspace(-1,1,len(q)); rad=.125*(1-np.abs(t)**6*.45); S_.append((inst(tubedr(q-c,rad,my,12),c),inst(tubedr((q-c)*A_([.9,.9,.97]),rad*.72*(1+.25*nz(q,9,i)),gr,12),c),a+seg/2,c,r.normal(0,1,3)))
     AX=[(inst(tubedr(P[k:k+9],.055,ax,8)),(k+4)*.04) for k in range(0,len(P)-8,8)]; FI.append((P,L,lg,i,S_,AX))
 sl=glow('imp',(1.,.90,.45),3.2); sb=ball(sl,3,(.135,.135,.20)); PU=[(inst(sb),j,u) for j in range(len(FI)) for u in (0.,.5)]
-VS=[]; vm=F_('vsn',(.76,.10,.08),coat=.45); vw=see('vwn',(.92,.72,.60),.42,coat=.2)
-for k in range(2): z=np.linspace(8,1.1,120); q=np.column_stack([(-.1+1.55*np.sin(z*.8+k*2.6)*.75),-1.28+.18*np.cos(z*.8+k*2.6),z]); VS.append([(inst(tubedr(q,.105*g,vm,12)),g) for g in (1,.7,.42)]+[(inst(tubedr(q,.13+.05*g,vw,12)),-g) for g in (0,1,2)])
+VS=[]; vm=F_('vsn',(.76,.10,.08),coat=.45); vw=see('vwn',(.95,.78,.62),.26,coat=.2)
+for k in range(2):
+    z=np.linspace(8,.2,130); q=np.column_stack([(-.1+1.55*np.sin(z*.8+k*2.6)*.75),-1.28+.18*np.cos(z*.8+k*2.6),z]); C_=np.repeat(q,13,0); tp=np.clip((q[:,2]-.2)/1.6,.05,1)**.6
+    for rr,m,in_ in ((.105,vm,1),(.13,vw,0)): o=inst(tubedr(q,rr*tp,m,12).copy()); VS.append((o,C_,A_([v.co[:] for v in o.data.vertices])-C_,in_))
 nl=F_('nail',(.50,.50,.54),rough=.35,bump=.15,coat=.5); nl.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value=.85; NZ=[[.62,-1.18,0],[.62,-1.18,.05],[.62,-1.18,.35],[.62,-1.18,3.6]]; NA=inst(tubedr(np.column_stack([0*np.linspace(0,1,30)+.62,0*np.linspace(0,1,30)-1.18,np.linspace(0,-4.2,30)]),np.clip(np.linspace(0,1.6,30),.02,.13),nl,14))
 view=std((.5,-13.0,2.4),(.0,0,.75),fs=3.)
 def frame(f):
     for P,L,lg,i,S_,AX in FI:
         cut=L-(L-4.6-.25*(i%3))*ss(f,50+i*5,120+i*6) if lg else L+1   # everything beyond this length is dead
-        for a,b,s_,c,w in S_: d=ss(s_-cut,-.35,.35)if lg else 0; g=ss(f,96+i*5,172+i*5)*ss(s_-cut,.2,1.2) if lg else 0; put(a,s=1-.999*d if d>.01 else 1,hide=d>.6); put(b,c+A_([.05*w[0],-.02,.05*w[2]])*g,(.0,.25*w[1]*g,0),s=1-.45*g,hide=d<=.6)
-        for o,s_ in AX: o.hide_render=s_>cut+.2
+        for a,b,s_,c,w in S_: d=ss(s_-cut,-.35,.35)if lg else 0; g=ss(f,96+i*5,172+i*5)*ss(s_-cut,.2,1.2) if lg else 0; put(a,s=float(1-.3*d),hide=d>.6); put(b,c+A_([.05*w[0],-.02,.05*w[2]])*g,(.0,.25*w[1]*g,0),s=1-.45*g,hide=d<=.6)
+        for o,s_ in AX: o.hide_render=bool(s_>cut+.2)
     for o,j,u in PU:
         P,L,lg,i,S_,AX=FI[j]; cut=L-(L-4.6-.25*(i%3))*ss(f,50+i*5,120+i*6) if lg else L+1; k=(f/50.+u+i*.13)%1; b=f-50*k; s_=L*(1-k)-.05; ok=(not lg) or b<44+i*5; m=min(len(P)-2,max(1,int(s_/.04))); t=P[m+1]-P[m-1]; t/=np.linalg.norm(t); put(o,P[m]+A_([0,-.03,0]),(math.atan2(-t[1],t[2])*0,math.atan2(t[0],t[2]),0),hide=not ok)
     n=ss(f,30,120)
-    for V in VS:
-        for o,g in V: o.hide_render=not ((g>0 and g==(1 if n<.33 else .7 if n<.75 else .42)) or (g<=0 and -g==(0 if n<.33 else 1 if n<.75 else 2)))
-    put(NA,(0,0,-3.6+2.35*ss(f,146,170)),hide=f<140)
+    for o,C_,D_,in_ in VS: setv(o,C_+D_*(1-.62*n if in_ else 1+.42*n))
+    put(NA,(0,0,-5.2+3.95*ss(f,142,170)),hide=f<140)
