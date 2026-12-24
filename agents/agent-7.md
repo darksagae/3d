@@ -4,9 +4,11 @@ Branch: `agent-7`. You work only on this branch and only on the films below. Rea
 
 About 149 minutes of film.
 
-## NOW: build film 50, then film 48
+## NOW: render film 50, then film 48
 
-Read `agents/BUILD.md` and follow it. The older render and correction jobs below are finished and accepted; do not repeat them.
+Both are approved. Read `agents/RENDER.md` and follow it. Older render and correction jobs below are finished; do not repeat them.
+
+No repairs needed.
 
 ## START HERE: film 49 (READY TO RENDER)
 
