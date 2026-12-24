@@ -16,3 +16,10 @@ Agent 9, `jobs.txt`. Voice, labels and final edit: main agent.
 - sticky: 81 of 81 pictures, none black, broken or missing. Seen in the scene itself, not changed: the normal red cells overlap into one tangled clump, and some cut through the infected cells.
 - blood: 60 of 60 pictures, all fine.
 - gut: 101 of 101 pictures, none black, broken or missing. Seen in the scene itself, not changed: at the end some of the thread-like parasites (sporozoites) drift back up through the gut wall.
+
+## Corrected scenes (`jobs_fix.txt`: 106 mosq2 + 81 sticky2 = 187 pictures, not 212)
+
+- mosq2: 106 of 106 pictures, none black, broken or missing. Replaces mosq. Fixed: the blood stream no longer runs out at the left, and no blood shows on the belly before feeding. Still there, not changed:
+  - black broken lines along both edges of the vessel wall
+  - the blood meal still pokes out under the belly while it fills (f0100) and covers the belly at the end (f0160)
+  - the mouthpart still stops at the skin
