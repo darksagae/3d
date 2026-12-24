@@ -35,7 +35,7 @@ CE=[(inst(rme),j,i,r.normal(0,1,3),r.uniform()) for j in range(NL) for i in rang
 view=std((.4,-11.8,1.9),(0,0,.25),fs=20)
 def ph(f): return f/120. if f<120 else 1+ (f-120)/120.-.62*(max(0,f-120)-30*(1-math.exp(-(f-120)/30.)))/120.
 def frame(f):
-    s=ss(f,125,170); ra=.42-.25*s; e=PA[:,0]; prof=1-(1-ra/.42)*sm((e+4.6)/1.2)*(1-.55*sm((e+1.95)/.25)); setv(OA,ring(PA,.42*prof)); g=1-.22*s
+    s=ss(f,125,170); ra=.42-.25*s; e=PA[:,0]; prof=1-(1-ra/.42)*sm((e+4.6)/1.2)*(1-.55*sm((e+1.95)/.25)); setv(OA,ring(PA,.42*prof)); g=1-.38*s
     for o,P in zip(LO,LP): setv(o,ring(P,.165*g))
     for o,R0_,k,i in MR: o.scale=(R0_*(prof[i] if k==0 else 1),)*2+(1,); 
     p_=ph(f)*4/NC
