@@ -16,3 +16,14 @@ def bullet_me(R=.10,L=.36,seed=1,n=60):
 def polio_me(R=.12,seed=2):
     """poliovirus: bare shell, star-shaped plateaus at the twelve corners and a canyon round each"""
     v,f=ico(4); d=v/np.linalg.norm(v,axis=1)[:,None]; g=(1+5**.5)/2; K=A_([[s*a,t*b,0] for a,b in ((1,g),) for s in (1,-1) for t in (1,-1)]+[[0,s,t*g] for s in (1,-1) for t in (1,-1)]+[[s*g,0,t] for s in (1,-1) for t in (1,-1)]); K/=np.linalg.norm(K,axis=1)[:,None]; q=(d@K.T).max(1); an=np.arccos(q.clip(-1,1)); T=A_([a+b+c for i,a in enumerate(K) for j,b in enumerate(K) for k,c in enumerate(K) if i<j<k and a@b>.4 and b@c>.4 and a@c>.4]); T/=np.linalg.norm(T,axis=1)[:,None]; tt=np.arccos((d@T.T).max(1).clip(-1,1)); h=.10*np.exp(-(an/.20)**4)-.07*np.exp(-((an-.30)/.07)**2)+.06*np.exp(-(tt/.16)**2); V=d*(R*(1+h))[:,None]; c=mix((.30,.46,.72),(.86,.84,.60),np.clip((h+.05)/.13,0,1)); ob=cmesh('pol_',V,f,c,vmat('polm',rough=.45,bump=.15,ns=14,coat=.3,mott=.08)); me=ob.data; bpy.data.objects.remove(ob); return me
+def starcell(seed=1,n=6,h=.05,ax=(0,0,-1),R=.62):
+    """a motor nerve cell: soft many-armed body, returns V,F at size ~1"""
+    q=R3(seed); B=[]
+    for k in range(n):
+        a=2*np.pi*k/n+q.uniform(-.25,.25)+.5; v=A_([math.cos(a),q.uniform(-.25,.25),math.sin(a)]); p=v*.35; ra=.24
+        for j in range(3): p1=p+v*.42*(1-.12*j); B.append((p,p1,ra,ra*.62)); p=p1; ra*=.62; v=v+q.normal(0,.28,3); v/=np.linalg.norm(v)
+    def fn(P):
+        d=_ell(P,(0,0,0),(R,R*.8,R))
+        for a in B: d=smin(d,_cap(P,*a),.16)
+        return d+.02*nz(P,3,seed)
+    return sdfmesh(fn,[-2.1]*3,[2.1]*3,h)
