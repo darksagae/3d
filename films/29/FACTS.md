@@ -20,13 +20,14 @@ No lecture PDFs were attached to this chat, so the script follows the topics in 
 | 18, 19 | Perforin, granzyme, apoptosis; the killer survives | Textbook |
 | 20, 21 | Germinal centre selection; IgM first, then class switch | Textbook |
 | 21 | About 2,000 antibodies per second | Widely quoted textbook figure. **Not confirmed by a source read today** |
-| 22 | IgG crosses the placenta, IgA is in milk | Textbook |
 | 24 | Vaccine types: live BCG, measles, rotavirus, yellow fever; inactivated polio; tetanus toxoid; hepatitis B protein; mRNA | Textbook, WHO position papers |
 | 26 | Conjugate vaccines; typhoid conjugate vaccine from 6 months | WHO typhoid fact sheet; WHO position paper August 2026 (WER 101:166); PMC10236511 |
 | 27 | Uganda: BCG, polio, hepatitis B at birth | Hepatitis B birth dose launched September 2025 (gavi.org, 31 October 2025) and given with BCG and oral polio (PATH brief 2026) |
 | 27 | Malaria vaccine added in 2025 | April 2025, 107 high-burden districts (Gavi joint appraisal; Nile Post, 27 January 2026) |
 | 27 | Live vaccines: avoid in severe immune weakness, most in pregnancy | UK Green Book chapter 6; Australian Immunisation Handbook; WHO TB platform for BCG |
 | 29 | Perforation of a Peyer patch, blood culture | PMC3464234; Kasese outbreak, Uganda, 2008 to 2009 (many perforations). "Third week" is textbook |
+
+Simplified in the pictures: sizes and distances are not to scale, and a killed cell or a division takes hours, not seconds.
 
 ## Unsure, please decide
 - **Typhoid vaccine in Uganda.** It was not in the national schedule in January 2025 (onehealthtrust.org), and an advocacy fact sheet of February 2026 still speaks of its "potential". I found no launch. The script therefore does not say that Uganda gives it. Kenya began in July 2025 (gavi.org).

@@ -1,3 +1,5 @@
 # Film 29: The immune army
 
-Status: being prepared by the main agent
+READY FOR REVIEW
+
+Agent 4 made the script, fact check, 16 clips (12 scene files, four used twice) and review sheets. That is more than the 11 clips asked for, because each picture belongs to a sentence. See the questions at the end of FACTS.md. No full render has been started.
