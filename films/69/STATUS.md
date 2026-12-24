@@ -23,3 +23,4 @@ Agent 9, `jobs.txt`. Voice, labels and final edit: main agent.
   - black broken lines along both edges of the vessel wall
   - the blood meal still pokes out under the belly while it fills (f0100) and covers the belly at the end (f0160)
   - the mouthpart still stops at the skin
+- sticky2: 81 of 81 pictures, none black, broken or missing. Replaces sticky. Fixed: blood now piles up behind the block instead of vanishing. Still there, not changed: normal red cells overlap into a tangled clump and some cut through the infected cells.
