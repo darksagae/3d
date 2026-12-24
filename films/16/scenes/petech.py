@@ -10,7 +10,7 @@ while len(SP)<46:   # places of the spots on the surface
     if all(np.hypot(p[0]-q[0],p[1]-q[1])>.36 for q in SP): SP.append((*p,16+r.uniform(0,86),r.uniform(.10,.21)))
 base=[None]
 def topf(x,y,z): P=np.column_stack([x,y]); c=np.tile(A_([.40,.235,.16]),(len(x),1))*(1+.05*nz(P,5,2)-.10*np.exp(-(np.abs(np.sin(x*5+1.2*np.sin(y*3)))*np.abs(np.sin(y*5.5+1.1*np.sin(x*2.6))))/.05))[:,None]; base[0]=(x,y,c); return c
-O1,O2_=section((-6.2,6.2),zt,-7,colf,y=Y0,topf=topf,nx=560,nz_=420,back=5.6,ny=260); 
+O1,O2_=section((-6.2,6.2),zt,-9.5,colf,y=Y0,topf=topf,nx=560,nz_=420,back=5.6,ny=260); 
 base1=[None]; me=O1.data; V=np.empty(len(me.vertices)*3); me.vertices.foreach_get('co',V); V=V.reshape(-1,3); d_=zt(V[:,0],V[:,1])-V[:,2]; C1=colf(V[:,0],V[:,2],d_)
 # capillary loops and the small vessels that feed them, lying in the cut face
 cm=F_('cap',(.80,.16,.13),bump=.2,nscale=5,coat=.4); vm=F_('ven',(.50,.13,.24),bump=.2,nscale=5,coat=.4); LX=[-2.75,-1.65,-.55,.55,1.65,2.75]; zq=lambda x:float(zt(A_([x]),A_([Y0]))[0])
