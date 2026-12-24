@@ -6,7 +6,8 @@ def col(x,z,d):
     fat=sm((d-4.6-.25*np.sin(x*1.7))/.3); gx=np.sin(x*4+np.floor((d)*2.2)*1.6)*np.sin(d*6.9); c=paint(c,fat,(.94,.76,.36)); c=paint(c,fat*(np.abs(gx)<.10),(.80,.52,.24)); red=RD*np.exp(-((x-.6)/2.4)**2)*(1-ep*.4)*(d>.2)*(1-fat*.6); return paint(c,red*.55,(.86,.12,.10))
 def top(x,y,z): c=np.tile(A_([.86,.60,.46]),(len(x),1))*(1+.05*nz(np.column_stack([x,y]),5,2)[:,None]); return paint(c,RD*.6*np.exp(-((x-.6)/2.3)**2-(y/2.4)**2),(.90,.20,.16))
 SW=RD=0.; S=[None,None]; view=std((2.2,-14.5,6.6),(.1,0,-.7),fs=1.6)
-wd=F_('wood',(.44,.25,.10),rough=.7,bump=.6,nscale=7,coat=0); t=np.linspace(0,1,40); inst(tubedr(np.column_stack([2.9-2.5*t,-1.36+0*t,4.6-4.7*t]),.20*(1-t)**.5+.015,wd,10)); r=R3(1); B=[(cocci(R=.075),A_([r.normal(.45,.45),-1.42,r.normal(-.35,.45)]),r.uniform(0,6,3)) for _ in range(20)]
+CLEAN=os.environ.get('CLEAN')   # CLEAN=1: healing, splinter and bacteria are gone
+wd=F_('wood',(.44,.25,.10),rough=.7,bump=.6,nscale=7,coat=0); t=np.linspace(0,1,40); None if CLEAN else inst(tubedr(np.column_stack([2.9-2.5*t,-1.36+0*t,4.6-4.7*t]),.20*(1-t)**.5+.015,wd,10)); r=R3(1); B=[(cocci(R=.075),A_([r.normal(.45,.45),-1.42,r.normal(-.35,.45)]),r.uniform(0,6,3)) for _ in range(0 if CLEAN else 20)]
 vs=F_('vs',(.70,.07,.06),coat=.4); vb=F_('vb',(.22,.20,.48),coat=.4); PX=[]
 for z0,m,w,s in ((-1.7,vs,1.,1),(-2.35,vb,1.2,2)): x=np.linspace(-6,6,90); PX.append((np.column_stack([x,-1.34+0*x,z0+.22*np.sin(x*1.1+s)]),m,.17*w))
 for x0 in np.arange(-5,5.4,1.02): a=np.linspace(0,1,40); PX.append((np.column_stack([x0+.20*np.sin(a*2*np.pi*.5)*np.where(a<.5,1,1)+.42*(a-.5),-1.34+0*a,-1.6+3.0*np.sin(np.pi*a)**.55]),vs,.055))

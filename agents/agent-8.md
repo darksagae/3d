@@ -1,8 +1,12 @@
 # Agent 8: Brain and nerves
 
-Branch: `agent-8`. You work only on this branch and only on the films below. Read `RULES.md` first. You only render films whose `STATUS.md` says READY TO RENDER.
+Branch: `agent-8`. You work only on this branch and only on the films below. Read `RULES.md` first.
 
 About 156 minutes of film.
+
+## NOW: build film 53, then film 56
+
+Read `agents/BUILD.md` and follow it. The older render and correction jobs below are finished and accepted; do not repeat them.
 
 ## START HERE: film 57 (READY TO RENDER)
 
