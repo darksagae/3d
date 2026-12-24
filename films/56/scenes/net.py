@@ -32,5 +32,5 @@ def frame(f):
     k=0
     for c,a,i in AX:
         for j in (0,1):
-            o=SK[k]; k+=1; t0=84+3*i+j*11+Pn*max(0,math.floor((f-84-3*i-j*11)/Pn)); u=(f-t0)/16.; ok=0<=u<=1 and t0<212; put(o,c[int(np.clip(u,0,1)*39)]+A_([0,-.08,0]),s=.095*math.sin(np.pi*np.clip(u,0,1))**.6+1e-4,hide=not ok)
+            o=SK[k]; k+=1; t0=84+3*i+j*11+Pn*max(0,math.floor((f-84-3*i-j*11)/Pn)); u=(f-t0)/16.; ok=0<=u<=1 and t0<212; put(o,c[int(np.clip(u,0,1)*39)]+A_([0,-.08,0]),s=.095*math.sin(np.pi*np.clip(u,0,1))**1.2+1e-4,hide=not ok)
     for o,i,a,R,u,h in KI: p,s=EX[i]; t=96+3*i+80*u; e=ss(f,t,t+20); put(o,A_(p)+A_([math.cos(a)*R*s*(.35+.65*e),-.35-.2*e,math.sin(a)*R*s*(.35+.65*e)])+.06*A_([math.sin(f*.06+h[0]),0,math.cos(f*.05+h[1])]),s=max(e,.01)**.5,hide=e<=.02)

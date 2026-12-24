@@ -16,10 +16,10 @@ for i in range(26): HO.append((inst(hm),[inst(pc) for _ in range(3)],-30+8*i,q.u
 CB=[(inst(cb),i,q.uniform(0,6,3)) for i in range(7)]; view=std((.3,-13.2,1.2),(0,0,.15),fs=2.8)
 def frame(f):
     a=.35*math.sin(2*np.pi*f/180); Bz.rotation_euler=(0,0,a)
-    for o,x,y,t in EN: k=1. if t==0 else ss(f,t+24,t+52); put(o,(x,y,-1.45-1.6*(1-k)),(0,.10*math.sin(f*.12+x),0),hide=k<.01)
+    for o,x,y,t in EN: k=1. if t==0 else ss(f,t+24,t+52); put(o,(x,y,-1.45-1.6*(1-k)),(0,.10*math.sin(f*.12+x),0),s=max(ss(k,0,.35),.01),hide=k<.004)
     for o,pp,t,j,h,i in HO:
         u=(f-t)/64.; cut=(i%6==0) if t+32<74 else (i%6!=0); en=EN[(i%3) if t+32<88 else (i%5)]; tx=(en[1],en[2]-.35,-.62)
-        if cut: p=_PI([0,.5,1],A_([[-4.4,-1.2,-.2+j],[tx[0]-.6,tx[1],-.1+.4*j],list(tx)]))(np.clip(u*2,0,1)); w=ss(u,.5,.56); put(o,p,h*(1-ss(u,.35,.5))+A_([.02,.02,.01])*f,s=max(1-w,.01),hide=w>.98 or u<0)
+        if cut: p=_PI([0,.5,1],A_([[-4.4,-1.2,-.2+j],[tx[0]-.6,tx[1],-.1+.4*j],list(tx)]))(np.clip(u*2,0,1)); w=ss(u,.5,.66); put(o,p,h*(1-ss(u,.35,.5))+A_([.02,.02,.01])*f,s=max(1-w,.01),hide=w>.98 or u<0)
         else: p=_PI([0,.5,1],A_([[-4.4,-1.2,-.2+j],[0,-1.3,.0+.5*j],[4.6,-1.2,-.1+j]]))(np.clip(u,0,1)); w=0; put(o,p,h+A_([.02,.02,.01])*f,s=1,hide=u<0 or u>1)
-        for n,b in enumerate(pp): v=(u-.5)/.5; put(b,A_(tx)+A_([(n-1)*.35*min(v*4,1)+3.9*max(v,0)**1.6*(1 if tx[0]>-1 else 1),-.2*n,.25*(n%2)+.5*max(v,0)]),s=min(ss(u,.5,.56),1)+1e-3,hide=not(cut and 0<=v<=1.35))
+        for n,b in enumerate(pp): v=(u-.5)/.5; put(b,A_(tx)+A_([(n-1)*.35*min(v*4,1)+3.9*max(v,0)**1.6*(1 if tx[0]>-1 else 1),-.2*n,.25*(n%2)+.5*max(v,0)]),s=ss(u,.5,.66)*(1-ss(v,1.0,1.3))+1e-3,hide=not(cut and 0<=v<=1.35))
     for o,i,h in CB: a_=ss(f,16+4*i,60+4*i); put(o,A_([-4.6+(1.9+.95*i)*a_,-1.0+.25*(i%3),-2.75-.35*(i%4)])+.12*A_([math.sin(f*.05+i),0,math.cos(f*.04+i)]),h+A_([.02,.015,.01])*f)
