@@ -22,7 +22,7 @@ Places are (from left, from top) as parts of the picture. Blocks are counted fro
 | 21, 22, 27 | mend | 0 to 200, loop 200-239 (block 27: from 100) |
 | 23 | sglt | same timing as tubule |
 | 24 | dig | 0-40 weak beat, 40-150 more calcium, loop 160-199 |
-| 25 | tubule 0-60 (salt goes back into the body), then dilate loop 200-239 | |
+| 25 | tubule, then dilate | tubule 0-60 (salt goes back into the body), then dilate loop 200-239 |
 | 26 | scale | 0-160, needle climbs 20 to 110 |
 
 No clip shows an echo, ECG, X ray or tablets. Block 15 shows the stretched heart itself.
