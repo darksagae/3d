@@ -162,12 +162,12 @@ def std(loc=(.6,-12,2.2),tgt=(0,0,0),lens=40,fs=1.,up=(0,0,1),bg=(.040,.012,.014
 class Tube:   # small vessel along x, opened at the front. set(R(x)->radius) ; cells flow inside
     def __init__(s,x=(-7,7),z=0,y=0,wall=.16,m=None,m2=None,n=0,Rc=.42,seed=1,sp=2.4,q=.7,back=True,rb=None):
         s.x=np.linspace(*x,160); s.a=np.linspace(0,np.pi,60); s.X,s.A=np.meshgrid(s.x,s.a,indexing='ij'); s.z=z; s.y=y; s.w=wall; m=m or F_('ti',(.80,.30,.24),bump=.3,nscale=4); m2=m2 or F_('to',(.72,.46,.36),bump=.35,nscale=4); g=grid(160,60); s.i=obj(np.zeros((9600,3)),g,m); s.o=obj(np.zeros((9600,3)),g[:,::-1],m2); s.r=[obj(np.zeros((320,3)),grid(160,2) if k else grid(160,2)[:,::-1],m2) for k in (0,1)]
-        r=R3(seed); me=rbcd(Rc,rb); s.c=[(inst(me),r.uniform(0,2*np.pi),r.uniform(0,1)**.5*q,r.uniform(),r.uniform(0,6,3),i) for _ in range(n) for i in range(int((x[1]-x[0])/sp)+1)]; s.sp=sp; s.L=x; s.Rc=Rc
-    def set(s,R,f=None,cz=None,v=1.,T=40,stop=None):
+        r=R3(seed); me=rbcd(Rc,rb); s.c=[(inst(me),r.uniform(0,2*np.pi),r.uniform(0,1)**.5*q,r.uniform(),r.uniform(0,6,3),i) for _ in range(n) for i in range(int((x[1]-x[0])/sp)+1)]; s.sp=sp; s.L=x; s.Rc=Rc; s.per=(int((x[1]-x[0])/sp)+1)*sp   # whole number of spacings: no gap in the stream
+    def set(s,R,f=None,cz=None,v=1.,T=40,stop=None,mp=None):
         Rx=np.broadcast_to(np.asarray(R(s.x),float),s.x.shape); zc=(cz(s.x) if cz else 0*s.x)+s.z; s.Rx=Rx; s.zc=zc
         def cyl(r): return np.stack([s.X,s.y+r[:,None]*np.sin(s.A),zc[:,None]+r[:,None]*np.cos(s.A)],-1).reshape(-1,3)
         setv(s.i,cyl(Rx)); setv(s.o,cyl(Rx+s.w))
         for k,o in zip((1,-1),s.r): setv(o,np.stack([np.repeat(s.x,2),np.full(320,s.y),np.column_stack([zc+k*Rx,zc+k*(Rx+s.w)]).ravel()],-1))
         if f is not None:
             for o,a,q,p,rt,i in s.c:
-                x=s.L[0]+((i+p+f/T*v)*s.sp)%(s.L[1]-s.L[0]+s.sp); R_=float(np.interp(x,s.x,Rx)); z_=float(np.interp(x,s.x,zc)); r=max(.02,R_-s.Rc*.85)*q; put(o,(x,s.y+.15+abs(r*math.sin(a)),z_+r*math.cos(a)),rt+x*.4,hide=x>s.L[1] or (stop is not None and stop(x)))
+                x=s.L[0]+((i+p+f/T*v)*s.sp)%s.per; x,gone=mp(x,q) if mp else (x,False); R_=float(np.interp(x,s.x,Rx)); z_=float(np.interp(x,s.x,zc)); r=max(.02,R_-s.Rc*.85)*q; put(o,(x,s.y+.15+abs(r*math.sin(a)),z_+r*math.cos(a)),rt+x*.4,hide=gone or x>s.L[1] or (stop is not None and stop(x)))
