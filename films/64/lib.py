@@ -21,9 +21,9 @@ def joints(flex):   # flex: 4 lists of (knuckle, middle, end) bending in radians
         O.append((P,r))
     return O
 REST=[(.12,.18,.10),(.10,.18,.10),(.12,.20,.12),(.14,.22,.12)]
-def hand(flex=REST,thumb=0.,waste=0.,h=.042,arm=3.2,fist=None):
+def hand(flex=REST,thumb=0.,waste=0.,h=.042,arm=3.2,tp=None):
     """returns V,F,J ; thumb 0 open .. 1 across the palm; waste 0..1 thin muscles between the bones; J joints"""
-    J=joints(flex); T=[A_([.42,-.12,.38]),A_([.98,-.30,1.02]),A_([1.32,-.36,1.58]),A_([1.50,-.40,2.02])]; T2=[A_([.42,-.12,.38]),A_([.80,-.62,.95]),A_([.72,-.92,1.55]),A_([.50,-1.02,1.98])]; T=[p*(1-thumb)+q*thumb for p,q in zip(T,T2)]
+    J=joints(flex); T=[A_([.42,-.12,.38]),A_([.98,-.30,1.02]),A_([1.32,-.36,1.58]),A_([1.50,-.40,2.02])]; T2=[A_([.42,-.12,.38]),A_([.80,-.62,.95]),A_([.72,-.92,1.55]),A_([.50,-1.02,1.98])]; T=[p*(1-thumb)+q*thumb for p,q in zip(T,T2)] if tp is None else [A_(p,float) for p in tp]
     def fn(P):
         d=smin(_cap(P,(.27,0,-arm-1),(.22,0,-.1),.50,.27),_cap(P,(-.27,0,-arm-1),(-.24,0,-.1),.50,.27),.30); w=waste
         for (Q,r),x in zip(J,(.30,.10,-.12,-.32)): d=smin(d,_cap(P,(x,.02,.15),Q[0]+[0,.03*0,-.05],.24-.03*w,.235),.16-.09*w)
@@ -55,7 +55,7 @@ def handcol(V,F,JT,extra=None):
     c=c*(1+.07*nz(V,7,4)+.05*nz(V,20,5))[:,None]; NL=[]
     for i,(Q,r) in enumerate(list(J)+[(T,.2)]):
         a,b=Q[-2],Q[-1]; u=(b-a)/np.linalg.norm(b-a); sd=np.cross(u,[1.,0,0]) if i<4 else A_([-.35,.94,0]); sd=sd/np.linalg.norm(sd); sd=sd if sd@A_([0,1,.6])>0 or i==4 else -sd; w=np.cross(u,sd); q=b+u*r*.10; P=V-q; x,y,zz=P@w,P@u,P@sd
-        n=((x/(r*.60))**4+(y/(r*.78))**4<1)&(zz>r*.25); c[n]=A_([.66,.40,.32]); n2=n&(y>r*.55); c[n2]=A_([.78,.66,.55]); NL.append((q,u,sd,w,r))
+        n=((x/(r*.60))**4+(y/(r*.78))**4<1)&(zz>r*.25)&(zz<r*1.5); c[n]=A_([.66,.40,.32]); n2=n&(y>r*.55); c[n2]=A_([.78,.66,.55]); NL.append((q,u,sd,w,r))
     if extra: c=extra(V,N,c)
     return np.clip(c,0,1),NL
 _HM=[None]
@@ -68,3 +68,7 @@ def lep(L=.46,R=.075,bend=.05,col=(.62,.12,.24)): return rodd(L,R,F_(f'lep{col}'
 def soft(n,col,alpha,pw=2.5):   # smoke, haze: clear at its edges, never a hard outline
     m=see(n,col,alpha,rough=1.,coat=0); nt=m.node_tree; P=nt.nodes['Principled BSDF']; w=nt.nodes.new('ShaderNodeLayerWeight'); w.inputs[0].default_value=.5; a=nt.nodes.new('ShaderNodeMath'); a.operation='SUBTRACT'; a.inputs[0].default_value=1; p=nt.nodes.new('ShaderNodeMath'); p.operation='POWER'; p.inputs[1].default_value=pw; q=nt.nodes.new('ShaderNodeMath'); q.operation='MULTIPLY'; q.inputs[1].default_value=alpha
     L=nt.links.new; L(w.outputs['Facing'],a.inputs[1]); L(a.outputs[0],p.inputs[0]); L(p.outputs[0],q.inputs[0]); L(q.outputs[0],P.inputs['Alpha']); return m
+def basis(o,X,Y,Z,p,s=1.):   # place an object by its three axes
+    o.matrix_world=Matrix([[X[i]*s,Y[i]*s,Z[i]*s,p[i]] for i in range(3)]+[[0,0,0,1]])
+def sleeve(par,z0=-6,z1=-2.2,col=(.86,.87,.88)):   # cuff of a white coat around the forearm
+    t=np.linspace(0,1,50); a=np.linspace(0,2*np.pi,73); Tt,A=np.meshgrid(t,a,indexing='ij'); R=.86+.05*np.sin(Tt*26+3*np.sin(A))+.03*nz(np.stack([Tt*9,A*2],-1).reshape(-1,2),1.4,4).reshape(Tt.shape); X=np.stack([R*1.05*np.cos(A),R*.86*np.sin(A),z1+(z0-z1)*Tt],-1); R2=X[0]*A_([.93,.93,1]); X=np.concatenate([R2[None]+A_([0,0,-.25]),X]); return inst(data(X.reshape(-1,3),grid(51,73),F_('coat_',col,rough=.8,bump=.3,nscale=30,mottled=.06,coat=0)),par=par)
