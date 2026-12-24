@@ -1,4 +1,5 @@
 # film 29 kit: Salmonella (with or without the Vi sugar coat), antibodies, dendritic cell, gut lining
+F_("nu",(.34,.12,.30),bump=.35,nscale=6,mottled=.3)
 SALM=lambda:F_('sal',(.24,.50,.30),bump=.3,nscale=9,coat=.35); ECOL=lambda:F_('eco',(.62,.44,.20),bump=.3,nscale=9,coat=.35)
 def germ(m=None,L=.30,R=.12,vi=False,fl=7,seed=1):
     """rod with flagella all round; vi=True adds a clear sugar coat"""
@@ -24,13 +25,13 @@ def dendritic(R=.9,seed=5,arms=9,La=1.1,cut=-.33):
 EPc=(.90,.58,.50)
 def epcell(w=.62,h=2.0,kind='ent',seed=0,par=None):
     """tall gut lining cell cut open at the front, foot at z=0, brush border on top. kind: ent, gob (goblet), M"""
-    e=empty(); e.parent=par; q=R3(seed+3); mem=F_('ep'+kind,{'ent':EPc,'gob':(.86,.60,.54),'M':(.70,.60,.74)}[kind],bump=.25,nscale=5,coat=.2); cy=F_('epc'+kind,{'ent':(.96,.74,.66),'gob':(.94,.76,.70),'M':(.86,.78,.88)}[kind],rough=.6,bump=.25,coat=.05)
+    e=empty(); e.parent=par; q=R3(abs(seed)+3); mem=F_('ep'+kind,{'ent':EPc,'gob':(.86,.60,.54),'M':(.70,.60,.74)}[kind],bump=.25,nscale=5,coat=.2); cy=F_('epc'+kind,{'ent':(.96,.74,.66),'gob':(.94,.76,.70),'M':(.86,.78,.88)}[kind],rough=.6,bump=.25,coat=.05)
     n=40; th=np.linspace(0,np.pi,n); zz=np.linspace(0,1,50); wd=w*.485*(1-.07*np.sin(np.pi*zz)+(0 if kind!='gob' else -.10*np.exp(-((zz-.12)/.15)**2))); Z=zz*h
     V=np.stack([wd[:,None]*np.sign(np.cos(th))*np.abs(np.cos(th))**.45,.0+.95*np.abs(np.sin(th))**.45*np.ones((50,1)),np.repeat(Z[:,None],n,1)],-1); o=obj(V.reshape(-1,3),grid(50,n),mem); o.parent=e
     X=np.linspace(-1,1,16); FV=np.stack([wd[:,None]*X[None],.012*np.sin(9*Z[:,None]+4*X[None]+seed),np.repeat(Z[:,None],16,1)],-1); o=obj(FV.reshape(-1,3),grid(50,16)[:,::-1],cy); o.parent=e
     for s_ in (-1,1): o=inst(tubedr(np.column_stack([s_*wd,0*Z-.01,Z]),.022,mem,6),par=e)
     T=np.linspace(-1,1,16); Yt=np.linspace(0,.95,12); o=obj(np.stack(np.meshgrid(T*wd[-1],Yt,[h],indexing='ij'),-1).reshape(-1,3),grid(16,12)[:,::-1],mem); o.parent=e
-    nu=F_('nu'); inst(ball(nu,3,(w*.27,w*.2,w*.42),b=.05,seed=seed),(0,.0,h*(.26 if kind!='gob' else .16)),par=e)
+    nu=F_('nu'); inst(ball(nu,3,(w*.27,w*.2,w*.42),b=.05,seed=abs(seed)),(0,.0,h*(.26 if kind!='gob' else .16)),par=e)
     if kind=='ent': 
         mv=tubed([[0,0,0],[0,0,.08],[0,0,.17]],.017,F_('mvl',(.98,.76,.68),coat=.3),6); [inst(mv,(x,y,h),par=e) for x in np.linspace(-.44,.44,11)*w*1.0 for y in np.arange(.0,.95,.09)]
         mt=ball(F_('mit',(.60,.22,.18)),2,(.035,.03,.08)); [inst(mt,(q.uniform(-.30,.30)*w,-.0,h*q.uniform(.50,.90)),(0,q.uniform(-.5,.5),0),par=e) for _ in range(9)]
