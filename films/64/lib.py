@@ -72,3 +72,29 @@ def basis(o,X,Y,Z,p,s=1.):   # place an object by its three axes
     o.matrix_world=Matrix([[X[i]*s,Y[i]*s,Z[i]*s,p[i]] for i in range(3)]+[[0,0,0,1]])
 def sleeve(par,z0=-6,z1=-2.2,col=(.86,.87,.88)):   # cuff of a white coat around the forearm
     t=np.linspace(0,1,50); a=np.linspace(0,2*np.pi,73); Tt,A=np.meshgrid(t,a,indexing='ij'); R=.86+.05*np.sin(Tt*26+3*np.sin(A))+.03*nz(np.stack([Tt*9,A*2],-1).reshape(-1,2),1.4,4).reshape(Tt.shape); X=np.stack([R*1.05*np.cos(A),R*.86*np.sin(A),z1+(z0-z1)*Tt],-1); R2=X[0]*A_([.93,.93,1]); X=np.concatenate([R2[None]+A_([0,0,-.25]),X]); return inst(data(X.reshape(-1,3),grid(51,73),F_('coat_',col,rough=.8,bump=.3,nscale=30,mottled=.06,coat=0)),par=par)
+# left foot: leg along +z, toes to +x, big toe on the -y side; drop = angle at the ankle, + = toes fall
+TOE=[((2.28,-.56,-1.08),(.46,.42),.235),((2.42,-.20,-1.12),(.44,.32),.155),((2.32,.10,-1.14),(.40,.28),.15),((2.14,.38,-1.15),(.36,.25),.145),((1.88,.64,-1.16),(.33,.22),.145)]
+def foot(drop=0.,curl=.15,pit=0.,pc=(2.10,-.50,-1.36),h=.045,leg=5.):
+    c,s=math.cos(drop),math.sin(drop); Ry=A_([[c,0,s],[0,1,0],[-s,0,c]]); T=[]
+    for (b,L,r) in TOE:
+        q=[A_(b)]; a=-.10
+        for l in L: a+=curl; q.append(q[-1]+A_([math.cos(a)*l,0,-math.sin(a)*l]))
+        T.append((q,r))
+    def fn(P0):
+        P=P0@Ry; d=_ell(P,(-.66,0,-.98),(.52,.44,.52)); d=smin(d,_cap(P,(-.50,0,-.55),(.45,.0,-.62),.42,.44),.34); d=smin(d,_cap(P,(-.62,0,-1.12),(.7,.12,-1.10),.36,.26),.26); d=smin(d,_cap(P,(-.10,0,-.25),(1.6,-.12,-.86),.50,.27),.32); d=smin(d,_cap(P,(-.55,.26,-1.14),(1.7,.52,-1.16),.27,.20),.25)
+        for i,(q,r) in enumerate(T): d=smin(d,_cap(P,(.35,-.28+.14*i,-.62-.06*i),q[0],.27,r*(1.22 if i==0 else 1.15)),.16)
+        d=smin(d,_ell(P,(2.1,-.42,-1.16),(.34,.34,.22)),.16); d=smin(d,_ell(P,(1.85,.30,-1.20),(.36,.48,.17)),.18)
+        for q,r in T:
+            f=smin(_cap(P,q[0],q[1],r*1.02,r*.93),_cap(P,q[1],q[2],r*.98,r*.92),.04); d=smin(d,f,.07)
+        for m in ((-.05,-.44,-.02),(-.15,.44,-.12)): d=smin(d,_ell(P,m,(.20,.13,.22)),.14)
+        g=_cap(P0,(-.22,0,leg),(-.10,0,.05),.92,.46); g=smin(g,_ell(P0,(-.55,0,3.4),(.72,.80,1.5)),.4); g=smin(g,_cap(P0,(-.58,0,1.7),(-.62*c-.75*s*0,0,-.35),.24,.17),.22); d=smin(d,g,.24)
+        if pit>0: d=np.maximum(d,-(_ell(P,pc,(.32*pit**.5,.29*pit**.5,.30*pit))*1.0))
+        return d+.006*nz(P,5,2)
+    V,F=sdfmesh(fn,[-1.75,-1.15,-3.4] if abs(drop)>.02 else [-1.75,-1.15,-1.7],[3.55,1.2,leg-.4],h); return V,F,(T,Ry)
+def footcol(V,F,JT,extra=None):
+    T,Ry=JT; P=V@Ry; N=normals(V,F); M=N@Ry; pw=np.clip(-M[:,2]*2.4-.1,0,1)*(P[:,2]<-.75); c=np.tile(SKD,(len(V),1))*(1-pw[:,None])+SKP*1.03*pw[:,None]
+    c=c*(1+.07*nz(P,6,4)+.05*nz(P,18,5))[:,None]
+    for q,r in T:
+        a,b=q[-2],q[-1]; u=(b-a)/np.linalg.norm(b-a); sd=A_([-u[2],0,u[0]]); D=P-(b+u*r*.15); x,y,zz=D[:,1],D@u,D@sd; n=((x/(r*.66))**4+(y/(r*.62))**4<1)&(zz>r*.3)&(zz<r*1.5); c[n]=A_([.66,.42,.33]); c[n&(y>r*.42)]=A_([.76,.66,.55])
+    if extra: c=extra(P,M,c)
+    return np.clip(c,0,1)
