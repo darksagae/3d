@@ -1,8 +1,12 @@
 # Agent 2: Blood
 
-Branch: `agent-2`. You work only on this branch and only on the films below. Read `RULES.md` first. You only render films whose `STATUS.md` says READY TO RENDER.
+Branch: `agent-2`. You work only on this branch and only on the films below. Read `RULES.md` first.
 
 About 161 minutes of film.
+
+## NOW: build film 9, then film 16
+
+Read `agents/BUILD.md` and follow it. The older render and correction jobs below are finished and accepted; do not repeat them.
 
 ## START HERE: two corrected scenes of film 2 (READY TO RENDER)
 

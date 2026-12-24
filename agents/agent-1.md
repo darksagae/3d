@@ -1,8 +1,12 @@
 # Agent 1: Heart
 
-Branch: `agent-1`. You work only on this branch and only on the films below. Read `RULES.md` first. You only render films whose `STATUS.md` says READY TO RENDER.
+Branch: `agent-1`. You work only on this branch and only on the films below. Read `RULES.md` first.
 
 About 145 minutes of film.
+
+## NOW: build film 3, then film 4
+
+Read `agents/BUILD.md` and follow it. The older render and correction jobs below are finished and accepted; do not repeat them.
 
 ## START HERE: re-render one scene of film 2 (READY TO RENDER)
 
