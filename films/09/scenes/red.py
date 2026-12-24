@@ -18,22 +18,22 @@ def frame(f):
     R0=np.interp(f,[0,24,60,90,126,150],[1.22,1.26,1.04,1.06,.88,.86]); wob=A_([0,0,.03*math.sin(f*.11)])
     d1=ss(f,26,62); d2=ss(f,90,126); en=ss(f,152,184); hol=ss(f,186,206); nsc=np.interp(f,[0,60,120,150],[1,.92,.74,.62])
     # first division: the second daughter drifts away down and to the left, the second division the same to the right
-    a1,a2=-2.35,-.55; el1=.98*d1*R0; el2=.98*d2*R0; w1=ss(f,60,100); w2=ss(f,124,160)
+    a1,a2=-2.35,-.55; el1=.98*d1*R0; el2=.98*d2*R0; w1=ss(f,60,88); w2=ss(f,124,160)
     def shrink(C):
         for o,q in C.nuc: 
             pass
-    for T,on,el,an,w,off in ((TW[0],f<76,el1,a1,w1,A_([-1.6,.6,-2.6])),(TW[1],f>=76,el2,a2,w2,A_([2.0,.8,-2.9]))):
+    for T,on,el,an,w,off in ((TW[0],f<88,el1,a1,w1,A_([-1.6,.6,-2.6])),(TW[1],f>=88,el2,a2,w2,A_([2.0,.8,-2.9]))):
         u=A_([math.cos(an),0,math.sin(an)]); cc=S+wob
         # b is the daughter that goes; a stays with the camera
         T.go(cc,el,an,R0,ca=cc-u*el*(1-w),cb=cc+u*el+off*w); hide(T.a.e,not on); 
-        if T is TW[1] and f<76: hide(T.b.e,True)
+        if T is TW[1] and f<88: hide(T.b.e,True)
         if T is TW[1] and not on: continue
     # nucleus shrinks inside the cell
     for T in TW:
         for C in (T.a,T.b):
             o,q=C.nuc[0]; m=q.mean(0); V=(q-m)*nsc+m; g=(-1 if C is T.a else 1); T_=T
             el=el1 if T is TW[0] else el2; an=a1 if T is TW[0] else a2; u=A_([math.cos(an),0,math.sin(an)]); W=V*R0; t=W@u*g; tt=np.where(t<-el,-el,t) if el>=1e-3 else t; setv(o,W+((tt-t)*g)[:,None]*u)
-    if f>=76:
+    if f>=88:
         C=TW[1].a; e=A_([.62,0,.78]); cc=A_(C.e.location)
         if f>=140:
             k1=ss(f,140,156); body=.72*(1-.10*en)
