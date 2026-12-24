@@ -1,3 +1,1 @@
-# Film 46: Hepatitis to cirrhosis to cancer
-
-Status: being prepared by the main agent
+Film 46: being built by agent 6. Script and fact check done; scenes next.
