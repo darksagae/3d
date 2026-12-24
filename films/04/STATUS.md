@@ -1,3 +1,3 @@
 # Film 4: High blood pressure
 
-Status: being prepared by the main agent
+IN WORK (agent 1): script and fact check done, scenes next.
