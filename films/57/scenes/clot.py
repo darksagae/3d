@@ -11,9 +11,9 @@ if MD=='pull':
 view=std((.8,-13.0,2.2),(0,0,0)); th7=np.linspace(0,2*np.pi,7)
 def frame(f):
     cx=2.0; blk=lambda x:x>cx-1.8
-    if MD=='arrive': u=ss(f,0,60); cx=-9+11*u; TU.set(RF,min(f,62)+8*(1-math.exp(-max(0,f-62)/8)),stop=(lambda x:x>cx-2.) if f>20 else (lambda x:abs(x-cx)<2.1)); D=0.
+    if MD=='arrive': D=0.; u=ss(f,0,60); cx=-9+11*u; TU.set(RF,(11*u+.10*math.sin(f*.16)*ss(f,60,75))/2.4*40,stop=lambda x:abs(x-cx)<2.0);   # the clot rides with the blood, then holds it back
     elif MD=='lyse': D=ss(f,10,112); TU.set(RF,max(0,f-52),stop=(lambda x:x>.1) if f<56 else None)
-    else: D=0.; mv=ss(f,82,148); cx=2.0-11.5*mv; TU.set(RF,max(0,f-104),stop=(lambda x:x>-.2-0) if f<92 else (lambda x:x<cx+2.2 and mv<.98))
+    else: D=0.; mv=ss(f,82,148); cx=2.0-11.5*mv; TU.set(RF,0,mp=(lambda x,q:(x+cx-2.,x>-.1)) if f<118 else (lambda x,q:(x-14.*(1-ss(f,118,150)),False)))   # held blood follows the clot out, then fresh blood streams in
     for o,p,rt,s,u in CL: k=1-ss(D,u*.8,u*.8+.2); sq=float(np.clip(RF(A_([cx+p[0]]))[0]/1.25,.6,1)); put(o,(cx+p[0]+1.2*D*(1-k),.12+abs(p[1])*sq*.75-.3,p[2]*sq),rt,s=max(s*k,1e-3),hide=k<=.03)
     for o,u in FB: put(o,(cx,.0,0),s=.92,hide=D>u*.6+.05)
     if MD=='pull':

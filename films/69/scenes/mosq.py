@@ -25,6 +25,6 @@ view=std((1.6,-11.6,2.8),(.15,0,-.8),fs=2.2,bg=(.010,.016,.034)); cyc.area('moon
 def frame(f):
     if NET: u=ss(f,0,40); bb=ss(f,46,60); fall=ss(f,60,120); put(e,(-5.5*(1-u)*.8-.2-1.2*bb*.4,3.2*(1-u)-.10+.7*bb,2.4*(1-u)+.6-7.5*fall**1.7),(.2+2.4*fall,-.1-1.8*fall,-1.2+.5*fall)); fl=1-ss(f,56,70)
     else:
-        u=ss(f,0,46); put(e,(-4.2*(1-u),.35,3.6*(1-u)),(0,-.10*(1-u),0)); fl=1-ss(f,44,52); st_.location.z=-.62+.95*(1-ss(f,56,76)); st_.location.x=1.25-.60*(1-ss(f,56,76)); g=ss(f,80,160); ABR.scale=(1,.25+.95*g,.25+.95*g); TU.set(lambda x:.46+0*x,f)
+        u=ss(f,0,46); put(e,(-4.2*(1-u),.35,3.6*(1-u)),(0,-.10*(1-u),0)); fl=1-ss(f,44,52); st_.location.z=-.62+.95*(1-ss(f,56,76)); st_.location.x=1.25-.60*(1-ss(f,56,76)); g=ss(f,80,160); ABR.scale=(1,.25+.95*g,.25+.95*g); ABR.hide_render=g<.12; TU.set(lambda x:.46+0*x,f)
     if NET: ABR.scale=(.01,)*3
     for o,s_ in WI: o.rotation_euler=(s_*(.9*math.sin(f*2.3)*fl+.12),0,s_*(-.25-.75*fl))
