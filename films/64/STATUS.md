@@ -1,3 +1,6 @@
 # Film 64: Leprosy
 
-Status: BEING BUILT by agent 9. Script and fact check done. Scenes next.
+**READY FOR REVIEW** (agent 9, 24 December 2026)
+
+30 blocks, about 8.5 minutes. 11 clips, 1,226 pictures at step 2. Not rendered yet.
+Read `FACTS.md` for the claims to check and `POINTERS.md` for the labels.
