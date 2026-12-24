@@ -41,7 +41,7 @@ for k,i,t in EV:
 em=molecule('ethanol',(.96,.94,.88),.10,r=.72,b=.28); ET=Bg(em,64,((-3.4,3.4),(-1.6,2.8),(.75,5.2)),3,amp=.35); EB=Bg(em,16,((-3.2,3.2),(-1.2,1.5),(-4.5,-1.2)),13,amp=.35)
 dz=molecule('diazepam',(.95,.82,.36),.066,r=.7,b=.28); DZ=[inst(dz) for _ in range(9)]; view=std((.2,-13.4,4.6),(0,.4,.05),fs=2.6); lp=cyc.area('sp',(0,.5,-4.2),(0,1.5,0),3.,0,(1,.45,.12))
 def frame(f):
-    x_=np.mean([no_(i,f+d) for i in range(6) for d in (-6,-3,0,3,6)])*3.0; st=0 if AL else ss(f,40,62)*(1-ss(f,146,176)); hot=np.clip(.25*x_+.75*st*(.8+.2*math.sin(f*.9)),0,1); cool=max(eth(f)*(1-ss(f,130,190)) if AL else 0, 0 if AL else ss(f,160,186)*.6)
+    x_=np.mean([no_(i,f+d) for i in range(6) for d in (-6,-3,0,3,6)])*3.0; st=0 if AL else ss(f,40,62)*(1-ss(f,146,176)); hot=np.clip(.25*x_+.75*st*(.8+.2*math.sin(f*.35)),0,1); cool=max(eth(f)*(1-ss(f,130,190)) if AL else 0, 0 if AL else ss(f,160,186)*.6)
     setc(wall,np.clip(paint(paint(wc,.65*cool,(.14,.20,.42)),hot*.92,(1.,.46,.12)),0,1)); wall.data.update(); lp.data.energy=420*hot
     for i,g in enumerate(G): z=gz(i,f); put(g.e,(g.x,g.y,ZT+.10+z),(.0,.25*abs(z)/12.,0)); g.g.set(1.0*go_(i,f)); hide(g.e,z<-11.9)
     for i,n in enumerate(N): z=nzz(i,f); put(n.e,(n.x,n.y,ZT-.02+z),(0,.25*abs(z)/12.,0)); n.open(no_(i,f)); hide(n.e,z<-11.9)
