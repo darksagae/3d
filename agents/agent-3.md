@@ -1,8 +1,12 @@
 # Agent 3: How disease works
 
-Branch: `agent-3`. You work only on this branch and only on the films below. Read `RULES.md` first. You only render films whose `STATUS.md` says READY TO RENDER.
+Branch: `agent-3`. You work only on this branch and only on the films below. Read `RULES.md` first.
 
 About 121 minutes of film.
+
+## NOW: build film 23, then film 24
+
+Read `agents/BUILD.md` and follow it. The older render and correction jobs below are finished and accepted; do not repeat them.
 
 ## START HERE: film 22 (READY TO RENDER)
 
