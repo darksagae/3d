@@ -41,3 +41,5 @@ def closeloop(TV,m=3):   # cell i and cell i+m look the same, so moving m spacin
         ch=TV.c[k:k+n]
         for i,c in enumerate(ch): q=ch[i%m]; out.append((c[0],q[1],q[2],q[3],q[4],c[5]))
     TV.c=out
+def fog(y,a=.5,col=(.030,.010,.013)):   # dark veil that pushes the crowd behind it back
+    m=see(f'fog{y}',col,a,rough=1.,coat=0); m.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value=0; return obj([[-14,y,-16],[14,y,-16],[14,y,16],[-14,y,16]],[[0,1,2,3]],m)
