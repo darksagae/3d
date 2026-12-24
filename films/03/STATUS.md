@@ -1,3 +1,3 @@
 # Film 3: The failing heart
 
-Status: being prepared by the main agent
+IN WORK (agent 1): script and fact check done, scenes next.
