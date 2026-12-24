@@ -1,3 +1,4 @@
-# Film 38: Asthma and failing breath
+READY FOR REVIEW
 
-Status: being prepared by the main agent
+Script (30 blocks), fact check, 11 clips, review sheets, jobs and pointers are done. No full render was started.
+Open questions for the main agent are at the end of `FACTS.md`.

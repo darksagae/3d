@@ -1,4 +1,4 @@
-# one small airway, cut across; the open end faces us. MODE: calm loop 0..119 | attack 0..120 then loop 121..240 | saba 0..70 then loop 71..190 | ics 0..120 then loop 121..240
+# one small airway, cut across; the open end faces us. Breathing repeats every 60 frames. MODE: calm loop 0..119 | attack 0..120, loop 121..240 | saba 0..110, loop 120..179 | ics 0..130, loop 130..189
 exec(open(HERE+'/lib.py').read()); MD=os.environ.get('MODE','attack'); r=R3(4)
 KM=dict(calm=[(0,0),(1,0)],attack=[(0,0),(8,0),(58,1),(400,1)],saba=[(0,1),(14,1),(66,0),(400,0)],ics=[(0,0),(400,0)])[MD]; KE=dict(calm=[(0,0),(1,0)],attack=[(0,0),(38,0),(100,1),(400,1)],saba=[(0,1),(400,1)],ics=[(0,1),(12,1),(112,.04),(400,.04)])[MD]; KU=dict(calm=[(0,0),(1,0)],attack=[(0,0),(62,0),(118,1),(400,1)],saba=[(0,1),(14,1),(66,.45),(400,.45)],ics=[(0,.45),(6,.45),(98,0),(400,0)])[MD]
 E0=empty((-.25,0,.75)); E0.rotation_euler=(-.16,0,math.radians(-33)); NT=240; T_=np.linspace(0,2*np.pi,NT); LEN=7.5
