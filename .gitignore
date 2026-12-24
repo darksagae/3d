@@ -12,3 +12,4 @@ real/sim/rbc
 *.onnx.json
 notes/
 films/*/voice/
+films/*/out/

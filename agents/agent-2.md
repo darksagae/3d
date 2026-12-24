@@ -1,20 +1,23 @@
 # Agent 2: Blood
 
-Branch: `agent-2`. You work only on this branch and only on the films below. Read `RULES.md` first. You only render films whose `STATUS.md` says READY TO RENDER.
+Branch: `agent-2`. You work only on this branch and only on the films below. Read `RULES.md` first.
 
 About 161 minutes of film.
 
-## START HERE: film 2, part 2 (READY TO RENDER)
+## NOW: build film 9, then film 16
 
-The heart attack film is shared by agents 1 and 2. You do **part 2 only**.
+Read `agents/BUILD.md` and follow it. The older render and correction jobs below are finished and accepted; do not repeat them.
+
+## START HERE: two corrected scenes of film 2 (READY TO RENDER)
+
+Part 2 is done, thank you. The jump you found in `art_clot` is corrected, and the same fault in `art_lysis` too.
 
 1. `git checkout agent-2 && git pull origin main`
-2. `tools/render_bg.sh films/02/jobs_part2.txt`
-3. Repeat `tools/wait.sh films/02/jobs_part2.txt films/02/render` until it says OK (412 frames, roughly 6 to 9 hours). Write nothing between checks.
-4. Look at one contact sheet per scene for black, broken or missing frames.
-5. For each folder in `films/02/render/`: `python3 tools/pack.py films/02/render/SCENE films/02/frames_packed`
-6. Write "RENDERED" in `films/02/STATUS_part2.md`, commit, push `agent-2`, open a pull request to `main`.
-7. If the chat stops, the user types "continue": run step 3 again. Finished frames are skipped. After each finished scene, pack it, commit and push, so nothing is lost.
+2. `tools/render_bg.sh films/02/jobs_flow.txt`
+3. `tools/wait.sh films/02/jobs_flow.txt films/02/render/art_clot2` until OK (117 pictures in `art_clot2` and `art_lysis2`, about 1.5 to 2 hours). Write nothing between checks.
+4. Check one contact sheet per scene for sudden jumps, black or missing pictures.
+5. `python3 tools/pack.py films/02/render/art_clot2 films/02/frames_packed` and the same for `art_lysis2`. Keep the old `art_clot` pack (frames 0 to 44 are still used).
+6. Commit, push `agent-2`. The open pull request updates itself. Then stop and wait.
 
 ## Film 9: Where blood is born
 

@@ -11,12 +11,17 @@ for i in range(90):
     P=[]; x=r_.normal(.2,1.); 
     for k in range(2): a=r_.uniform(A0,A1); xx=x+r_.normal(0,.8); r=float(lum(np.array(xx),np.array(a),dict(H=.92))); P.append(np.array([xx,r*math.cos(a),r*math.sin(a)]))
     t=np.linspace(0,1,14)[:,None]; c=P[0]*(1-t)+P[1]*t+np.sin(np.pi*t)*r_.normal(0,.35,3)*.6; me=kit.tube_mesh(f'fb{i}',c,.016,6); me.materials.clear(); me.materials.append(fb); FB.append((kit.instance('f',me),r_.uniform(40,70)))
+WALL=-1.9
+PHC=lambda f:(min(f,40)+(0 if f<40 else 22*(1-math.exp(-(min(f,100)-40)/22))+(4*math.sin(2*math.pi*(f-100)/40) if f>100 else 0)))/40
 def frame(f):
     ck=float(sm((f-4)/14)); s=dict(H=.92,streak=1,core=1,crack=ck); setart(s); st=float(sm((f-38)/40)); vis=1-st
-    flow((min(f,40)+ (0 if f<40 else 22*(1-math.exp(-(min(f,100)-40)/22))+(4*math.sin(2*math.pi*(f-100)/40) if f>100 else 0)))/40,s,sp,stop=None if f<62 else 1.2)
-    if f>=56:
-        for o,*_ in lanes:
-            if o.location.x>-1.9+(f-56)*-.012: o.hide_render=True
+    ph=PHC(f); dn=9.5*float(sm((f-46)/46)); mv=(ph-PHC(46))*sp
+    def drain(x,q):   # blood beyond the clot drains away smoothly; blood before it is held back
+        x0=x-mv
+        if f<=46: return x,False
+        if x0>WALL: return x0+dn,x0+dn>XB
+        return min(x,WALL-.9*(q*7.3%1)),False
+    flow(ph,s,sp,mp=drain)
     for o,p,t0,r,d in PL: k=float(sm((f-t0)/9)); o.hide_render=k<=0; o.location=tuple(p*k+(p+np.array([-3.5,0,0])-d*-.6)*(1-k)); o.rotation_euler=tuple(r*(1+.6*(1-k)))
     for o,p,t0,r in CL: k=float(sm((f-t0)/10)); o.hide_render=k<=0; o.location=tuple(p+np.array([-2.6*(1-k),0,0])); o.rotation_euler=tuple(r+1.5*(1-k)); o.scale=(1,1,1)
     for o,t0 in FB: k=float(sm((f-t0)/10)); o.hide_render=k<=.02
