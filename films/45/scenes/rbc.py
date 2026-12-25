@@ -26,6 +26,6 @@ def frame(f):
         _,p0,p1,t0,_=rb[i]; k=ss(f,t0+52+18*u,t0+76+18*u); far=1-ss(f,86,108) if i==1 else 1; put(o,p1+d*.40*(.5+.5*k)+.02*n*math.sin(f*.1+u*6)+A_([0,-.05,0]),s=.055*k*far*(1-.25*u)+1e-4,hide=k*far<=.02)
     g=ss(f,96,110); op=ss(f,130,160); c1=ss(f,142,166); c2=ss(f,178,202); ramp(hm,mixc(mixc((.66,.05,.05),(.16,.46,.20),c1),(.95,.74,.10),c2),.15); th0=np.pi/2; w=.05*math.sin(f*.07)
     for o,u,h in LK:
-        uu=u if u<=1 else u-1; gap=op*.9; th=th0+gap*.35+(uu)*(2*np.pi-gap*.7*1); R=.40*(1+.30*h*.62+(.0)); R_=R*(1+.10*op); y=.05*op*math.sin(3*th); x,z=R_*math.cos(th),R_*math.sin(th); x2=(uu-.5)*2.0*-1; z2=.12*math.sin(uu*19)+.14*h*.62*(1); q=ss(f,150,186)*.75; X=x*(1-q)+x2*.42*q*1.5; Z=z*(1-q)+(z2-.05)*q; put(o,RC+A_([X*math.cos(w),y-.02,Z]),s=(.052 if h==0 else .046)*g+1e-4,hide=g<=.02)
+        uu=u if u<=1 else u-1; gap=op*1.5; th=th0+gap*.35+(uu)*(2*np.pi-gap*.7*1); R=.40*(1+.30*h*.62+(.0)); R_=R*(1+.10*op); y=.05*op*math.sin(3*th); x,z=R_*math.cos(th),R_*math.sin(th); x2=(uu-.5)*2.0*-1; z2=.12*math.sin(uu*19)+.14*h*.62*(1); q=ss(f,174,206)*.75; X=x*(1-q)+x2*.42*q*1.5; Z=z*(1-q)+(z2-.05)*q; put(o,RC+A_([X*math.cos(w),y-.02,Z]),s=(.052 if h==0 else .046)*g+1e-4,hide=g<=.02)
     il=ss(f,112,134); put(fe,RC+A_([.85*il,-.10*il,.55*il]),s=.115*g*(1-ss(f,130,142))+1e-4,hide=g<=.02 or f>142)
     a=ss(f,190,218); put(al,RC+A_([.9,-.05,-1.0])*(1-a)+A_([.05,.12,-.34])*a,(0,.6*(1-a),0),s=.95*ss(f,188,194)+1e-4,hide=f<188)
