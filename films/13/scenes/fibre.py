@@ -14,7 +14,7 @@ for j in range(14):
         z=(q+.5*(j%2))*dz*1.25; tw=math.radians(7.5)*z/(dz*1.25); x,y=R*math.cos(a),R*math.sin(a); sites.append((A_([x*math.cos(tw)-y*math.sin(tw),x*math.sin(tw)+y*math.cos(tw),z]),j,tw+a))
 OB=[]
 for p,j,tw in sites:
-    t0=26+abs(p[2])/(L*dz*1.25)*100+(0 if j<2 else 10+3.1*j)+r.uniform(0,9)
+    t0=18+abs(p[2])/(L*dz*1.25)*100+(0 if j<2 else 10+3.1*j)+r.uniform(0,9)
     if FT and (abs(p[2])>3.0*dz*1.25 or j>8): continue
     q=A_([r.uniform(-5.5,5.5),r.uniform(2.6,8.),r.uniform(-7,7)]); OB.append((mol(HS),p,t0,q,tw,r.uniform(0,6,3)))
 FRE=[]
@@ -28,7 +28,7 @@ def frame(f):
     P=[]; sp=.006*f
     c,s_=math.cos(sp),math.sin(sp); Z=A_([[c,-s_,0],[s_,c,0],[0,0,1]])
     for e,p,t0,st,tw,rt in OB:
-        k=ST(cl((f-t0)/26.)); w=.10*A_([math.sin(f*.06+rt[0]),math.cos(f*.05+rt[1]),math.sin(f*.045+rt[2])]); q=(st+w)*(1-k)+(Z@p)*k; q=root+T_@q; put(e,q,(rt+f*.012)*(1-k)+A_([0,TI,tw+sp])*k); P.append(q)
+        k=ST(cl((f-t0)/34.)); w=.10*A_([math.sin(f*.06+rt[0]),math.cos(f*.05+rt[1]),math.sin(f*.045+rt[2])]); q=(st+w)*(1-k)+(Z@p)*k; q=root+T_@q; put(e,q,(rt+f*.012)*(1-k)+A_([0,TI,tw+sp])*k); P.append(q)
     for e,p,rt in FRE: q=root+p+.16*A_([math.sin(f*.045+rt[0]),math.cos(f*.04+rt[1]),math.sin(f*.035+rt[2])]); put(e,q,rt+f*.011); P.append(q)
     for o,i,v,u in OX:   # oxygen lets go at the beginning
         d=max(0,f-(4+34*u)); q=P[(i*3)%len(P)]; n=v/np.linalg.norm(v); e_=d*d/(d+14.); put(o,q+n*(.34+.075*e_)+A_([0,-.1,.02*e_]),(v[0]+f*.05,v[1],v[2]),hide=e_>75)

@@ -28,7 +28,7 @@ def frame(f):
     for a,b,o,ph in SPR:
         p,q=NP[a],NP[b]; d=q-p; L_=np.linalg.norm(d); t=d/L_; n=np.cross(t,[0,0,1.]); C=p[None]+d[None]*u[:,None]+n[None]*(.085*np.sin(u*2*np.pi*5+ph)*np.sin(np.pi*u)**.4)[:,None]+A_([0,0,1])[None]*(.085*np.cos(u*2*np.pi*5+ph)*np.sin(np.pi*u)**.4-.10*np.sin(np.pi*u)+.03*np.sin(f*.07+ph)*np.sin(np.pi*u))[:,None]; T=np.gradient(C,axis=0); T/=np.linalg.norm(T,axis=1)[:,None]; N=np.cross(T,[0,.2,1.]); N/=np.linalg.norm(N,axis=1)[:,None]; B=np.cross(T,N); setv(o,(C[:,None]+.060*(np.cos(TH)[None,:,None]*N[:,None]+np.sin(TH)[None,:,None]*B[:,None])).reshape(-1,3))
     for e,k,x,y,miss,ph in AK:
-        if miss: bi=int(np.argmin([math.hypot(x-q[0],y-q[1]) for q in BUD])); lost=cut[bi]; up=max(0,f-(76+bi*16)); put(e,(x+.004*up,y,zz(x,y) if lost<.5 else ZM+1.0+.024*up),(.1*math.sin(f*.05+ph),0,0),s=1.)
+        if miss: bi=int(np.argmin([math.hypot(x-q[0],y-q[1]) for q in BUD])); lost=cut[bi]; up=max(0,f-(76+bi*16)); put(e,(x+.004*up,y,zz(x,y)*(1-lost)+(ZM+1.0+.024*up)*lost),(.1*math.sin(f*.05+ph),0,0),s=1.)
         else: put(e,(x+.02*math.sin(f*.05+ph),y,zz(x,y)))
     for (bx,by),VO,a,c,k in zip(BUD,VS,g,cut,(0,1)):   # the bubble that comes off
         up=max(0,f-(76+k*16)); cn=A_([bx+.004*up,by,ZM+.62+.10*a+.024*up]); s=ss(c,0,.5)
