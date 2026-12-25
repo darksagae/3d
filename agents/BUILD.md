@@ -20,9 +20,9 @@ The story of each film is in your `agents/agent-N.md`.
 
 1. `git checkout agent-N && git pull origin main`. If `python3 -c "import bpy"` fails, run `setup.sh`.
 2. Learn the method from finished work: `films/42` (script.py, scenes, lib.py, jobs.txt, edit.py), one more finished film near your topic (02, 22, 33, 39, 49, 57, 69), and all of `tools/bio.py`, the shared kit.
-3. **Script**, `films/NN/script.py`, same format as film 42. 24 to 34 blocks, 6 to 9 minutes. Two voices, F and M. Commit.
+3. **Script**, `films/NN/script.py`, same format as film 42. Length: the planned minutes in `agents/NOW.md` or your agent file, 4 to 30; the story decides. Two voices, F and M. Commit.
 4. **Fact check.** Go through every sentence. Check numbers, drug choices and doses against current guidelines or a standard textbook, by web search where possible. Write `films/NN/FACTS.md`: each claim that could be wrong, its source, and anything you are unsure of. Never invent a source. If the user attached lecture PDFs, cover their main points, but never copy their text or put them in git. Commit.
-5. **Scenes**, `films/NN/scenes/*.py`, 7 to 11 clips of 120 to 240 frames. Test with `tools/test.sh NN "scene 0,40,80,120"`, look at `/tmp/m.jpg`, correct, test again. Commit and push after each scene.
+5. **Scenes**, `films/NN/scenes/*.py`, as many clips as the story needs (about one per minute), 120 to 240 frames each. Test with `tools/test.sh NN "scene 0,40,80,120"`, look at `/tmp/m.jpg`, correct, test again. Commit and push after each scene.
 6. **Review sheet.** For each clip save one contact sheet of 6 to 8 small pictures as `films/NN/review/CLIP.jpg`, under 400 KB each.
 7. `films/NN/jobs.txt` in the format of film 42 (step 2, `film` settings), `CREDITS.md`, and `films/NN/POINTERS.md`: for each clip, which part each label should name and where that part is in the picture.
 8. Write **READY FOR REVIEW** in `films/NN/STATUS.md`, commit, push. **Do not start the full render.** Go straight on to film B without waiting.
