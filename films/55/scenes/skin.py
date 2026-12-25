@@ -21,7 +21,7 @@ pg=molecule('pge2',(.93,.40,.20),.038,r=.75,b=.30); PGs=[]
 for i in range(26): a=A_([q.uniform(-1.7,1.7),YF-.14,q.uniform(.75,1.35)]); e=NB[int(np.argmin([abs(k[0][0]-a[0])+q.uniform(0,.8) for k in NB]))]; PGs.append((inst(pg),a,A_([e[0][0]+q.uniform(-.5,.5),YF-.22,q.uniform(-.75,1.1)]),q.uniform(0,45),q.uniform(0,6,3)))
 ib=molecule('ibuprofen',(.42,.72,.36),.058,r=.72,b=.28); IB=[(inst(ib),LO[1+i%4],A_([-1.6+3.3*((i*.618)%1),YF-.24,-.7+1.75*((i*.37)%1)]),q.uniform(0,34),q.uniform(0,6,3)) for i in range(10)]
 oil=see('oil',(.95,.66,.16),.62,rough=.05,coat=1.); OD=inst(ball(oil,4)); a_=np.linspace(0,2*np.pi,60); sl=see('slv',(.24,.42,.62),1.,rough=.7,coat=0); gx=np.linspace(-1.9,1.9,150); gy=np.linspace(-.35,3.2,90); Gx,Gy=[u.ravel() for u in np.meshgrid(gx,gy,indexing='ij')]; SL=obj(np.column_stack([Gx,Gy,0*Gx]),grid(150,90),sl)
-wm=see('wat',(.55,.80,1.),.26,rough=.05,coat=1.); WS=obj(TV,grid(420,150),wm); JT=obj(np.zeros((40*24,3)),grid(40,24),wm)
+wm=see('wat',(.55,.80,1.),.26,rough=.05,coat=1.); WS=obj(TV,grid(420,150),wm); JET=obj(np.zeros((40*24,3)),grid(40,24),wm)
 view=std((.3,-12.4,5.2),(0,.4,.1),fs=2.6); hl=cyc.area('hot',(0,-1.5,4.5),(0,.5,1.5),1.5,0,(1.,.45,.15))
 def frame(f):
     v_=ss(f,0,150); view((.3+.5*v_,-12.0+.3*v_,5.0+.5*v_),(0,.5,-.25))
@@ -51,6 +51,6 @@ def frame(f):
     else: hide(OD,True); hl.data.energy=0
     if MD=='sore': d=ss(f,72,110)-.75*ss(f,146,176); z_=ZS(Gx,Gy)+bump(Gx,Gy)+.07+3.4*(1-d)+.10*np.sin(Gx*3.2+Gy*.8)*(1-.6*d)+.012*np.sin(Gx*46)+.012*np.sin(Gy*46)+.25*np.clip(np.abs(Gx)-1.4,0,1)**2*(1-d); setv(SL,np.column_stack([Gx,Gy,z_])); hide(SL,d<.01)
     else: hide(SL,True)
-    k=ss(f,2,14)*(1-ss(f,62,82)) if MD=='calm' else 0; hide(WS,k<.02); hide(JT,k<.02)
+    k=ss(f,2,14)*(1-ss(f,62,82)) if MD=='calm' else 0; hide(WS,k<.02); hide(JET,k<.02)
     if k>=.02:
-        W=TV.copy(); W[:,2]+=bl*bt+.10*k*np.clip(1.25-.12*np.hypot(xt,yt-.8)**1.2,.02,1)+.025*np.sin(np.hypot(xt,yt-.8)*7-f*.45); setv(WS,W); alpha_of(wm,.28*k); zz=np.linspace(6.8,1.65,40); g=np.linspace(0,2*np.pi,24); R=(.24+.03*np.sin(zz*3+f*.5)+.35*np.exp(-(zz-1.65)*4))*k; setv(JT,np.stack([R[:,None]*np.cos(g)-.02*np.sin(zz*2+f*.3)[:,None],.8+R[:,None]*np.sin(g),np.repeat(zz[:,None],24,1)],-1).reshape(-1,3))
+        W=TV.copy(); W[:,2]+=bl*bt+.10*k*np.clip(1.25-.12*np.hypot(xt,yt-.8)**1.2,.02,1)+.025*np.sin(np.hypot(xt,yt-.8)*7-f*.45); setv(WS,W); alpha_of(wm,.28*k); zz=np.linspace(6.8,1.65,40); g=np.linspace(0,2*np.pi,24); R=(.24+.03*np.sin(zz*3+f*.5)+.35*np.exp(-(zz-1.65)*4))*k; setv(JET,np.stack([R[:,None]*np.cos(g)-.02*np.sin(zz*2+f*.3)[:,None],.8+R[:,None]*np.sin(g),np.repeat(zz[:,None],24,1)],-1).reshape(-1,3))

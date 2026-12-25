@@ -1,4 +1,4 @@
-READY FOR REVIEW
+Review sheets still being made
 
 Agent 8 wrote the script (27 blocks, about 9 minutes), `FACTS.md`, 9 scene files giving 17 clips, `review/`, `jobs.txt` and `POINTERS.md`. Not rendered.
 
