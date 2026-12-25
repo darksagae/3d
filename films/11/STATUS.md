@@ -1,3 +1,3 @@
 # Film 11: The journey of iron
 
-Status: being prepared by the main agent
+IN PROGRESS (agent 2). Script and fact check done. Scenes next.
