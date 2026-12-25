@@ -14,7 +14,7 @@ cal=F_('calc',(.93,.86,.68),rough=.6,bump=.9,nscale=9,mottled=.2,coat=.1); CA=[]
 if MD=='as':
     for k in range(3):
         for j in range(15): u=r.uniform(.16,.84); v=float(np.clip(r.beta(1.6,1.5),.08,.86)); CA.append((inst(blob(cal,9,.10,r.integers(1,99),l=2)),k,int(u*(NU-1))*NV+int(v*(NV-1)),r.uniform(.55,1.5),r.uniform(0,6,3),r.uniform(0,.6)))
-me=rbcd(.16); CE=[(inst(me),r.uniform(0,2*np.pi),math.sqrt(r.uniform()),r.uniform(),r.uniform(0,6,3)) for _ in range(210)]; BK=[(inst(me),r.uniform(0,2*np.pi),math.sqrt(r.uniform()),r.uniform(),r.uniform(0,6,3)) for _ in range(80 if MD=='ar' else 0)]
+me=rbcd(.16); CE=[(inst(me),r.uniform(0,2*np.pi),math.sqrt(r.uniform()),r.uniform(),r.uniform(0,6,3)) for _ in range(140)]; BK=[(inst(me),r.uniform(0,2*np.pi),math.sqrt(r.uniform()),r.uniform(),r.uniform(0,6,3)) for _ in range(80 if MD=='ar' else 0)]
 view=std((0,-3.5,10.2),(0,-.35,-.1),lens=50,fs=11); cyc.area('fr',(-2,-2,8),(0,0,0),2.4,150,(1,.94,.88))
 for o_ in scn.objects:
     if o_.type=='LIGHT' and o_.name!='fr': o_.data.energy*=.62
@@ -31,7 +31,7 @@ def frame(f):
     area=(.80 if MD=='ar' else 1-.72*k); th3=lambda a:1-.18*np.cos(3*(a-np.pi/2))
     mv_=(f//40)*1.+float(sm((p-.14)/.42)); 
     for o,a,q_,u,rt in CE:          # upstream: thrown out in systole, drifts on after it
-        t=(u+mv_/3.)%1.; z=-5.2+11.*t; nr=math.exp(-((z-.1)/.9)**2); w=R*.80*q_; wn=R*.62*(area if MD=='as' else 1.)*q_*th3(a); x=w*(1-nr)+wn*nr; vis=(z<-1.5 or z>.9 or op>.45); put(o,(x*math.cos(a),x*math.sin(a),z),rt+t*8,s=max(1e-3,min(1.,9*t,9*(1-t)))*(1. if vis else 1e-3),hide=not vis or z>5.2)
+        t=(u+mv_/3.)%1.; z=-5.2+11.*t; nr=math.exp(-((z-.1)/.9)**2); w=R*.80*q_; wn=R*.62*(area if MD=='as' else 1.)*q_*th3(a); x=w*(1-nr)+wn*nr; vis=(z<-1.5 or z>.9 or op>.45); put(o,(x*math.cos(a),x*math.sin(a),z),rt+t*8,s=max(1e-3,min(1.,9*t,9*(1-t)))*(1. if vis else 1e-3),hide=not vis or z>3.9)
     di=float(sm((p-.52)/.08)*(1-sm((p-.98)/.02)*1.)) if p>.5 else float(1-sm(p/.10)); dm=(f//40)*1.+float(sm((p-.52)/.46))
     for o,a,q_,u,rt in BK:          # falls back through the hole while the ventricle rests
         t=(u+dm/2.)%1.; z=2.4-6.4*t; nr=math.exp(-((z+.1)/1.0)**2); x=R*.62*q_*(1-nr)+gap*.62*q_*nr; e=k*di; put(o,(x*math.cos(a),x*math.sin(a),z),rt+t*8,s=max(1e-3,min(1.,8*t,8*(1-t))*e),hide=e<.03)
