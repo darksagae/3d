@@ -28,3 +28,21 @@
 Uganda: closure times come from the Uganda guidelines. Pressure sores are a known problem there: a Mbarara study is quoted at 19.3 % of patients in hospital-acquired sores (ir.must.ac.ug/handle/123456789/4230), and nurses at Mulago reported short staff and few devices (PMC3953646). Not spoken in the film.
 
 No lecture PDFs were given to me in this chat, so I could not check the script against the lecture "Healing and repair".
+
+## Long version: new facts
+
+| What the film says | Source | Checked |
+|---|---|---|
+| Leave open: punctures, bites, gunshots, wounds over 4 days old | Uganda Clinical Guidelines 2023, 1.2.4 | yes |
+| Bite: wash 15 minutes with soap and water, vaccine the same day | WHO fact sheet, rabies: at least 15 minutes, care without delay | yes |
+| Lidocaine without adrenaline, at most 3 mg/kg; 1% = 10 mg/ml; 50 kg = 150 mg = 15 ml | PMC3954146 table; UNAIDS safe dosing table (15 ml only above 50 kg, 12 ml for 40 to 50 kg); MSD Manual allows 5 mg/kg | yes. We use the careful limit |
+| Lidocaine blocks sodium channels from the inside; numb lips, ringing ears, twitching are toxicity | standard pharmacology | textbook |
+| Stitches out: face 3 to 5, scalp and arm 7 to 10, leg 10 to 14 days; children a little sooner | ammanu.edu.jo suture removal table 2026; US Army MD0574 table 2-1 | yes, tables differ by a few days |
+| Tetanus 3 to 21 days; stiff jaw | WHO fact sheet, tetanus | yes |
+| Graft: epidermis and part of dermis; first lives on wound fluid, then vessels join; not on infected wounds | StatPearls 29101 | yes; "two days" and "about a week" are textbook values |
+| Nerve regrows about 1 mm a day; tendon ends retract | standard surgery | textbook |
+| Buruli: little pain, arm or leg; PCR; rifampicin with clarithromycin 8 weeks; named after a place in Uganda | WHO fact sheet; patient.info | yes |
+| Diabetic foot: 10 g monofilament; infection = 2 signs or pus; probe to bone; non-removable knee-high cast or walker | IWGDF Practical Guidelines 2023 | yes |
+| Necrotising fasciitis: pain out of proportion, surgery within hours; long-standing ulcer can become cancer (Marjolin) | standard surgery | textbook |
+
+Left out: healing of bone, liver and nerve in detail, vacuum dressings, flaps, burn fluids.
