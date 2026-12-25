@@ -2,7 +2,7 @@
 # MODE sinus 0-159 (loop 80); svt 0-120 circle in the AV node, 120-150 silence, 150-239 sinus; af 0-239; af_slow 0-239; flutter 0-227 (loop 76); block 0-319 (loop 160 atria only); pace 0-239; vt 0-215 (loop 36); tdp 0-239; vf 0-199; shock 0-90 VF, shock at 90, silence, sinus from 150 (0-319)
 MD=os.environ.get('MODE','sinus'); NOFLOW=1; src=open('/home/claude/s3d/hshots/glass.py').read().split('if globals().get(')[0]; exec(src)
 RG=np.random.default_rng(4); act=D['act'].astype(float); reg=D['region']; Wo=[o for o,*_ in MOV if o.name.startswith('wall')][0]; W0=D['wall_v'].astype(float); FM=1/10.4; at_=np.where((reg==1)&(act<9000))[0]; vn_=np.where((reg==2)&(act<9000))[0]; aA=act[at_]*FM; aV=(act[vn_]-160)*FM
-Wo.data.attributes.new('glow','FLOAT','POINT'); Wo.data.attributes.new('scr','FLOAT','POINT'); nt=gm.node_tree; L=nt.links.new; O=[q for q in nt.nodes if q.type=='OUTPUT_MATERIAL'][0]; sk=O.inputs[0].links[0].from_socket; at=nt.nodes.new('ShaderNodeAttribute'); at.attribute_name='glow'; em=nt.nodes.new('ShaderNodeEmission'); em.inputs[0].default_value=(1,.50,.09,1); em.inputs[1].default_value=1.35; gf=nt.nodes.new('ShaderNodeMapRange'); gf.inputs['From Max'].default_value=1.; gf.inputs['To Max'].default_value=.88; L(at.outputs['Fac'],gf.inputs['Value']); ad=nt.nodes.new('ShaderNodeMixShader'); L(gf.outputs[0],ad.inputs[0]); L(sk,ad.inputs[1]); L(em.outputs[0],ad.inputs[2])
+Wo.data.attributes.new('glow','FLOAT','POINT'); Wo.data.attributes.new('scr','FLOAT','POINT'); nt=gm.node_tree; L=nt.links.new; O=[q for q in nt.nodes if q.type=='OUTPUT_MATERIAL'][0]; sk=O.inputs[0].links[0].from_socket; at=nt.nodes.new('ShaderNodeAttribute'); at.attribute_name='glow'; em=nt.nodes.new('ShaderNodeEmission'); em.inputs[0].default_value=(1,.40,.05,1); em.inputs[1].default_value=1.35; gf=nt.nodes.new('ShaderNodeMapRange'); gf.inputs['From Max'].default_value=1.; gf.inputs['To Max'].default_value=.88; L(at.outputs['Fac'],gf.inputs['Value']); ad=nt.nodes.new('ShaderNodeMixShader'); L(gf.outputs[0],ad.inputs[0]); L(sk,ad.inputs[1]); L(em.outputs[0],ad.inputs[2])
 sat=nt.nodes.new('ShaderNodeAttribute'); sat.attribute_name='scr'; sd=nt.nodes.new('ShaderNodeBsdfDiffuse'); sd.inputs[0].default_value=(.80,.70,.62,1); mxs=nt.nodes.new('ShaderNodeMixShader'); L(sat.outputs['Fac'],mxs.inputs[0]); L(ad.outputs[0],mxs.inputs[1]); L(sd.outputs[0],mxs.inputs[2]); L(mxs.outputs[0],O.inputs[0])
 Pn={k:D[k]-C0 for k in ('SA','AV','HIS0','HIS1')}; RB,LB=D['RBB']-C0,D['LBB']-C0; grey=(1,.78,.25)
 def lit(nm,col=(1,.78,.25)): m=cyc.flesh(nm,col,sss=0,rough=.35,bump=0,mottled=0,coat=.3); B=m.node_tree.nodes['Principled BSDF']; B.inputs['Emission Color'].default_value=(1,.62,.14,1); return m,B
@@ -90,9 +90,9 @@ def frame(f):
         if k in 'nle': gl[vn_]=np.maximum(gl[vn_],g_(f-t-aV*(1 if k!='e' else 2.2),4.6 if k!='l' else 9.))
         if k=='p': gl[vn_]=np.maximum(gl[vn_],g_(f-t-aP,5.))
         if k=='t':
-            i=(t-54)/24.; an=i*np.pi/3.33; d=np.array([math.cos(an),-.35,math.sin(an)]); q=W0[vn_]@d; q=(q-q.min())/5.6; gl[vn_]=np.maximum(gl[vn_],g_(f-t-q,5.5))
-    if MD=='vt': q=(f-aS)%36.; gl[vn_]=1.35*np.exp(-q/6.)*sm(q/1.2)*(1-s_[vn_])
-    if MD in('vf','shock') and f<90: gl[vn_]=stormglow(ST,f,4.0); quiv=.12+.05*math.sin(f*.8)+.05*math.sin(f*1.27+1)
+            i=(t-54)/24.; an=i*np.pi/3.33; d=np.array([math.cos(an),-.35,math.sin(an)]); q=W0[vn_]@d; q=(q-q.min())/5.6; gl[vn_]=np.maximum(gl[vn_],g_(f-t-q,9.))
+    if MD=='vt': q=(f-aS)%36.; gl[vn_]=1.35*np.exp(-(q/12.)**2)*sm(q/1.2)*(1-s_[vn_])
+    if MD in('vf','shock') and f<90: gl[vn_]=stormglow(ST,f,7.0); quiv=.12+.05*math.sin(f*.8)+.05*math.sin(f*1.27+1)
     if MD=='shock' and f>=90: e=float(sm((f-90)/2)*(1-sm((f-96)/20))); gl[vn_]=np.maximum(gl[vn_],1.9*e); gl[at_]=np.maximum(gl[at_],1.9*e)
     Wo.data.attributes['glow'].data.foreach_set('value',gl.astype(np.float32)); Wo.data.update()
     # movement: each beat squeezes a little after it is lit; short pauses fill the heart less
