@@ -16,6 +16,6 @@ def frame(f):
     for n,(e,pos,s,t,p,ph) in D.items():
         w=.03*A_([math.sin(f*.05+ph),0,math.cos(f*.045+ph)])
         if p is None: put(e,pos+w,(0,.2*math.sin(f*.03),0),s*(1+.06*math.sin(np.pi*cl_(f/40.)))); continue
-        k=ss(f,t,t+34); a=D[p][1]; q=a*(1-k)+pos*k+A_([.25*math.sin(np.pi*k)*np.sign(pos[0]-a[0]),.62*(1-k)**.5,0]); put(e,q+w,(0,(1-k)*1.2+.15*math.sin(f*.03+ph),0),s*(.62+.38*k),hide=f<t+1)
+        k=ss(f,t,t+34); a=D[p][1]; q=a*(1-k)+pos*k+A_([.25*math.sin(np.pi*k)*np.sign(pos[0]-a[0]),.62*(1-k)**.5,0]); put(e,q+w,(0,(1-k)*1.2+.15*math.sin(f*.03+ph),0),s*(.62+.38*k)*ss(f,t-1,t+5)+1e-3)
     for o,p,t in DT: k=ss(f,t,t+8); put(o,p,s=k+1e-3,hide=k<.02)
     for o,p,t,a,ph in OUT: k=ss(f,t,t+26); q=a*(1-k)+p*k+A_([0,.35*(1-k),0]); put(o,q+.04*A_([math.sin(f*.05+ph[0]),0,math.cos(f*.05+ph[1])]),ph+f*.012,s=ss(f,t,t+8)+1e-3,hide=f<t+1)
