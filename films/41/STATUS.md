@@ -1,3 +1,1 @@
-# Film 41: The swallow
-
-Status: being prepared by the main agent
+Film 41: being built by agent 6. Script and fact check done; scenes next.
