@@ -12,7 +12,7 @@ for k in B:
     v=A_(B[k][0],float)/100.; c=mix((.80,.50,.44),(.86,.13,.06),np.clip(.45+.5*nz(v,3,3),0,1)); o=cmesh('b'+k,v*A_([.94,.94,.94])+A_([0,-.05,.93])-PV_,B[k][1],c,bm); o.parent=ROOTE
 # gullet: mouth, throat, food pipe; open towards the camera (+x)
 from scipy.interpolate import CubicSpline as CS
-KP=A_([(-1.86,14.75),(-1.45,14.79),(-1.08,14.66),(-.94,14.30),(-.88,13.7),(-.84,12.9),(-.82,8.4)]); d_=np.r_[0,np.cumsum(np.linalg.norm(np.diff(KP,axis=0),axis=1))]; ts=np.linspace(0,1,150); C2=CS(d_/d_[-1],KP); CY_=C2(ts); T2=C2(ts,1); T2/=np.linalg.norm(T2,axis=1)[:,None]; N2=np.column_stack([-T2[:,1],T2[:,0]]); an=np.linspace(.85,2*np.pi-.85,48)
+KP=A_([(-1.86,14.75),(-1.45,14.79),(-1.08,14.66),(-.94,14.30),(-.88,13.7),(-.84,12.9),(-.74,11.8),(-.66,10.4),(-.66,8.4)]); d_=np.r_[0,np.cumsum(np.linalg.norm(np.diff(KP,axis=0),axis=1))]; ts=np.linspace(0,1,150); C2=CS(d_/d_[-1],KP); CY_=C2(ts); T2=C2(ts,1); T2/=np.linalg.norm(T2,axis=1)[:,None]; N2=np.column_stack([-T2[:,1],T2[:,0]]); an=np.linspace(.85,2*np.pi-.85,48)
 def R0(t): return .15+.05*np.exp(-((t-.28)/.08)**2)-.045*sm((t-.35)/.12)
 def sweep(R): x=R[:,None]*np.cos(an)[None]; q=R[:,None]*np.sin(an)[None]; return np.stack([x,CY_[:,0:1]+N2[:,0:1]*q,CY_[:,1:2]+N2[:,1:2]*q],-1).reshape(-1,3)-PV_
 GU=obj(sweep(R0(ts)),grid(150,48),F_('gul',(.84,.36,.34),rough=.25,bump=.25,nscale=10,coat=.7)); GU.parent=ROOTE
@@ -21,7 +21,22 @@ def ringv(i,k):   # one muscle band around the tube
     t=rt[i]; j=int(t*149); R=R0(np.array([t]))[0]*(1-.74*k)+.028+.030*k; th=.034+.026*k; b=np.linspace(0,2*np.pi,11); A,Bb=np.meshgrid(an,b,indexing='ij'); rad=R+th*np.cos(Bb); s=th*1.5*np.sin(Bb); x=rad*np.cos(A); q=rad*np.sin(A); return np.stack([x,CY_[j,0]+N2[j,0]*q+T2[j,0]*s,CY_[j,1]+N2[j,1]*q+T2[j,1]*s],-1).reshape(-1,3)-PV_
 for i in range(17): o=obj(ringv(i,0),grid(48,11),rm_); o.parent=ROOTE; RG.append(o)
 wp=F_('wp',(.82,.66,.56),coat=.4); 
-for z in np.linspace(13.35,9.4,25): b=np.linspace(0,2*np.pi,40); o=inst(tubed(np.column_stack([.15*np.cos(b),-1.16+.10*np.sin(b),0*b+z])-PV_,.035,wp,8),par=ROOTE)
+WP=CS([0,.35,1],A_([(0,-1.16,13.50),(0,-1.13,13.05),(0,-1.0,12.32)]))(np.linspace(0,1,40)); wi=F_('wpi',(.74,.38,.34),rough=.3,coat=.4)
+def airway(P,r0,r1,n,flat=.80):   # wall with ribs of cartilage; forks are plain overlaps
+    k=len(P); R=np.linspace(r0,r1,k); inst(tubedr(P-PV_,R*.90,wi,20),par=ROOTE); T=np.gradient(P,axis=0); T/=np.linalg.norm(T,axis=1)[:,None]
+    for i in np.linspace(1,k-2,n).astype(int): N=np.cross(T[i],[.13,.97,.21]); N/=np.linalg.norm(N); B_=np.cross(T[i],N); b=np.linspace(0,2*np.pi,30)[:,None]; inst(tubed(P[i]+R[i]*(np.cos(b)*N+np.sin(b)*B_)-PV_,.19*R[i]+.004,wp,7),par=ROOTE)
+airway(WP,.135,.130,14)
+for g in (1,-1):   # two main bronchi, each with its first branches; the right one (x<0) is steeper
+    q=lambda P,n=24:CS(np.linspace(0,1,len(P)),A_(P))(np.linspace(0,1,n)); e_=(g*.52,-.86,11.86) if g>0 else (g*.40,-.88,11.78); airway(q([(0,-1.0,12.36),(g*.20,-.95,12.14),e_]),.105,.085,7)
+    for d_,w in (((g*.30,-.22,.16),.058),((g*.34,.02,-.42),.066),((g*.10,.10,-.66),.062)): airway(q([A_(e_)+[-g*.05,-.01,.03],A_(e_)+A_(d_)*.5+[g*.03,0,-.02],A_(e_)+d_]),w,w*.72,6)
+# spine behind the gullet: bodies, discs and spines, neck curve then chest curve
+vm_=F_('vert',(.88,.78,.62),bump=.3,nscale=9,coat=.15); dm_=F_('disc',(.62,.70,.76),coat=.3); zz=[14.50]
+while zz[-1]>8.5: zz.append(zz[-1]-(.185 if zz[-1]>13.1 else .255))
+sy=lambda z:float(np.interp(z,[8.4,10,11.3,12.4,13.1,13.8,14.6],[-.36,-.24,-.20,-.33,-.47,-.54,-.46]))
+VB=[ball(vm_,3,(1,1,1),b=.05,fr=3,seed=k) for k in range(3)]
+for i,z in enumerate(zz):
+    a=1 if z>13.1 else 1.30; y=sy(z); inst(VB[i%3],A_([0,y,z])-PV_,(0,0,0),(.150*a,.120*a,.082*a),par=ROOTE); inst(ball(dm_,2),A_([0,y+.0,z-(.092 if z>13.1 else .128)])-PV_,(0,0,0),(.135*a,.108*a,.035*a),par=ROOTE)
+    P=A_([(0,y+.10*a,z),(0,y+.20*a,z-.03*a),(0,y+.29*a,z-.13*a)]); inst(tubedr(P-PV_,A_([.050,.040,.028])*a,vm_,10),par=ROOTE)
 lar=inst(ball(wp,4,(.17,.15,.22),b=.06),A_([0,-1.14,13.70])-PV_,par=ROOTE); epi=inst(ball(F_('epg',(.90,.60,.50),coat=.5),3,(.11,.035,.16)),A_([0,-1.10,14.10])-PV_,(.5,0,0),par=ROOTE)
 tong=inst(ball(F_('ton',(.80,.32,.32),bump=.4,nscale=14,coat=.6),4,(.24,.44,.13),b=.03),A_([0,-1.42,14.60])-PV_,par=ROOTE)
 SCM=[]
