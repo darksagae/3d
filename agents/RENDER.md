@@ -1,3 +1,5 @@
+**Replaced by `agents/NEXT.md` (25 December). Read that instead.**
+
 # Review result, 24 December: both of your films are approved
 
 Excellent work. The main agent looked at every review sheet of all 18 films. Now render them.

@@ -4,9 +4,9 @@ Branch: `agent-2`. You work only on this branch and only on the films below. Rea
 
 About 161 minutes of film.
 
-## NOW: render film 9, then film 16
+## NOW: render films 9 and 16, and build films 11 and 13
 
-Both are approved. Read `agents/RENDER.md` and follow it. Older render and correction jobs below are finished; do not repeat them.
+Read `agents/NEXT.md` and follow it. Films 9 and 16 are approved. While they render in the background, build film 11 (The journey of iron), then film 13 (Sickle cell and the cells that burst). Older jobs below are finished; do not repeat them.
 
 No repairs needed.
 
