@@ -57,3 +57,4 @@ WMM=[None,None]
 def tubev(Q,r,m=19): T,S,N=frames(Q,(0,1,.2)); a=np.linspace(0,2*np.pi,m); return (Q[:,None]+A_(r)[:,None,None]*(np.cos(a)[None,:,None]*S[:,None]+np.sin(a)[None,:,None]*N[:,None])).reshape(-1,3)
 def fem_c(n,m=19): t=np.repeat(np.linspace(0,1,n),m); a=np.tile(np.linspace(0,2*np.pi,m),n); c=np.tile(A_([.62,.42,.36]),(n*m,1)); g=np.exp(-((np.sin(a*1+t*60)*.5)/.30)**2)*sm((t-.06)/.05); c=paint(c,g*.95,(.07,.015,.015)); return paint(c,(t<.05)*1.,(.80,.62,.52))
 def cup(R,m): a=np.linspace(0,2*np.pi,30); pr=[(.02,.35),(.45,.32),(.78,.12),(.86,-.10),(1.02,-.14),(1.12,.02),(1.0,.36),(.62,.62),(.02,.70)]; return data(np.concatenate([np.column_stack([q*np.cos(a),q*np.sin(a),0*a+z]) for q,z in pr])*R,grid(len(pr),30),m)
+def eos(R=.3,seed=9,l=3): return Cell(R,seed,mem=F_('eom',(.86,.60,.56),bump=.3),cyt=F_('eoc',(.92,.70,.62),rough=.5),nuc=((-.32,.18,.28,.24,.3),(.30,.14,.27,.23,-.3)),gran=((F_('eog',(.86,.26,.10),rough=.3,coat=.5),44,.06,.085),),l=l)
