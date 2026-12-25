@@ -1,0 +1,13 @@
+# clip scene env frames
+tubule tubule - 241
+swell cell MODE=swell 241
+mito mito - 241
+pump pump - 241
+heal cell MODE=heal 201
+burst cell MODE=burst 241
+radical radical - 241
+necro necro - 241
+fold fold - 241
+size size - 241
+meta meta - 241
+hyper hyper - 181
