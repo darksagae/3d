@@ -1,3 +1,5 @@
+**Replaced by `agents/LIGHT.md`. Only the table of films below is still valid.**
+
 # Work order, 25 December: render two films and build two more
 
 You do both at the same time. Rendering needs the computer; writing needs you.
