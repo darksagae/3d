@@ -29,6 +29,35 @@ Checked 24 December 2026 by web search. "Textbook" means standard haematology te
 | Romiplostim and eltrombopag take a week or more | PMC4889627: 25 % reached 50 x 10^9/l after 1 week, 50 % after 2 weeks. Eltrombopag in aplastic anaemia: PMC5407506 |
 | New blood two to four weeks after transplant | Neutrophils at a median 12 to 13 days from blood stem cells (pubmed 11313683); marrow and cord take longer |
 
+## Long version, added 25 December 2026
+
+Moses is an invented patient; his numbers are examples that fit severe B12 deficiency.
+
+| Claim in the script | Checked against |
+|---|---|
+| Newborn: red marrow in nearly every bone; it draws back to the centre and can spread again | Textbook |
+| Needle into the shin bone when a vein cannot be found; does not collapse; out within 24 hours | MSF cholera guide, appendix 6 (90 seconds, not longer than 24 hours); RCH Melbourne intraosseous guideline (flat inner side below the knee); Perth Children's Hospital ("non-collapsible vein") |
+| Lymphoid and myeloid families; GATA1 and PU.1 hold each other down | Textbook. Newer single cell work (Hoppe, Nature 2016;535:299) says the two may confirm the choice and not start it, so the script does not say that they start it |
+| HIF is marked when oxygen is there (VHL) and destroyed; without oxygen it switches on the erythropoietin gene; VHL and kidney tumour | PMC5526677, PMC7503180, PMC3731139 |
+| Large open nucleus, death in the marrow, full marrow and empty blood | CCJM 2020;87:153; NBK537254; PMC12349174 |
+| Reticulocytes: above about 120 x 10^9/l is a good answer; correct a percentage for the haematocrit | The Blood Project (Aird) 32997; reference range 25 to 100: CCLM 2025-1032. Other authors use 100 |
+| Marrow store for several days, left shift, low count in severe infection and in the newborn | Textbook (storage phase 6.6 days, J Clin Invest 1976;58:705) |
+| Blasts crowd the marrow; lymphoma, tuberculosis, breast and prostate cancer can do the same | Textbook |
+| Oval large red cells, neutrophils with six lobes, sore tongue, numb toes, poor diet without animal food | PMC9573183, PMC6793970, textbook |
+| Fever with very few neutrophils: culture, antibiotic into the vein within one hour | ASCO/IDSA guideline (ACP Internist, Sept 2025); NCCN in PMC6505658 |
+| One unit of red cells, slowly (danger of heart overload in long severe anaemia) | Textbook |
+| Cells in percent = 100 minus age | Textbook rule of thumb |
+| B12 lack mistaken for leukaemia | PMC6793970, PMC9124329 |
+| Hydroxocobalamin 1 mg into the muscle, 3 times a week for 2 weeks, then maintenance | NHS Highland and East Region formularies; Tanzanian guideline (same dose). With nerve signs both give it on alternate days until there is no further gain, which is at least this dose. I could not open the page in the Uganda Clinical Guidelines 2023: please check |
+| Folic acid never alone | Same formularies |
+| Potassium can fall in the first days; reticulocytes peak at 5 to 7 days | iatrox UKMLA page (2026), textbook |
+| New tablets for kidney disease (HIF-PHD inhibitors), same haemoglobin limit, clots | PMC5526677; KDIGO 2026 as above |
+| Drugs that hurt the marrow; carbimazole: fever or sore throat, stop and count | NBK537254 for zidovudine and methotrexate group; carbimazole warning: standard product information |
+| Transplant: weeks without defence, graft against host | Textbook |
+| First transplant in Uganda, own stem cells, April 2026 | Daily Monitor and New Vision 24 April 2026 (NV 232462: autologous); a second patient went home in September 2026 (Monitor 5591276) |
+
+Left out: myelofibrosis and dry tap (film 18), aplastic anaemia treatment (film 14), pernicious anaemia and intrinsic factor (film 12), how blood is given (film 20).
+
 ## Not sure, please look
 
 - "Up to as many neutrophils": sources give 50 to 100 billion a day, some older kinetic work gives a little less.
