@@ -20,5 +20,5 @@ Normal conduction and ECG waves; re-entry; AV nodal and accessory pathway circle
 
 - **Earlier videos:** `agent-1.md` says the arrhythmia drugs were already made into 9 videos. This film names drugs only where they act on the circle.
 - **"The commonest lasting rhythm disease in the world"** is from the 2024 literature on atrial fibrillation (PubMed 39716733).
-- **Electrical pictures:** the waves on the heart and on the sheet come from a calculated model, not from a patient. The ECG line is drawn to match the picture. Speeds are slowed down.
+- **Electrical pictures:** the wave on the sheet is calculated with a heart muscle model (`sim_sheet.py`). The waves on the whole heart are drawn: the normal beat uses estimated arrival times, the circles and storms are turning waves set by rule. None comes from a patient. The ECG line is drawn to match the picture. Speeds are slowed down.
 - Nambi, Mzee Okot and the others are invented examples. No doses are spoken.

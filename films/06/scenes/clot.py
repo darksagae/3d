@@ -13,7 +13,7 @@ fb=F_('fib',(.90,.82,.62),bump=.2,coat=.3); FB=[]
 for n_ in range(54): d=r.normal(0,1,3); d/=np.linalg.norm(d); w=np.cross(d,r.normal(0,1,3)); w/=np.linalg.norm(w); t=np.linspace(-.9,.9,26); q=np.cos(t)[:,None]*d+np.sin(t)[:,None]*w; q=q*A_([1.12,.62,.80])*(1.13+.10*nz(q,3,n_))[:,None]; FB.append((tube(q,.014,fb,6,par=CL),r.uniform()))
 RB=[]
 for n_ in range(120): d=r.normal(0,1,3); d/=np.linalg.norm(d); d[1]=-abs(d[1]); q=d*A_([1.12,.62,.80])*1.08; RB.append((inst(me,par=CL),q,r.uniform(0,6,3),r.uniform()))
-view=std((.8,-12.2,2.2),(.25,0,-.25),lens=43,fs=6)
+view=std((.5,-12.2,2.2),(-.25,0,-.55),lens=34,fs=6)
 def frame(f):
     f=float(f); g=ss(f,28,150); go=ss(f,165,236); 
     p=C0_*(1-go)+A_([5.2,-.25,.75])*go+A_([0,-.35,.28])*math.sin(np.pi*go); s=.22+.78*g; put(CL,p+A_([.03*math.sin(f*.5),0,.03*math.cos(f*.37)])*g,(.10*math.sin(f*.11)+.5*go,.9*go,.12*math.sin(f*.09)),s=s); hide(o,g<.12)
