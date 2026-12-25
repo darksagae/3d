@@ -18,5 +18,5 @@ def thread_me(L=1.6,R=.045,seed=1,col=(.62,.30,.42),sc=(.88,.70,.34),bend=.35,ho
     if hook: k=t>.80; u=(t[k]-.80)/.20; e=P[k][0]; P[k]=e+np.column_stack([.16*L*np.sin(u*3.6)*.7,0*u,.16*L*(1-np.cos(u*3.6))*.55*(1 if q.uniform()<.5 else -1)])
     a=np.linspace(0,2*np.pi,11); T,S,N=frames(P,(0,1,0)); r=R*np.sqrt(np.clip(1-(2*t-1)**24,.02,1)); V=[(P[:,None]+r[:,None,None]*(np.cos(a)[None,:,None]*S[:,None]+np.sin(a)[None,:,None]*N[:,None])).reshape(-1,3)]; g=grid(70,11); F=[np.vstack([g[:,[0,1,2]],g[:,[0,2,3]]])]; C=[np.tile(A_(col),(len(V[0]),1))*(1+.10*np.sin(np.repeat(t,11)*160))[:,None]]; o=len(V[0]); v,f=ico(1)
     for _ in range(int(150*L/1.6)): i=q.integers(1,69); b=q.uniform(0,6.283); n=np.cos(b)*S[i]+np.sin(b)*N[i]; V.append(v*R*.30+P[i]+n*R*1.32); F.append(f+o); C.append(np.tile(sc,(len(v),1))); o+=len(v)
-    ob=cmesh('th_',np.vstack(V),np.vstack(F),np.vstack(C),vmat('thm',rough=.40,bump=.1,ns=10,coat=.35,mott=.05)); me=ob.data; bpy.data.objects.remove(ob); return me
+    ob=cmesh('th_',np.vstack(V),np.vstack(F),np.vstack(C),vmat('thm',rough=.40,bump=.1,ns=10,coat=.35,mott=.05)); me=ob.data; me['P']=P.ravel().tolist(); bpy.data.objects.remove(ob); return me
 def plate_me(R=.10): return ball(F_('plt',(.86,.76,.62),bump=.3,nscale=8,coat=.3),3,(R,R*.42,R),b=.10,fr=3)
