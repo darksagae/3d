@@ -4,9 +4,11 @@ Branch: `agent-9`. You work only on this branch and only on the films below. Rea
 
 About 148 minutes of film.
 
-## NOW: build film 64, then film 67
+## NOW: render films 64 and 67, and build films 70 and 68
 
-Read `agents/BUILD.md` and follow it. The older render and correction jobs below are finished and accepted; do not repeat them.
+Read `agents/NEXT.md` and follow it. Films 64 and 67 are approved. While they render in the background, build film 70 (Worms from water), then film 68 (Fevers from animals and mosquitoes). Older jobs below are finished; do not repeat them.
+
+**Repair before film 67, scene `throat`:** the windpipe runs down too far. It should fork into two bronchi at the level of the upper breastbone. The gullet runs behind it, and the spine behind the gullet. Film 64 needs no repair.
 
 ## START HERE: film 69 (READY TO RENDER)
 

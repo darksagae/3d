@@ -4,9 +4,11 @@ Branch: `agent-4`. You work only on this branch and only on the films below. Rea
 
 About 152 minutes of film.
 
-## NOW: build film 29, then film 30
+## NOW: render films 29 and 30, and build films 32 and 31
 
-Read `agents/BUILD.md` and follow it. The older render and correction jobs below are finished and accepted; do not repeat them.
+Read `agents/NEXT.md` and follow it. Films 29 and 30 are approved. While they render in the background, build film 32 (A new kidney), then film 31 (Skin and hair under attack). Older jobs below are finished; do not repeat them.
+
+No repairs needed.
 
 ## START HERE: film 33 (READY TO RENDER)
 
