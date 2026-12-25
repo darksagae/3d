@@ -1,0 +1,44 @@
+# film 70: schistosomes, eggs, larvae, snail, flukes. Film 64's soft-shape tools and foot are reused.
+exec(open(ROOT+'/films/64/lib.py').read())
+from scipy.interpolate import CubicSpline as CS, PchipInterpolator as PI
+def sp(P,n=80): P=A_(P,float); d=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))]; return PI(d/d[-1],P)(np.linspace(0,1,n))
+def lerp(a,b,u): return A_(a,float)*(1-u)+A_(b,float)*u
+def frames(Q,up):   # tangent, side, normal along a line; normal stays near 'up'
+    T=np.gradient(Q,axis=0); T/=np.linalg.norm(T,axis=1)[:,None]+1e-9; S=np.cross(np.broadcast_to(A_(up,float),T.shape),T); S/=np.linalg.norm(S,axis=1)[:,None]+1e-9; return T,S,np.cross(T,S)
+# eggs: amber shell, larva inside. spine: 'side' (mansoni) or 'end' (haematobium), None
+def egg(L=.5,R=.20,spine='side',par=None,larva=True,al=.42):
+    e=empty(); 
+    if par is not None: e.parent=par
+    sh=see('eggs',(.86,.62,.26),al,rough=.18,coat=.9); v,f=ico(4); x=v[:,0]; v=v*A_([L,R,R])*(1-.12*x)[:,None]; inst(data(v,f,sh),par=e)
+    if spine=='side': P=sp([(-L*.52,0,R*.78),(-L*.62,0,R*1.25),(-L*.80,0,R*1.95)],14)
+    else: P=sp([(L*.90,0,0),(L*1.15,0,0),(L*1.42,0,0)],14)
+    if spine: inst(tubedr(P,np.linspace(R*.34,.004,14),F_('egsp',(.80,.54,.20),coat=.6),10),par=e)
+    e['l']=0
+    if larva: o=inst(ball(F_('emi',(.86,.74,.60),bump=.4,nscale=8,coat=.2),3,(L*.70,R*.62,R*.62),b=.06),par=e); e2=inst(ball(F_('emd',(.50,.32,.24)),2),(L*.30,-R*.45,.02),s=R*.22,par=e); return e,o,e2
+    return e,None,None
+def eggmesh(L=.5,R=.20,spine='side',seed=1):   # one mesh, opaque, for many
+    v,f=ico(3); v=v*A_([L,R,R])*(1-.12*v[:,0])[:,None]; c=np.tile(A_([.74,.50,.20]),(len(v),1))*(1+.10*nz(v,9,seed))[:,None]; c=paint(c,np.exp(-((v[:,0]/(L*.6))**2+(v[:,2]/(R*.62))**2)**2)*(v[:,1]<0),(.90,.78,.58)); n=9; a=np.linspace(0,2*np.pi,n); P=sp([(-L*.52,0,R*.78),(-L*.62,0,R*1.25),(-L*.80,0,R*1.95)],8) if spine=='side' else sp([(L*.90,0,0),(L*1.15,0,0),(L*1.42,0,0)],8); r=np.linspace(R*.34,.004,8); T,S,N=frames(P,(0,1,0)); s=(P[:,None]+r[:,None,None]*(np.cos(a)[None,:,None]*S[:,None]+np.sin(a)[None,:,None]*N[:,None])).reshape(-1,3); g=grid(8,n); g=np.vstack([g[:,[0,1,2]],g[:,[0,2,3]]]); o=cmesh('em_',np.vstack([v,s]),np.vstack([f,g+len(v)]),np.vstack([c,np.tile([.78,.52,.20],(len(s),1))]),vmat('emm',rough=.25,bump=.12,ns=10,coat=.6,mott=.06)); me=o.data; bpy.data.objects.remove(o); return me
+def cercaria_me(ph=0.,s=1.,n=26,col=(.80,.72,.60)):
+    """body, tail and fork in one mesh; long axis x, head at +x; ph = beat of the tail"""
+    V=[];F=[];C=[];o=0
+    def tb(P,r,c,m=9):
+        nonlocal o
+        P=A_(P); a=np.linspace(0,2*np.pi,m); T,S,N=frames(P,(0,1,0)); v=(P[:,None]+A_(r)[:,None,None]*(np.cos(a)[None,:,None]*S[:,None]+np.sin(a)[None,:,None]*N[:,None])).reshape(-1,3); g=grid(len(P),m); V.append(v);F.append(np.vstack([g[:,[0,1,2]],g[:,[0,2,3]]])+o);C.append(np.tile(c,(len(v),1)));o+=len(v)
+    t=np.linspace(0,1,n); w=lambda x:.10*np.sin(4.2*x+ph)*np.clip(-x*1.6,0,1); x=.52-.62*t; tb(np.column_stack([x,0*x,w(x)]),.115*np.sqrt(np.clip(1-(2*t-1)**2,.002,1))*(1+.15*np.cos(6*t)),col,12); x=-.10-.72*t; tb(np.column_stack([x,0*x,w(x)]),.042*(1-.35*t),A_(col)*.92)
+    e=A_([-.82,0,w(np.array(-.82))]); q=.45*math.cos(4.2*-.82+ph)
+    for g in (1,-1): u=np.linspace(0,1,10)[:,None]; tb(e+u*A_([-.26,0,g*.17+q*.10]),.024*(1-.8*u[:,0]),A_(col)*.92,7)
+    V=np.vstack(V)*s; c=np.vstack(C); c=paint(c,np.exp(-((V[:,0]/s-.40)/.10)**2)*.6,(.60,.40,.30)); ob=cmesh('cc_',V,np.vstack(F),c,vmat('ccm',rough=.35,bump=.15,ns=10,coat=.4,mott=.08)); me=ob.data; bpy.data.objects.remove(ob); return me
+def mirac(par=None):   # larva from the egg: pear shape covered with fine moving hairs
+    e=empty(); 
+    if par is not None: e.parent=par
+    v,f=ico(4); x=v[:,0]; v=v*A_([.42,.17,.17])*(1-.30*x)[:,None]; inst(data(v,f,F_('mib',(.84,.74,.58),bump=.3,nscale=8,coat=.3)),par=e); q=R3(3); hr=tubed([[0,0,0],[-.03,0,.05],[-.08,0,.09]],.006,F_('mih',(.94,.90,.80)),4); inst(ball(F_('emd',(.50,.32,.24)),2),(.12,-.13,.03),s=.045,par=e)
+    for i in q.choice(len(v),260,replace=False): n=v[i]/A_([.42,.17,.17])**2; n/=np.linalg.norm(n); inst(hr,v[i],Vector(n).to_track_quat('Z','X').to_euler(),par=e)
+    return e
+def snail(par=None,R=1.,col=(.46,.30,.16)):
+    """flat coiled shell (Biomphalaria), foot, head with two thin horns. Shell in the xz plane"""
+    e=empty(); 
+    if par is not None: e.parent=par
+    t=np.linspace(0,4.15*2*np.pi,420); rr=.095*np.exp(.098*t)*R; rad=rr*.33; a=np.linspace(0,2*np.pi,30); T,A=np.meshgrid(t,a,indexing='ij'); Rr=rr[:,None]+rad[:,None]*np.cos(A)*(1+.0*T); y=rad[:,None]*1.10*np.sin(A); V=np.stack([Rr*np.cos(-T+.4),y,Rr*np.sin(-T+.4)],-1).reshape(-1,3); c=np.tile(A_(col),(len(V),1))*(1+.16*np.sin(T.ravel()*22)*.6+.10*nz(V,5,4))[:,None]; c=paint(c,np.clip(np.sin(T.ravel()*2.3),0,1)*.25,(.30,.18,.09)); o=cmesh('shl',V,grid(420,30),c,vmat('shm',rough=.28,bump=.30,ns=14,coat=.6,mott=.12)); o.parent=e
+    k=-1; m=A_([rr[k]*math.cos(-t[k]+.4),0,rr[k]*math.sin(-t[k]+.4)]); b=F_('snb',(.34,.24,.20),rough=.3,bump=.4,nscale=12,mottled=.3,coat=.6); F1=sp([m*.92,m+A_([.18,-.0,-.22])*R,m+A_([.62,0,-.34])*R,m+A_([1.02,0,-.28])*R],40); inst(tubedr(F1,np.r_[np.linspace(.27,.24,26),np.linspace(.24,.09,14)]*R,b,18),par=e); hd=F1[-1]
+    for g in (1,-1): inst(tubedr(sp([hd+A_([-.12,g*.08,.06])*R,hd+A_([.10,g*.20,.34])*R,hd+A_([.36,g*.28,.52])*R],24),np.linspace(.034,.008,24)*R,b,8),par=e)
+    ft=ball(b,4,(.62*R,.26*R,.13*R),b=.05); inst(ft,m+A_([.42,0,-.52])*R,(0,.08,0),par=e); e['mx']=[float(q) for q in m]; return e,m,hd
