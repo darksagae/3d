@@ -1,7 +1,7 @@
 # Film 37: The failing kidney
 L=[
 ('cups','F',"Four patients came to the clinic this morning. Each of them has filled a cup. One is covered with foam. One is brown, like cola. One is almost empty. And one is cloudy. A good doctor can read these cups. Let us learn how."),
-('cups','M',"Begin with the foam. It belongs to a boy of four. His mother says that he is getting fat. But it is not fat. In the morning his eyelids are swollen, and in the evening, his feet. When you press his shin with your thumb, the hole stays."),
+('edema','M',"Begin with the foam. It belongs to a boy of four. His mother says that he is getting fat. But it is not fat. In the morning his eyelids are swollen, and in the evening, his feet. When you press his shin with your thumb, the hole stays."),
 ('leak','F',"Look at his filter. Above is blood, below is urine. The orange lumps are albumin, the protein that keeps water in the blood. The violet feet belong to the podocytes. They should stand apart, with a fine slit between them. In this boy, they melt together, and the slits are lost."),
 ('leak','M',"And now albumin falls through, all day and all night. In an adult, more than three and a half grams a day. Protein makes urine foam, the way egg white does. A test strip shows three plus, or four plus. This is the nephrotic syndrome."),
 ('edema','F',"See what happens in his skin. Albumin holds water inside the vessel. When it is lost, water walks out, and stays between the cells. The kidney also holds on to salt, and makes it worse. That is the swelling under your thumb."),
