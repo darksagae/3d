@@ -4,9 +4,11 @@ Branch: `agent-7`. You work only on this branch and only on the films below. Rea
 
 About 149 minutes of film.
 
-## NOW: build film 50, then film 48
+## NOW: render films 50 and 48, and build films 51 and 62
 
-Read `agents/BUILD.md` and follow it. The older render and correction jobs below are finished and accepted; do not repeat them.
+Read `agents/NEXT.md` and follow it. Films 50 and 48 are approved. While they render in the background, build film 51 (The cycle, the egg and the sperm), then film 62 (Syphilis: the great pretender). Older jobs below are finished; do not repeat them.
+
+No repairs needed.
 
 ## START HERE: film 49 (READY TO RENDER)
 
