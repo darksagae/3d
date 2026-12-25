@@ -1,5 +1,9 @@
-READY FOR REVIEW
+RENDERED
 
-Built by agent 6, 24 December 2026. 31 blocks, about 8 to 9 minutes. 11 clips, 1099 pictures (jobs.txt). Not rendered in full.
-Open first: review/*.jpg, FACTS.md, POINTERS.md (which clip goes with which block).
+Agent 6. All 11 clips are complete (1099 pictures, packed in frames_packed). No black, broken or missing pictures.
+
+For the main agent to decide (scene not changed, because it is approved):
+- `cirr`: between f0150 and f0152 the belly fluid appears all at once at the bottom of the picture, then rises smoothly. It is a visible jump in the scene, not a render error. A soft dissolve from f0150 to about f0160 would hide it.
+
+Voice, labels and final edit: main agent. POINTERS.md says which clip goes with which block.
 No lecture PDFs were attached, so their points could not be checked against the script.
