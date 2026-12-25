@@ -14,9 +14,14 @@ for k in ('ll','rl','ru','lu','rm'):
 v,f=sdfmesh(lambda P:smin(_ell(P,(0,-1.05,9.35),(1.36,.86,1.55)),_ell(P,(0,-1.05,10.3),(1.22,.78,.9)),.3),[-1.6,-2.1,7.6],[1.6,0,11.4],.06); PL.append((obj(v+OFF,f,fm2),v,8.0,2.35))
 cold=np.clip(np.maximum(sm((ax-2.75)/.5),sm((1.6-V[:,2])/1.5)),0,1); AL.default_value=.30
 world(col=(.22,.18,.20),k=.9,bg=(.020,.014,.022)); cyc.area('k',(-8,-14,10),(0,0,1),6,2400,(1,.95,.9)); cyc.area('r',(9,8,6),(0,0,1),5,2200,(.70,.80,1)); cyc.area('f',(8,-14,-4),(0,0,0),9,850,(.86,.91,1)); c_=kit.camera(50); c_.data.dof.use_dof=False
+def cutw(w,L):   # everything above the water line is laid onto the real cross section there, not onto the widest one
+    zc=min(float(np.mean(L)),w[:,2].max()-.02); k=np.abs(w[:,2]-zc)<.07; up=w[:,2]>L
+    if k.sum()<12 or not up.any(): w[:,2]=np.minimum(w[:,2],L); return w
+    c=w[k][:,:2].mean(0); an=lambda q:np.arctan2(q[:,1]-c[1],q[:,0]-c[0]); R=lambda q:np.hypot(q[:,0]-c[0],q[:,1]-c[1]); b=np.linspace(-np.pi,np.pi,37); i=np.digitize(an(w[k]),b)-1; rk=R(w[k]); m=np.array([rk[i==j].max() if (i==j).any() else np.nan for j in range(36)]); g=np.isfinite(m); bc=(b[1:]+b[:-1])/2
+    lim=np.interp(an(w[up]),bc[g],m[g],period=2*np.pi); f_=np.minimum(1,lim/(R(w[up])+1e-9)); w[up,:2]=c+(w[up,:2]-c)*f_[:,None]; w[:,2]=np.minimum(w[:,2],L); return w
 def frame(f):
     fv=(.55+.45*math.sin(f*.12)**2)*ss(f,0,12)*(1-ss(f,46,70)); cd=ss(f,90,140)*(1-ss(f,190,225)); setc(H,paint(paint(base,warm*fv*.8,(.95,.30,.07)),cold*cd*.92,(.13,.30,.60))); H.data.update()
     u=ss(f,50,150)*(1-ss(f,186,234)); 
-    for o,v,z0,h in PL: w=v.copy(); L=z0+h*u+.02*np.sin(v[:,0]*3+f*.15)*(u>0); w[:,2]=np.minimum(w[:,2],L); setv(o,w+OFF); o.hide_render=u<.01
+    for o,v,z0,h in PL: w=v.copy(); L=z0+h*u+.02*np.sin(v[:,0]*3+f*.15)*(u>0); w=cutw(w,L); setv(o,w+OFF); o.hide_render=u<.01
     per=20-6*cd; b=1+.05*max(0,math.sin(f*2*np.pi/per))**2; HT.scale=(b,)*3; s=1+.11*ss(f,110,160)*(1-ss(f,190,232)); LV.scale=(s,s,s)
     z=ss(f,24,64)*(1-ss(f,182,214)*.75); a=-.16+.32*f/239.; Dd=36*(1-z)+19.5*z; T=lerp((0,0,-.4),(0,0,2.75),z); kit.look(c_,(Dd*math.sin(a),-Dd*math.cos(a),T[2]+1.2),tuple(T))

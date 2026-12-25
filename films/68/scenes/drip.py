@@ -12,8 +12,7 @@ da=np.full(len(P2),9.); ia=np.zeros(len(P2),int)
 for k,(a,b,R) in enumerate(AC): d=np.hypot(x_-a,z_-b)*(1+.03*nz(P2,1.7,k+2))-R; m=d<da; da=np.where(m,d,da); ia=np.where(m,k,ia)
 Cl=np.tile(A_([.84,.48,.44]),(len(P2),1))*(1+.08*nz(P2,5,6))[:,None]; Cl=paint(Cl,(nz(P2,13,5)>1.1),(.50,.20,.32)); Cl=paint(Cl,(np.abs(da-.12)<.05)*(nz(P2,5,9)>-.4),(.70,.13,.11)); C0=mix(0,1,lung)[:,:1]*0+Cs*(1-lung[:,None])+Cl*lung[:,None]; Y0=Y0*(1-lung)-1.0*lung
 airm=(1-sm((da+.02)/.04))*lung; AY=-1.0+1.05*np.sqrt(np.clip(1-(1+np.minimum(da,0)/1.3)**2,0,1)); lev0=A_([b-R for a,b,R in AC]); hh=A_([2*R for a,b,R in AC])
-FC=cmesh('dr',np.column_stack([x_,Y0,z_]),(lambda G_:G_[~((z_>SK)&(x_<4.6))[G_].any(1)])(grid(n1,n2)),C0,vmat('drm',rough=.38,bump=.16,ns=9,coat=.4,mott=.05)); lum=np.linspace(0,1,2)
-YB=np.linspace(-1,4,30); XB=np.linspace(-9,8,120); xx,yy=np.meshgrid(XB,YB,indexing='ij'); obj(np.column_stack([xx.ravel(),yy.ravel(),SK+.03*np.sin(xx.ravel()*3)+.02*nz(np.column_stack([xx.ravel(),yy.ravel()]),4,2)]),grid(120,30)[:,::-1],F_('sktp',(.26,.115,.062),rough=.85,bump=.4,nscale=9,coat=0)); 
+FC=cmesh('dr',np.column_stack([x_,Y0,z_]),grid(n1,n2),C0,vmat('drm',rough=.38,bump=.16,ns=9,coat=.4,mott=.05)); lum=np.linspace(0,1,2)
 # the part above the skin is open air: painted face ends there
 G=grid(n1,n2); air=(z_>SK)&(x_<4.6); FC.data.clear_geometry() if False else None
 sa=see('sal2',(.62,.84,.98),.42,rough=.04,coat=1.); sb=ball(sa,2); rb=rbcd(.26); NC=70; RB=[(inst(rb),r.uniform(),r.uniform(-1,1),r.uniform(0,6,3),r.uniform()) for _ in range(NC)]; DP=[(inst(sb),r.uniform(),r.normal(0,1,3),r.uniform(.05,.12)) for _ in range(190)]
@@ -27,7 +26,7 @@ def frame(f):
     d=np.abs(z_-cz(x_))-R*(1-.12*sm((x_-4)/3)); c=C0.copy(); y=Y0.copy(); af=airm*sm((d-.32)/.05); c=paint(c,af,(.62,.30,.30)); y=y*(1-af)+AY*af
     lev=(lev0+hh*np.where(np.arange(len(AC))%3==0,.72,.86)*wt)[ia]+.03*np.sin(x_*4+f*.2); w=af*(z_<lev)*(wt>.01); c=paint(c,w,mix((.70,.62,.64),(.30,.56,.78),np.clip(-da/.9,0,1))); y=y*(1-w)+w*(-1.0+.55*np.sqrt(np.clip(-da/1.3,0,1))); c=paint(c,af*(np.abs(z_-lev)<.035)*(wt>.01),(.92,.96,1.))
     wall=1-sm((d-WL)/.03); c=paint(c,wall,(.86,.44,.36)); c=paint(c,wall*(np.abs(d-WL*.5)<.022),(.60,.22,.20)); gm=max(gp,0)*np.max([1-sm((np.abs(x_-g)-.10)/.04) for g in GP],0)*wall; c=paint(c,gm,(.40,.10,.08)); y=y*(1-wall)-1.04*wall; y=y+.35*gm
-    L=1-sm(d/.03); c=paint(c,L,lerp((.60,.12,.10),(.80,.42,.38),.75*fill)); y=y*(1-L)+L*(-1.0+1.15*np.sqrt(np.clip(-d/R,0,1))); ov=(z_>SK)*(x_<4.6);  setv(FC,np.column_stack([x_,y,z_])); setc(FC,c); FC.data.update()
+    L=1-sm(d/.03); c=paint(c,L,lerp((.60,.12,.10),(.80,.42,.38),.75*fill)); y=y*(1-L)+L*(-1.0+1.15*np.sqrt(np.clip(-d/R,0,1))); ov=sm((z_-SK)/.03)*(1-lung); c=paint(c,ov,(.016,.011,.012)); setv(FC,np.column_stack([x_,y,z_])); setc(FC,c); FC.data.update()
     k=ss(f,0,22); wd=ss(f,122,140); CN.location=tuple(TIP+A_([-2.6,0,1.87])*((1-k)+1.6*wd)); [setattr(o,'hide_render',wd>.98) for o in CN.children]
     run=(f>=20 and f<124)
     for o,u,v in IN: s=(u+f*.022)%1; j=int(s*199); put(o,A_(CN.location)+IP[j]+A_([0,-.06,0]),s=.055,hide=not run or s*199>(f-18)*14)
