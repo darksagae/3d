@@ -4,9 +4,11 @@ Branch: `agent-6`. You work only on this branch and only on the films below. Rea
 
 About 130 minutes of film.
 
-## NOW: build film 46, then film 43
+## NOW: render films 46 and 43, and build films 45 and 41
 
-Read `agents/BUILD.md` and follow it. The older render and correction jobs below are finished and accepted; do not repeat them.
+Read `agents/NEXT.md` and follow it. Films 46 and 43 are approved. While they render in the background, build film 45 (The liver, bile and blood proteins), then film 41 (The swallow). Older jobs below are finished; do not repeat them.
+
+No repairs needed.
 
 ## START HERE: film 42 (READY TO RENDER)
 
