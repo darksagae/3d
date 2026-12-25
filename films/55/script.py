@@ -1,7 +1,7 @@
 # Film 55: Pain and how to stop it
 L=[
 ('burn','F',"She is frying cassava beside the road, when the oil spills over her arm. For a moment, nothing. Then it comes. First sharp. Then deep, burning, and it will not leave. Let us follow this pain to the place where it is felt, and see where we can stop it."),
-('burn','M',"In the skin, there are naked nerve endings. Heat above about forty three degrees opens a channel here, called TRPV1. It is the same channel that chilli opens. Sodium and calcium rush in, and a signal is born."),
+('trpv','M',"In the skin, there are naked nerve endings. Heat above about forty three degrees opens a channel here, called TRPV1. It is the same channel that chilli opens. Sodium and calcium rush in, and a signal is born."),
 ('way','F',"The signal has two kinds of wire. Thin fibres with a coat, called A delta, are fast. They bring the first, sharp pain. Naked fibres, called C fibres, are slow, about one metre in a second. They bring the second pain, the one that burns and stays."),
 ('sore','M',"Soon the damaged skin sends out its own chemicals. Prostaglandins and bradykinin turn the alarm up. Now the nerve fires for almost nothing, and even the sleeve of her shirt hurts. This is sensitisation. It protects the wound. But it can go too far."),
 ('horn','F',"The first relay is in the spinal cord, at the back. Here the pain fibre pours out glutamate, and substance P. The next neuron takes the message, crosses to the other side, and climbs to the brain."),
@@ -28,5 +28,5 @@ L=[
 ('ket','F',"Ketamine is different. It plugs another channel, the N M D A receptor. The patient is far away, with open eyes. The pain is gone, but the breathing and the blood pressure usually hold. In a small hospital, this makes it one of the most precious medicines there is. Some wake from it with strange dreams, so wake them gently."),
 ('sleep','F',"Muscle relaxants keep the body still. But they take away neither pain nor awareness, so never use them alone. And they stop the breathing. The most important machine in the room is the person who watches the patient breathe."),
 ('sick','M',"Sometimes the fire is out, but the alarm keeps ringing, for months. The cord itself has changed. In this long pain, opioids often disappoint. Movement, sleep, and treating sadness do more. It is still real pain. Believe it."),
-('burn_end','F',"Her arm heals. She was asked about her pain, and she was believed, and she was treated, on the first day. There are many places on this road where a pain can be stopped. In the skin, in the nerve, at the gate, in the brain. The first of them is a question. How bad is it, now?"),
+('calm','F',"Her arm heals. She was asked about her pain, and she was believed, and she was treated, on the first day. There are many places on this road where a pain can be stopped. In the skin, in the nerve, at the gate, in the brain. The first of them is a question. How bad is it, now?"),
 ]
