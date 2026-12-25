@@ -2,30 +2,61 @@
 
 Places are (from left, from top) as parts of the picture. Blocks are counted from 0. "Loop" = frames that may repeat.
 
-## Clip for each block
+## Clip for each block (long version, 65 blocks)
+
+New clips are in `jobs_more.txt`. Frames of the old clips have not changed.
 
 | Block | Clip | Frames |
 |---|---|---|
 | 0 | lungs | 60 to 239, loop 180-239 |
-| 1, 28 | pump | loop 0-39 |
+| 1, 64 | pump | loop 0-39 |
 | 2 | sarc | 0 to 199: 0-39 normal, 40-80 is stretched, 80-199 pulls harder (loop 80-119) |
-| 3, 4 | stiff | 0 to 120 wall thickens (block 3), loop 160-199 (block 4) |
-| 5, 6, 7, 15 | dilate | 0 to 199 (block 5), then loop 200-239. "A heart attack, a valve ..." has the same picture |
-| 8 | lungs | 0 to 180, fluid climbs from the bases |
-| 9, 10 | flood | 0 to 100 (wall swells, first water), 100 to 200 (flood, froth) |
-| 11 | liver | 0 to 160, loop 160-199 |
-| 12 | leg | 0-60 swells, 92-128 thumb presses, 150-199 pit stays |
-| 13, 14 | squeeze | 0 to 120, loop 120-159 only for blood; use slowly |
-| 16 | dry | 0 to 160 |
-| 17, 18 | tubule | 0-80 carriers work, 60-110 drug sits, 110-200 salt and water stay |
-| 19, 20 | open | 0-50 drug sits in the enzyme, 56-146 the vessel opens |
-| 21, 22, 27 | mend | 0 to 200, loop 200-239 (block 27: from 100) |
-| 23 | sglt | same timing as tubule |
-| 24 | dig | 0-40 weak beat, 40-150 more calcium, loop 160-199 |
-| 25 | tubule, then dilate | tubule 0-60 (salt goes back into the body), then dilate loop 200-239 |
-| 26 | scale | 0-160, needle climbs 20 to 110 |
+| 3 | sarc | loop 80-119, then `dig` 0-40 for the calcium |
+| 4 | beta | 0 to 199: noradrenaline lands 8-55, signal from 45, calcium and stronger threads from 60 |
+| 5, 6, 7 | stiff | 0 to 120 wall thickens (block 5), loop 160-199 (blocks 6, 7) |
+| 8, 10, 11, 13 | dilate | 0 to 199 (block 8), then loop 200-239 |
+| 9 | scar | 0 to 219: hormones land 10-60, first cell dies 56-130, second 92-166, collagen grows 50-205 |
+| 12 | mend | 0 to 200 (a heart that recovers) |
+| 14 | lungs | 0 to 180, fluid climbs from the bases |
+| 15 | xray | 0-30 normal, 30-90 heart widens, 80-130 upper vessels, 120-182 haze from the middle, 168-228 corners hidden |
+| 16, 17 | flood | 0 to 100 (wall swells, first water), 100 to 200 (flood, froth) |
+| 18 | lungs, then flood | lungs 60-180 as the classes get worse |
+| 19, 20, 21 | liver | 0 to 160, loop 160-199. Block 20: pointer on the high neck vein |
+| 22, 23 | leg | 0-60 swells, 92-128 thumb presses, 150-199 pit stays. Block 23: 0-60 |
+| 24, 25 | squeeze | 0 to 120, loop 120-159 only for blood; use slowly |
+| 26 | bnp | 0 to 179: wall stretches 8-44, hormone from 24, neprilysin cuts from 80 |
+| 27, 30, 53, 63 | dilate | loop 200-239 |
+| 28 | echo | 0-79 healthy, 80-150 stretches, 160-199 weak beat (loop) |
+| 29 | echo | loop 160-199 |
+| 31, 32 | dry | 0 to 160; block 32 from 60 |
+| 33 | squeeze | loop 120-159 (tight vessel, cold hands) |
+| 34, 35, 36 | tubule | 0-80 carriers work, 60-110 drug sits, 110-200 salt and water stay. Block 36: 0-60, the salt goes back |
+| 37, 38, 39, 49 | open | 0-50 drug sits in the enzyme, 56-146 the vessel opens. Block 49: only 56-159 and no pointer on the enzyme |
+| 40 | nep | 0 to 179: drug sits 14-70, whole hormones flow on, vessel opens 70-165 |
+| 41, 44, 48, 62 | mend | 0 to 200, loop 200-239 (block 62: from 100) |
+| 42, 43 | betablock | 0 to 219: blocker sits 46-100, cell calms 62-120, two receptors come back 132-202 |
+| 45 | mra | 0 to 199: drug sits 34-95, fibroblasts go quiet 60-130 |
+| 46, 47 | sglt | same timing as tubule |
+| 50 | dig | 0-40 weak beat, 40-150 more calcium, loop 160-199 |
+| 51 | film 6: af, then af_slow, then clot | the approved clips of film 6 |
+| 52 | film 6: vf, shock, pace | pace has the normal wire, not the extra wire of the script |
+| 54 | tubule, then dilate | tubule 0-60 (salt goes back into the body), then dilate loop 200-239 |
+| 55, 56, 57 | vsd | 0 to 159, loop 120-159. Pointer on the hole |
+| 58 | blue | 0-40 bright blood to the right, 40-130 right wall gets thick, from 130 dark blood to the left, loop 200-239 |
+| 59 | blue | loop 200-239. The narrow way to the lungs of Fallot is not shown |
+| 60 | scale | 0-160, needle climbs 20 to 110 |
+| 61 | leg, then lungs | leg 0-60, lungs 0-60 |
 
-No clip shows an echo, ECG, X ray or tablets. Block 15 shows the stretched heart itself.
+## Pointers for the new clips
+
+| Clip | Pointers |
+|---|---|
+| beta, betablock | green: beta receptor; violet: noradrenaline; blue-grey: calcium channel; blue balls: calcium; yellow-green dots: signal; yellow: beta blocker |
+| scar, mra | red bands: muscle cells; violet spindles: fibroblasts; orange: aldosterone and angiotensin; pale threads: collagen; yellow: spironolactone |
+| xray | heart shadow, upper vessels, haze, hidden corner. The patient's left is on the right of the picture |
+| bnp, nep | green rings: natriuretic peptide; violet: neprilysin; yellow: sacubitril |
+| echo | probe at the top; right side of the picture: left ventricle, below it left atrium; left side: right ventricle, right atrium |
+| vsd, blue | hole in the septum, right ventricle on the left of the picture |
 
 ## Labels
 

@@ -1,3 +1,12 @@
+**LONG VERSION READY FOR REVIEW** (25 December 2026)
+
+- 65 blocks, 3004 words, about 19 minutes. The story is complete there, nothing was added only to reach 20.
+- 10 new clips in `jobs_more.txt` (beta, scar, xray, bnp, echo, nep, betablock, mra, vsd, blue), sheets in `review/`. Old scenes and `jobs.txt` are unchanged.
+- xray and echo are drawn from the real lungs and a simple heart shape. They are teaching pictures, not patient films.
+- Two blocks (51, 52) use approved clips of film 6.
+- Please check before recording: the spoken doses, above all furosemide for infants (`FACTS.md`).
+- New clips were tested as small pictures only.
+
 # Film 3: The failing heart
 
 READY FOR REVIEW (agent 1). Full render not started.
