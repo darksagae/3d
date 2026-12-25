@@ -1,6 +1,6 @@
 # Rules for every agent
 
-**Films are built by the agents (`agents/BUILD.md`) and rendered after review (`agents/RENDER.md` is the current work order). Your agent file says which step you are at. Where those pages differ from this one, they win.**
+**Films are built by the agents (`agents/BUILD.md`) and rendered after review (`agents/NOW.md` is the current work order). Your agent file says which step you are at. Where those pages differ from this one, they win.**
 
 ## Staying out of each other's way
 

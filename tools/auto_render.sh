@@ -3,8 +3,9 @@
 # auto_render.sh wait                : sleeps up to 9.5 minutes, prints ONE line, and starts the work again if it was interrupted. Clips already pushed are skipped.
 cd "$(git rev-parse --show-toplevel)" || exit 1; S=.auto; mkdir -p $S; ME="$PWD/tools/auto_render.sh"
 alive(){ [ -f $S/pid ] && kill -0 "$(cat $S/pid)" 2>/dev/null; }
-save(){ git add "$@" && git commit -qm "$MSG" && for i in 1 2 3 4 5; do git push -q origin HEAD && return 0; git pull -q --no-rebase --no-edit origin "$(git branch --show-current)"; sleep $((i*5)); done; return 1; }
-work(){ for F in $(cat $S/films); do bad=0
+save(){ local ok=1; for i in $(seq 20); do git add "$@" 2>/dev/null && { git diff --cached --quiet -- "$@" || git commit -qm "$MSG" -- "$@"; } && { ok=0; break; }; sleep 3; done   # only these files; waits if the agent is committing
+  [ $ok = 0 ] || return 1; for i in 1 2 3 4 5; do git push -q origin HEAD && return 0; sleep $((i*5)); done; return 1; }
+work(){ for F in $(cat $S/films); do bad=0; ls films/$F/frames_packed/*.tar >/dev/null 2>&1 && { MSG="Film $F: clips"; save films/$F/frames_packed; } >>$S/log 2>&1
   while IFS= read -r c <&3 || [ -n "$c" ]; do n=$(sed -nE 's#.*mkdir -p films/[0-9]+/render/([A-Za-z0-9_]+).*#\1#p' <<<"$c"); [ -z "$n" ] && continue
     [ -f films/$F/frames_packed/${n}_00.tar ] && continue
     want=$(grep -oE ' [0-9]+(,[0-9]+)+ ' <<<"$c" | tail -1 | tr ',' '\n' | grep -c .); D=films/$F/render/$n; echo "$F $n" >$S/now; ok=0
@@ -14,7 +15,8 @@ work(){ for F in $(cat $S/films); do bad=0
   done 3<films/$F/jobs.txt
   if [ $bad = 0 ] && ! grep -q '^RENDERED' films/$F/STATUS.md; then sed -i '1i RENDERED (all clips packed and pushed)\n' films/$F/STATUS.md; MSG="Film $F: RENDERED"; save films/$F/STATUS.md >>$S/log 2>&1; fi; done; echo done >$S/now; }
 case "$1" in
- start) shift; [ $# -gt 0 ] || { echo "which films?"; exit 1; }; alive && { echo "already running: $(cat $S/now)"; exit 0; }; for f in "$@"; do [ -f films/$f/jobs.txt ] || { echo "films/$f/jobs.txt is missing"; exit 1; }; done
+ start) shift; for q in films/*/jobs.txt.pid; do [ -f "$q" ] && kill -- -"$(ps -o pgid= -p "$(cat "$q")" 2>/dev/null | tr -d ' ')" 2>/dev/null; rm -f "$q"; done   # an older render of ours stops, its pictures are kept
+    [ $# -gt 0 ] || { echo "which films?"; exit 1; }; alive && { echo "already running: $(cat $S/now)"; exit 0; }; for f in "$@"; do [ -f films/$f/jobs.txt ] || { echo "films/$f/jobs.txt is missing"; exit 1; }; done
    echo "$@" >$S/films; echo starting >$S/now; rm -f $S/problems; grep -qx '.auto/' .git/info/exclude 2>/dev/null || echo '.auto/' >>.git/info/exclude; setsid nohup bash "$ME" work >/dev/null 2>&1 & sleep 1; echo started;;
  work) echo $$ >$S/pid; work;;
  wait) if ! alive && [ "$(cat $S/now 2>/dev/null)" != done ]; then setsid nohup bash "$ME" work >/dev/null 2>&1 & sleep 1; fi

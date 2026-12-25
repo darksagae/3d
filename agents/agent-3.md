@@ -4,9 +4,9 @@ Branch: `agent-3`. You work only on this branch and only on the films below. Rea
 
 About 121 minutes of film.
 
-## NOW: render only
+## NOW
 
-All four of your films are approved. **Read `agents/RENDER.md` and nothing else.** Everything below is history.
+**Follow `agents/NOW.md`.** Your next films to build are 28 and 25. The finished jobs below are history.
 
 ## START HERE: film 22 (READY TO RENDER)
 
