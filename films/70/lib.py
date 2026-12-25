@@ -42,3 +42,18 @@ def snail(par=None,R=1.,col=(.46,.30,.16)):
     k=-1; m=A_([rr[k]*math.cos(-t[k]+.4),0,rr[k]*math.sin(-t[k]+.4)]); b=F_('snb',(.34,.24,.20),rough=.3,bump=.4,nscale=12,mottled=.3,coat=.6); F1=sp([m*.92,m+A_([.18,-.0,-.22])*R,m+A_([.62,0,-.34])*R,m+A_([1.02,0,-.28])*R],40); inst(tubedr(F1,np.r_[np.linspace(.27,.24,26),np.linspace(.24,.09,14)]*R,b,18),par=e); hd=F1[-1]
     for g in (1,-1): inst(tubedr(sp([hd+A_([-.12,g*.08,.06])*R,hd+A_([.10,g*.20,.34])*R,hd+A_([.36,g*.28,.52])*R],24),np.linspace(.034,.008,24)*R,b,8),par=e)
     ft=ball(b,4,(.62*R,.26*R,.13*R),b=.05); inst(ft,m+A_([.42,0,-.52])*R,(0,.08,0),par=e); e['mx']=[float(q) for q in m]; return e,m,hd
+_TH=np.linspace(0,1,45)
+def male_v(Q,face=(0,-1,-.25),R=.40,clench=0.):
+    """body of the male along Q: a round front part, then a leaf rolled into an open groove that looks to 'face'"""
+    n=len(Q); t=np.linspace(0,1,n); T=np.gradient(Q,axis=0); T/=np.linalg.norm(T,axis=1)[:,None]+1e-9; d=A_(face,float); D=d-T*(T@d)[:,None]; D/=np.linalg.norm(D,axis=1)[:,None]+1e-9; S=np.cross(T,D)
+    r=R*(.36+.64*sm((t-.10)/.20))*np.sqrt(np.clip(1-np.clip((t-.86)/.14,0,1)**2,.0025,1))*np.sqrt(np.clip(np.minimum(t/.035,1),.02,1)); r=r*(1+.10*clench*np.sin(t*40)); op=.80*sm((t-.17)/.10)*(1-.75*sm((t-.90)/.09))*(1-.0*clench); th=.30*r+.02
+    a=op[:,None]+(2*np.pi-2*op[:,None])*_TH[None]; bmp=.022*np.maximum(0,np.sin(a*17+np.arange(n)[:,None]*2.4))*sm((t-.12)/.1)[:,None]
+    ou=(r[:,None]+bmp); inn=np.maximum(r-th,.004)*(1-0*op); cyl=(op<.02); inn=np.where(cyl,.004,inn)
+    pr=np.concatenate([np.stack([ou*np.cos(a),ou*np.sin(a)],-1),np.stack([inn[:,None]*np.cos(a[:,::-1]),inn[:,None]*np.sin(a[:,::-1])],-1)],1); pr=np.concatenate([pr,pr[:,:1]],1)
+    return (Q[:,None]+pr[...,0:1]*D[:,None]+pr[...,1:2]*S[:,None]).reshape(-1,3)
+def male_f(n): return grid(n,2*len(_TH)+1)
+def male_c(n): t=np.repeat(np.linspace(0,1,n),2*len(_TH)+1); k=np.tile(np.r_[np.ones(45),np.zeros(45),1.],n); q=np.column_stack([t*30,np.tile(np.linspace(0,9,91),n)]); c=np.tile(A_([.80,.66,.54]),(len(t),1))*(1+.09*nz(q,1.4,3)+.05*np.sin(t*260))[:,None]; return paint(c,(1-k)*.8,(.72,.42,.38))
+WMM=[None,None]
+def tubev(Q,r,m=19): T,S,N=frames(Q,(0,1,.2)); a=np.linspace(0,2*np.pi,m); return (Q[:,None]+A_(r)[:,None,None]*(np.cos(a)[None,:,None]*S[:,None]+np.sin(a)[None,:,None]*N[:,None])).reshape(-1,3)
+def fem_c(n,m=19): t=np.repeat(np.linspace(0,1,n),m); a=np.tile(np.linspace(0,2*np.pi,m),n); c=np.tile(A_([.62,.42,.36]),(n*m,1)); g=np.exp(-((np.sin(a*1+t*60)*.5)/.30)**2)*sm((t-.06)/.05); c=paint(c,g*.95,(.07,.015,.015)); return paint(c,(t<.05)*1.,(.80,.62,.52))
+def cup(R,m): a=np.linspace(0,2*np.pi,30); pr=[(.02,.35),(.45,.32),(.78,.12),(.86,-.10),(1.02,-.14),(1.12,.02),(1.0,.36),(.62,.62),(.02,.70)]; return data(np.concatenate([np.column_stack([q*np.cos(a),q*np.sin(a),0*a+z]) for q,z in pr])*R,grid(len(pr),30),m)
