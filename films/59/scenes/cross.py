@@ -30,7 +30,7 @@ def frame(f):
         if kd=='b': p=A_([-4.8+((f-t*.6)*.055+i*.9)%9.6,-.75,ZC+.75*math.sin(h[0])]); r=r+A_([f*.03,h[1],f*.02])
         else:
             st=gx+(.55 if i%2 else -.55)*(kd=='j'); tx=gx+1.3*math.sin(h[1]*3); K=[(t,-4.8,-.70,ZC+.4*math.sin(h[0])),(t+26,st-.7,-.68,ZW+.55),(t+36,st,-.62,ZW+.22),(t+54,st,-.62,ZW+.22),(t+64,gx,-.50,ZW+.10),(t+78,gx,-.46,ZW-.14),(t+92,gx+.1,-.55,ZW-.62),(t+124,tx,-.75,-1.55-.9*abs(math.sin(h[2])))]; K=A_(K); p=A_([_PI(K[:,0],K[:,j])(np.clip(f,K[0,0],K[-1,0])) for j in (1,2,3)]); on=ss(f,t+30,t+38)*(1-ss(f,t+54,t+62)); w=w*(1-.8*on); thr=ss(f,t+56,t+66)*(1-ss(f,t+84,t+94)); r=r*(1-on)+A_([0,1.5708*thr*(kd=='j'),0])
-            if kd=='c': v=ss(f,t+54,t+62)*(1-ss(f,t+82,t+92)); 
+            if kd=='c': v=ss(f,t+52,t+68)*(1-ss(f,t+78,t+94)); 
             if kd=='c' and v>vis: vis=v; put(VC,p+A_([0,.05,0]),s=.36*v)
-        shift(e,p+w,r); [hide(o,not(kd!='b' and t+30<f<t+58)) for o in hs]
+        shift(e,p+w,r); pk=(ss(f,t+28,t+40)*(1-ss(f,t+50,t+60)) if kd!='b' else 0); [put(o,s=max(pk,.01),hide=pk<.02) for o in hs]
     hide(VC,vis<.02)

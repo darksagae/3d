@@ -38,13 +38,14 @@ else:
     while len(NE)<NN and k<4000:
         k+=1; x=q.uniform(-3.5,3.5); y=q.uniform(-.85,-.1); p=clear(A_([x,y,inspace(x,y,q.uniform(.12,.88))])); 
         if all(np.linalg.norm(p-A_(a[1]))>.58 for a in NE): NE.append((neutrophil(q.uniform(.27,.33),seed=k%7,l=3),p,min(EX,key=lambda e:abs(e-x)),108+4.0*len(NE),q.normal(0,.35,3)*A_([.4,1,.5])))
-    fb=F_('fibr',(.86,.80,.52),coat=.2); FB=[]
+    fb=see('fibr',(.86,.80,.52),1.,rough=.4,coat=.2); fa=fb.node_tree.nodes['Principled BSDF'].inputs['Alpha']; FB=[]
     for i in range(30): x=q.uniform(-3.6,3.6); P=np.cumsum(np.vstack([[x,q.uniform(-.6,.6),0],q.normal(0,.22,(9,3))]),0); h0=q.uniform(.15,.85); P[:,2]=[inspace(a,b,float(np.clip(h0+q.normal(0,.10),.05,.95))) for a,b in P[:,:2]]; P[:,0]=x+(P[:,0]-x)*1.6; Q=_PI(np.linspace(0,1,10),P)(np.linspace(0,1,50)); FB.append(inst(tubed(Q,.012,fb,5)))
     pus=see('pus',(.80,.78,.42),.0,rough=.6,coat=0); xs=np.linspace(-4.2,4.2,200); zt=np.linspace(0,1,14); PU=[]
     for y in (.45,1.6): lo=S0(xs,y); PU.append(obj(np.stack([np.repeat(xs[:,None],14,1),np.full((200,14),y),lo[:,None]*(1-zt)+ZA*zt],-1).reshape(-1,3),grid(200,14)[:,::-1],pus))
     pa=pus.node_tree.nodes['Principled BSDF'].inputs['Alpha']
     if TR:
         cf=beads([[0,0,0],[.06,0,.02],[-.06,0,.03],[.11,0,-.03]],[.038,.034,.034,.03],F_('ceft',(.96,.94,.86),coat=.5),l=2); dx=beads([[0,0,0],[.055,0,.03],[-.055,0,.03],[0,0,.07]],[.034,.032,.032,.03],F_('dexa',(.40,.62,.90),coat=.5),l=2); CF=[(inst(cf),q.uniform(-3.4,3.4),q.uniform(-.75,.6),q.uniform(.1,.9),q.uniform(),q.uniform(0,6,3)) for _ in range(46)]; DX=[(inst(dx),q.uniform(-3.4,3.4),q.uniform(-.8,.3),q.uniform(.1,.9),q.uniform(),q.uniform(0,6,3)) for _ in range(22)]; sh=ball(F_('shr',(.52,.26,.52),coat=.3),1,(1,.6,.8)); BU=[(i,[inst(sh) for _ in range(4)],q.normal(0,1,(4,3))) for i in range(0,len(pos),2)]
+FS=[float(o.scale[0]) for o,*_ in FL]
 def frame(f):
     if QT: s=0.;g=1.
     elif WAR: s=ss(f,96,206); g=1.
@@ -54,22 +55,22 @@ def frame(f):
     V=np.column_stack([Xg.ravel(),0*dep-.62,(Zg+sw*(1-T[None]**.5)).ravel()]); setv(FACE,V); W=TOPV.copy(); W[:,2]+=sw; setv(TOP,W); setc(FACE,paint(gc,red*.55*np.exp(-(dep/.42)**2),(.74,.16,.13))); setc(TOP,paint(tc,red*(.45+.3*nz(TOPV[:,:2],2.2,5)),(.74,.15,.13))); FACE.data.update(); TOP.data.update()
     view((.35+.25*math.sin(2*np.pi*f/(120 if QT else 240)),-11.6+(0 if QT else 1.0*ss(f,0,60)),.75),(0,0,-.05),)
     for i,(o,x,y,h,p) in enumerate(FL):
-        X_=(x+4.2+8.4*((f/120.)*(1 if i%3 else 2)%1))%8.4-4.2; ed=min(1,(4.2-abs(X_))/.4); pt=clear(A_([X_,y,inspace(X_,y,h)+.05*math.sin(2*np.pi*f/120+p[0])])); put(o,pt,hide=(not QT) and s>.5 and i%2==0)
-    if QT: X_=(f/120.*8.4+2)%8.4-4.2; LY.at(A_([X_,-.75,inspace(X_,-.75,.35)]),(0,.4*math.sin(2*np.pi*f/120),0)); return
+        X_=(x+5.2+10.4*((f/120.)*(1 if i%3 else 2)%1))%10.4-5.2; pt=clear(A_([X_,y,inspace(X_,y,h)+.05*math.sin(2*np.pi*f/120+p[0])])); put(o,pt,s=o.scale[0] if 0 else FS[i]*(1-(0 if QT or i%2 else ss(s,.2,.8)))+1e-4)
+    if QT: X_=(f/120.*10.4+2)%10.4-5.2; LY.at(A_([X_,-.75,inspace(X_,-.75,.35)]),(0,.4*math.sin(2*np.pi*f/120),0)); return
     if WAR or TR:
         for i,((x,y,h,par,t),(o,r_)) in enumerate(zip(pos,BA)):
             p1=BP[i]+A_([0,0,sw*.35])+.03*A_([math.sin(f*.09+i),0,math.cos(f*.08+i)])
             if WAR:
                 if par is None: e=EX[i%4]; a=ss(f,t-20,t); b=ss(f,t-4,t+20); p0=A_([e-1.4,-.30,VZ]); p=(p0*(1-a)+A_([e,-.60,VZ-.38])*a)*(1-b)+p1*b; put(o,p,r_+A_([.02,.015,.01])*f,1.)
                 else: a=ss(f,t,t+16); put(o,(BP[par]+A_([0,0,sw*.35]))*(1-a)+p1*a,r_+A_([.02,.015,.01])*f,max(min(1,a*2.2),.02),hide=f<t)
-            else: td=40+80*((i*.618)%1); w=ss(f,td-14,td); put(o,p1,r_,(1+.55*w),hide=f>=td)
+            else: td=40+80*((i*.618)%1); w=ss(f,td-14,td); put(o,p1,r_,max((1+.55*w)*(1-ss(f,td,td+6)),.01),hide=f>=td+6)
         for n,(c,p,e,t,r_) in enumerate(NE):
             hd=A_([e,-.62,VZ-.10])
-            if WAR: a=ss(f,t-26,t-6); b=ss(f,t,t+34); P0=A_([e-3.2,-.40,VZ]); P1=(P0*(1-a)+hd*a)*(1-b)+(p+A_([0,0,sw*.3]))*b; vis=f>t-26
-            else: b=ss(f,112+3.2*n,146+3.2*n); a=ss(f,140+3.2*n,164+3.2*n); P1=((p+A_([0,0,sw*.3]))*(1-b)+hd*b)*(1-a)+A_([e+3.4,-.40,VZ])*a; vis=a<.97
+            if WAR: a=ss(f,t-60,t-6); b=ss(f,t,t+34); P0=A_([e-7.4,-.40,VZ]); P1=(P0*(1-a)+hd*a)*(1-b)+(p+A_([0,0,sw*.3]))*b; vis=f>t-60
+            else: b=ss(f,108+2.4*n,138+2.4*n); a=ss(f,136+2.6*n,186+1.4*n); P1=((p+A_([0,0,sw*.3]))*(1-b)+hd*b)*(1-a)+A_([e+7.4,-.40,VZ])*a; vis=a<.97
             c.at(P1+.03*A_([math.sin(f*.07+n),0,math.cos(f*.06+n)]),r_+A_([0,.25,0])*math.sin(f*.03+n)); hide(c.e,not vis)
         pa.default_value=.38*s; [hide(o,s<.01) for o in PU]
-        for i,o in enumerate(FB): k=(ss(f,130+2*i,170+2*i) if WAR else 1-ss(f,120+2*i,160+2*i)); put(o,s=1.,hide=k<.5)
+        for i,o in enumerate(FB): k=ss(f,140,205) if WAR else 1-ss(f,120,190); fa.default_value=float(k); put(o,s=1.,hide=k<.01)
     if TR:
         for o,x,y,h,u,r_ in CF: a=ss(f,2+30*u,34+34*u); e=min(EX,key=lambda t:abs(t-x)); p=A_([e-3.4*(1-a)*(1 if x>0 else 1),-.55,VZ])*(1-ss(f,20+30*u,46+34*u))+clear(A_([x,y,inspace(x,y,h)]))*ss(f,20+30*u,46+34*u); out=ss(f,170,210); put(o,p+A_([5*out*(1 if x>0 else -1),0,0]),r_+f*.02)
         for o,x,y,h,u,r_ in DX: a=ss(f,30+30*u,62+34*u); e=min(EX,key=lambda t:abs(t-x)); b=ss(f,50+30*u,80+34*u); out=ss(f,176,214); put(o,A_([e-3.4*(1-a),-.55,VZ])*(1-b)+clear(A_([x,y,inspace(x,y,h)]))*b+A_([5*out*(1 if x>0 else -1),0,0]),r_+f*.02)
