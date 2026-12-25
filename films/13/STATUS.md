@@ -1,3 +1,3 @@
 # Film 13: Sickle cell and the cells that burst
 
-Status: being prepared by the main agent
+IN PROGRESS (agent 2). Script and fact check done. Scenes come after film 11.
