@@ -4,11 +4,9 @@ Branch: `agent-7`. You work only on this branch and only on the films below. Rea
 
 About 149 minutes of film.
 
-## NOW: finish building films 51 and 62 (films 50 and 48 are approved, rendering is arranged by the main agent)
+## NOW
 
-**Read `agents/LIGHT.md` and follow it: finish building, do not render, use as little as possible.** `agents/NEXT.md` only explains the table of films. Films 50 and 48 are approved. Finish film 51 (The cycle, the egg and the sperm), then film 62 (Syphilis: the great pretender). Older jobs below are finished; do not repeat them.
-
-No repairs needed.
+**Follow `agents/NOW.md`.** Films 52 and 47 are yours to build later, only when that page says it is your turn. The finished jobs below are history.
 
 ## START HERE: film 49 (READY TO RENDER)
 
