@@ -27,8 +27,8 @@ def frame(f):
         lin=ss(f,t0+80,t0+118); P=(CP[i]*(1+.4*op)+c)*(1-lin)+LI[i]*lin; HL.append(tube(P+A_([0,-.12,0]),.045,mr,7))
         for j in (0,1): G=GP[2*i+j]; dr=ss(f,t0+80,t0+130); tg=A_([(-1.9 if i==0 else 1.4)+1.0*j,-.95,-1.85 if i==0 else -4.0]); lp=np.column_stack([.30*np.cos(np.linspace(0,5.2,35)),0*np.linspace(0,1,35),.22*np.sin(np.linspace(0,5.2,35)*1.5)]); P=(G*.9+c)*(1-dr)+(lp+tg+.05*np.sin(f*.06+A_([j,2,3])))*dr; HL.append(tube(P+A_([0,-.2,0]),.040,gd,7))
     for n,((e,k,j),(d,_,_)) in enumerate(zip(RI,ED)):
-        t0=(96 if k==0 else 122)+16*j; u=min(max((f-t0)/84.,0),1); on=ss(f,t0-8,t0+4); off=ss(f,t0+82,t0+94); i=int((.06+.86*u)*110); p=LI[k][i]; put(e,p+A_([0,-.05,0])+A_([0,0,1.2])*(1-on)+A_([.5,0,.9])*off,(0,.05*math.sin(f*.3+n),0),s=max(1e-3,on*(1-off))); hide(e,on<=0 or off>=1)
-        fold=ss(f,t0+84,t0+98); ep=p+A_([.15,-.35,.95]); fl=ss(f,t0+98,240+t0*.2); put(d,ep+A_([.25*math.sin(n*2.),-.15,.30*math.cos(n*1.7)-.15])*fl,(0,.4*n+f*.01,0),s=max(1e-3,.82*fold)); hide(d,fold<=0)
+        t0=(96 if k==0 else 118)+13*j; u=min(max((f-t0)/64.,0),1); on=ss(f,t0-8,t0+4); off=ss(f,t0+62,t0+74); i=int((.06+.68*u)*110); p=LI[k][i]; put(e,p+A_([0,-.05,0])+A_([0,0,1.2])*(1-on)+A_([.5,0,.9])*off,(0,.05*math.sin(f*.3+n),0),s=max(1e-3,on*(1-off))); hide(e,on<=0 or off>=1)
+        fold=ss(f,t0+64,t0+78); ep=p+A_([.15,-.35,.95]); fl=ss(f,t0+72,t0+104); tg=A_([(1.9,0.,-1.9)[j]+(.5 if k else -.2),-1.15,-.55 if k==0 else -2.45]); put(d,ep+(tg-ep)*fl+A_([0,0,.05*math.sin(f*.07+n)]),(0,.4*n+f*.01,0),s=max(1e-3,.82*fold)); hide(d,fold<=0)
         for o,m,q in PC:
             if m!=n: continue
             g=ss(u*16,q,q+1.2)*(1-fold); w=u*16-q; put(o,p+A_([.13*math.sin(w*1.1),-.32,.42+.075*max(w,0)])+A_([.10*math.cos(w*1.9),0,0]),s=.082*g+1e-3,hide=g<=0)

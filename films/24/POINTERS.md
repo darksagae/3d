@@ -27,8 +27,8 @@ x and y are fractions of the picture (0,0 is top left). F is the frame number in
 | hpv | Virus genes join the DNA | .50, .65 | 125 to 160 |
 | hpv | E6 destroys p53 | .55, .60 | 170 to 210 |
 | hpv | E7 pulls RB away | .30, .72 | 180 to 240 |
-| jaw | Upper jaw, lower jaw | .50, .37 / .50, .70 | 0 to 57 |
-| jaw | Tumour | .25, .35 | 140 to 200 |
+| jaw | Upper jaw, lower jaw | .50, .45 / .50, .55 | 0 to 57 |
+| jaw | Tumour | .43, .55 | 70 to 200 |
 | burkitt | Chromosome 8 / 14 | .27, .40 / .73, .42 | 0 to 40 |
 | burkitt | MYC (pale ring) | .27, .65 | 0 to 40 |
 | burkitt | Antibody gene (gold ring) | .73, .55 | 0 to 40 |
