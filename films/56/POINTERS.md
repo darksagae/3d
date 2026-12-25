@@ -30,7 +30,7 @@ Positions are (x, y) as parts of the picture, from the top left corner, read by 
 - thal: Thalamus (.46, .45); Cortex (.25, .28).
 - tcal: T-type calcium channel (.50, .50); Calcium (.30, .20); Ethosuximide, pink, f 105-179 (.50, .50).
 - cyst: Tapeworm cyst (.27, .36); Head of the worm: the pale dot inside each cyst; Dying cyst, f 60-180 (.84, .47); Swelling, f 80-130 (.78, .46).
-- side: Tongue (.42, .42 at f 50); Saliva (.46, .49 at f 50); On his side: saliva runs out, f 130-180 (.38, .60); Windpipe (.80, .47).
+- side: Tongue falls back, f 0-50 (.45, .42); Saliva pools (.45, .45); Rolled on his side, f 100-220; Head tilted back (.35, .60); Saliva runs out, f 120-170 (.38, .42); Something soft under the head (.30, .75).
 - status: Brakes pulled inside, f 40-110 (.60, .75); Benzodiazepine on the brakes that are left, f 162-220 (.15, .45).
 - lev: S V two A, yellow, on the vesicles (.50, .20); Levetiracetam, white, f 50-110 (.45, .38); Fewer vesicles release, f 125-150 (.45, .47).
 - nav: Sodium channel (.50, .50); Lock, red-brown (.64, .67 at f 0-10); Phenytoin holds it locked, violet, f 120-186 (.50, .53).
