@@ -31,7 +31,7 @@ Positions are x,y in per cent of the picture (0,0 = top left; 100,100 = bottom r
 
 ## Labels
 
-- **tree**: liver (30,35); green = bile, going down; blue-white = proteins, going up; gallbladder and bile duct below the liver; pancreas and duodenum in the middle. Check the exact points on review/tree.jpg.
+- **tree**: liver (22,42); green = bile ducts (40,45); blue-white = proteins, going up into the great vein (54,20); gallbladder (35,53); bile duct (39,59); pancreas (43,59); duodenum (36,66); stomach (73,53).
 - **stuck**: stone in the neck of the gallbladder F 20-55; wall red F 60-110; stone at the end of the common duct from F 114; liver yellow-green from F 200.
 - **rbc**: macrophage (50,45), nucleus (36,39); red cell being eaten (62,65 at F 60); haem = red ring (50,46 at F 118), iron = orange ball (62,41 at F 118); biliverdin = green (50,47 at F 165); bilirubin = yellow (50,42 at F 215), albumin = blue (55,60 at F 215).
 - **leak, leak_low, leak_infl**: capillary (50,33); albumin = blue; antibodies = pink Y; bilirubin = yellow, on albumin (leak only); wall (50,45); tissue (50,62); lymph vessel (50,83); water = small pale blue. In leak_infl: gaps (30,45 and 62,45), white cells come out from F 60.

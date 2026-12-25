@@ -48,6 +48,6 @@ def frame(f):
     for o,p,rt,i in BA: x=(p[0]+4.2+8.4*f/T)%8.4-4.2; s=min(1,5*(4.2-abs(x))+.01)*(1-(low if i%3 else 0)); put(o,(x,p[1],p[2]+.1*math.sin(w+rt[0])),rt+A_([0,w,0]),s=s+1e-3)
     if IL:
         for o,x,t0,sg in IR:
-            k=ss(f,t0,t0+34); h=A_([x,-1.45,ZM+.66]); p=A_([x-1.7,-1.4,4.4])*(1-k)+h*k; put(o,p,(0,2.2*(1-k),0),s=ss(f,t0-6,t0+4)+1e-3,hide=f<t0-6)
+            k=ss(f,t0,t0+34); h=A_([x,-1.45,ZM+.58]); p=A_([x-1.7,-1.4,4.4])*(1-k)+h*k; put(o,p,(0,2.2*(1-k),0),s=.72*ss(f,t0-6,t0+4)+1e-3,hide=f<t0-6)
             for j,g in enumerate(sg): d=(f-t0-36-9*j)/46.; kk=d%1; put(g,(x*(1-kk)+(GO[0]-.8+.4*j)*kk+.15*math.sin(6*kk+j),-1.35,ZM-.25-3.2*kk),s=.055*min(1,8*kk,6*(1-kk))+1e-4,hide=d<0)
-        for o,p,ph,t0 in IX: put(o,p+.10*A_([math.sin(f*.06+ph),0,math.cos(f*.05+ph)]),(0,ph+f*.02,0),s=ss(f,t0,t0+14)+1e-3,hide=f<t0)
+        for o,p,ph,t0 in IX: put(o,p+.10*A_([math.sin(f*.06+ph),0,math.cos(f*.05+ph)]),(0,ph+f*.02,0),s=.62*ss(f,t0,t0+14)+1e-3,hide=f<t0)

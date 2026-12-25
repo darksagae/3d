@@ -23,11 +23,11 @@ else:
     view=std((.3,-13.6,1.6),(0,0,-.35),fs=3.); ZT=1.75
     def colf(x,z,d): c=np.tile(A_([.93,.72,.62]),(len(x),1))*(1+.05*nz(np.column_stack([x,z]),2,3)+.03*nz(np.column_stack([x,z]),8,5))[:,None]; e=.55+.16*np.sin(x*2.6)+.08*np.sin(x*5.1+1); c=paint(c,(d<e),(.80,.50,.46)); cs=np.abs(np.sin(x*9+np.floor(d*9)*1.6))*np.abs(np.sin(d*28)); c=paint(c,(d<e)*(cs<.16)*.35,(.62,.32,.32)); c=paint(c,np.exp(-((d-e)/.035)**2)*.7,(.55,.26,.34)); c=paint(c,(d<.09),(.97,.84,.74)); return paint(c,.30+0*x,(.96,.78,.30))
     section((-7,7),lambda x,y:ZT+.07*np.sin(x*1.7)*np.cos(y*1.1)+.03*np.sin(x*4+y),-9.,colf,y=-1.1,back=5,topcol=(.96,.78,.60)); TB=Tube(x=(-7.5,7.5),z=-2.55,y=-1.95,wall=.13,m=F_('ti',(.80,.32,.28),bump=.3)); TB.set(lambda x:.72+0*x); RB_=LoopRed(6,(-6,6),(-2.0,-1.75),(-2.85,-2.25),.40,120,4)
-    lp=bpy.data.lights.new('blu','AREA'); lp.energy=2600; lp.color=(.20,.42,1.); lp.size=7; lo=bpy.data.objects.new('blu',lp); scn.collection.objects.link(lo); lo.location=(0,-3.2,6.4); lo.rotation_euler=Vector((0,3.0,-5.)).to_track_quat('-Z','Y').to_euler()
+    lp=bpy.data.lights.new('blu','AREA'); lp.energy=1050; lp.color=(.20,.42,1.); lp.size=7; lo=bpy.data.objects.new('blu',lp); scn.collection.objects.link(lo); lo.location=(0,-3.2,6.4); lo.rotation_euler=Vector((0,3.0,-5.)).to_track_quat('-Z','Y').to_euler()
     ph=ball(glow('pho',(.10,.30,1.),2.0),2,(.55,.55,2.6)); PH=[(inst(ph),r.uniform(-3.6,3.6),r.uniform(-1.5,-1.2),r.uniform(),r.uniform(.4,3.)) for _ in range(54)]
     lm=beads(A_([[-.13,0,-.10],[-.08,0,.03],[.05,0,.08],[.14,0,-.05]])*.42/.30*.5,.095*.42,F_('lum',(.80,.93,.62),coat=.6),l=2); BR=[(inst(by),inst(lm),r.uniform(-3.2,3.2),r.uniform(-1.3,.75),r.uniform(),r.uniform(0,6,3)) for _ in range(44)]
     def frame(f):
         w=2*np.pi*f/120; RB_.go(f)
         for o,x,y,u,d in PH: k=(2*f/120.+u)%1; put(o,(x+.12*(k-.5),y,5.6-(3.7+d)*k),(0,-.03,0),s=.055*min(1,10*k,6*(1-k))+1e-4)
         for a,b,x,z,u,rt in BR:
-            k=(f/120.+u)%1; ch=ss(k,.36,.46); go=ss(k,.50,.76); fl=ss(k,.74,1.); p=A_([x,-1.34,z])+.05*A_([math.sin(w+rt[0]),0,math.cos(w+rt[1])]); q=A_([x*.8+.3,-2.05,-2.45+.25*math.sin(rt[2])]); p=p*(1-go)+q*go+A_([2.2*fl,0,0]); s=min(1,9*k)*(1-ss(k,.88,1.)); put(a,p,rt+A_([0,2*k,0]),s=s+1e-3,hide=ch>.5); put(b,p,(rt[0]*.2,rt[1]+2*k,0),s=1.15*s+1e-3,hide=ch<=.5)
+            k=(f/120.+u)%1; ch=ss(k,.36,.46); go=ss(k,.50,.76); fl=ss(k,.74,1.); p=A_([x,-1.34,z])+.05*A_([math.sin(w+rt[0]),0,math.cos(w+rt[1])]); q=A_([x*.8+.3,-2.05,-2.45+.25*math.sin(rt[2])]); p=p*(1-go)+q*go+A_([2.2*fl,0,0]); s=min(1,9*k)*(1-ss(k,.88,1.)); put(a,p,rt+A_([0,2*k,0]),s=1.35*s+1e-3,hide=ch>.5); put(b,p,(rt[0]*.2,rt[1]+2*k,0),s=1.5*s+1e-3,hide=ch<=.5)
