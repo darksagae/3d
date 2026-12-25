@@ -7,7 +7,7 @@ inst(tubedr(P,rad*K*.90,F_('bil',(.26,.30,.03),rough=.4,bump=.05,coat=.2),32),pa
 v,fc=ico(2); sb=F_('stn',(.035,.028,.025),rough=.45,bump=.5,nscale=9,coat=.3); SB=[data(v*(1+.28*nz(v,2.2,k))[:,None],fc,sb) for k in range(5)]; ST_=[]
 for i in range(30):
     for _ in range(300):
-        j=r.integers(9,29); a=r.uniform(-1.25,1.25); n=A_([math.sin(a),-.62*math.cos(a),-.62*math.cos(a)]); n/=np.linalg.norm(n); s=r.uniform(.085,.15); p=P[j]+n*(rad[j]*K*.93)
+        j=int(r.integers(12,28)); a=r.uniform(-1.3,1.3); t_=P[j+1]-P[j-1]; t_/=np.linalg.norm(t_); b1=A_([0,-.66,-.75]); b1-=t_*(b1@t_); b1/=np.linalg.norm(b1); n=b1*math.cos(a)+np.cross(t_,b1)*math.sin(a); s=r.uniform(.085,.15); p=P[j]+n*(rad[j]*K*.92)
         if all(np.linalg.norm(p-q)>.92*(s+t) for q,t,*_ in [(z_[1],z_[2]) for z_ in ST_]): ST_.append((inst(SB[i%5],par=e),p,s,40+r.uniform(0,85),r.uniform(0,6,3))); break
 BI=beads([[-.10,0,.03],[-.035,0,-.03],[.035,0,-.03],[.10,0,.03]],[.05]*4,F_('blr',(.95,.62,.06),rough=.35,coat=.5),l=2); BB=[(inst(BI),A_([-4.6-r.uniform(0,1.5),r.uniform(-4.4,-3.2),r.uniform(0,6.2)]),A_([r.uniform(-2.2,1.6),-1.6,r.uniform(1.8,4.4)]),r.uniform(0,1),r.uniform(0,6,3)) for _ in range(120)]
 view=std((.2,-17,1.0),(0,0,.35),fs=30)

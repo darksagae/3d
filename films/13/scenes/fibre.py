@@ -16,14 +16,14 @@ OB=[]
 for p,j,tw in sites:
     t0=26+abs(p[2])/(L*dz*1.25)*100+(0 if j<2 else 10+3.1*j)+r.uniform(0,9)
     if FT and (abs(p[2])>3.0*dz*1.25 or j>8): continue
-    q=r.uniform(-1,1,3); q[1]=abs(q[1])*.8-.15; q[:2]/=np.linalg.norm(q[:2])+.2; OB.append((mol(HS),p,t0,p*A_([1,1,1])+q*r.uniform(2.2,5.0)*A_([1,1.25 if q[1]>0 else .5,1]),tw,r.uniform(0,6,3)))
+    q=A_([r.uniform(-5.5,5.5),r.uniform(2.6,8.),r.uniform(-7,7)]); OB.append((mol(HS),p,t0,q,tw,r.uniform(0,6,3)))
 FRE=[]
-for i in range(150 if FT else 74):
-    p=A_([r.uniform(-4.2,4.2),r.uniform(-2.2,4.),r.uniform(-5.4,5.8)])
+for i in range(120 if FT else 46):
+    p=A_([r.uniform(-4.2,4.2),r.uniform(-1.6,1.4),r.uniform(-5.4,5.8)])
     if np.hypot(p[0]-.35*0,p[1])<1.35: p[0]+=1.9*np.sign(p[0]+1e-3)
     FRE.append((mol(HF if FT and i%2 else HS),p,r.uniform(0,6,3)))
 o2=O2(.055); OX=[(inst(o2),i,r.normal(0,1,3),r.uniform()) for i in range(90)]
-root=A_([0,0,.55]); T_=A_(Euler((0,TI,0)).to_matrix()); view=std((.8,-11.6,2.2),(0,0,.45),fs=1.6)
+fog(2.1,.60); root=A_([0,0,.55]); T_=A_(Euler((0,TI,0)).to_matrix()); view=std((.8,-11.6,2.2),(0,0,.45),fs=1.6)
 def frame(f):
     P=[]; sp=.006*f
     c,s_=math.cos(sp),math.sin(sp); Z=A_([[c,-s_,0],[s_,c,0],[0,0,1]])
