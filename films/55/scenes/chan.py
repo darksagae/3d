@@ -26,7 +26,7 @@ for a,b in EV:
 dn=dict(trpv='ibuprofen',lido='lidocaine',ket='ketamine')[MD]; dm=molecule(dn,(.32,.62,.92) if MD=='lido' else (.62,.36,.80),.135); DR=[inst(dm) for _ in range(6)] if MD!='trpv' else []
 gl=molecule('glu',(.98,.55,.10),.105); GU=[inst(gl) for _ in range(4)] if MD=='ket' else []
 view=std((.35,-11.6,1.5),(0,0,(-.15,-.05,.55)[('trpv','lido','ket').index(MD)]),fs=2.4); ht=cyc.area('heat',(0,-2.5,6),(0,0,.5),2.2,0,(1.,.30,.10))
-hw=[(inst(ball(see('hw',(1.,.40,.12),.05),3,(1,1,.10))),i) for i in range(5)] if MD=='trpv' else []
+hw=[(inst(ball(see('hw',(1.,.40,.12),.05),3,(1,1,.10))),i) for i in range(0)]
 def frame(f):
     k=op(f); opn(k); OU.go(f); IN.go(f); h=ss(f,14,52)*(1-ss(f,128,156)); ht.data.energy=900*h if MD=='trpv' else 0
     for o,i in hw: w=((f/60.+i/5.)%1); s=h*math.sin(np.pi*w); put(o,(0,.2,5.0-3.9*w),s=(max(1.7*s,.01),max(1.2*s,.01),max(.5*s,.01)),hide=s<.03)

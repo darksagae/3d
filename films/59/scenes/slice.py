@@ -37,6 +37,7 @@ if TBM:
     for i in range(46):
         t=q.uniform(-1,1); p=A_([t*34,YC-1.5-q.uniform(0,2.5),1534-5*abs(t)*1.2+q.normal(0,3.2)-(4 if abs(t)<.3 else 0)]); JL.append((inst(ball(jm,3,(1.25,.7,.85),b=.14,fr=3,seed=i)),W3(p[None])[0],q.uniform(3.4,7.2)*KK,20+60*(abs(t))+q.uniform(0,20)))
     INF=[(-24,1572,6.5),(27,1565,5.5),(-31,1557,4.)]
+LTOP=max(V[:,2].max() for o,V in LOW)-2*KK
 def frame(f):
     if TBM:
         j=ss(f,96,206); s=ss(f,70,150); C=c.copy()
@@ -44,5 +45,5 @@ def frame(f):
         C=paint(C,.45*ss(f,30,90)*np.exp(-((PZ-1534)/9.)**2)*(np.abs(PX)<42),(.72,.30,.20)); c0_[:]=C; glowset(0*PX); setv(fc,warp(.95*j,.35*j)); [put(o,p,s=r*max(ss(f,t,t+44),.01),hide=f<t) for o,p,r,t in JL]
     else:
         s=ss(f,30,150); d=ss(f,120,190); c0_[:]=paint(paint(c,.42*s*(glm>.3),(.78,.24,.20)),.35*s*(glm<=.3),(.70,.58,.66)); glowset(0*PX); setv(fc,warp(-.52*s,1.*s))
-        for o,V in LOW: W=V.copy(); W[:,2]-=8.5*KK*d; setv(o,W)
+        for o,V in LOW: W=V.copy(); W[:,2]-=8.5*KK*d*np.clip((LTOP-V[:,2])/(26*KK),0,1); setv(o,W)
     kit.look(c_,(-1.0,-19.6,1.0),(0,0,-.75),(0,0,1))
