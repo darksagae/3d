@@ -1,3 +1,3 @@
-# Film 6: When rhythm breaks
+# Film 06
 
-Status: being prepared by the main agent
+IN WORK (agent 1): script and fact check done, scenes next.
