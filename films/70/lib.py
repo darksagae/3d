@@ -58,3 +58,14 @@ def tubev(Q,r,m=19): T,S,N=frames(Q,(0,1,.2)); a=np.linspace(0,2*np.pi,m); retur
 def fem_c(n,m=19): t=np.repeat(np.linspace(0,1,n),m); a=np.tile(np.linspace(0,2*np.pi,m),n); c=np.tile(A_([.62,.42,.36]),(n*m,1)); g=np.exp(-((np.sin(a*1+t*60)*.5)/.30)**2)*sm((t-.06)/.05); c=paint(c,g*.95,(.07,.015,.015)); return paint(c,(t<.05)*1.,(.80,.62,.52))
 def cup(R,m): a=np.linspace(0,2*np.pi,30); pr=[(.02,.35),(.45,.32),(.78,.12),(.86,-.10),(1.02,-.14),(1.12,.02),(1.0,.36),(.62,.62),(.02,.70)]; return data(np.concatenate([np.column_stack([q*np.cos(a),q*np.sin(a),0*a+z]) for q,z in pr])*R,grid(len(pr),30),m)
 def eos(R=.3,seed=9,l=3): return Cell(R,seed,mem=F_('eom',(.86,.60,.56),bump=.3),cyt=F_('eoc',(.92,.70,.62),rough=.5),nuc=((-.32,.18,.28,.24,.3),(.30,.14,.27,.23,-.3)),gran=((F_('eog',(.86,.26,.10),rough=.3,coat=.5),44,.06,.085),),l=l)
+def leafv(Q,face,W,th,ns=33,rip=0.,ph=0.,cone=.0):
+    """flat worm along the line Q: broad leaf, thin edge, wavy rim; 'face' = the side we look at"""
+    n=len(Q); t=np.linspace(0,1,n); T=np.gradient(Q,axis=0); T/=np.linalg.norm(T,axis=1)[:,None]+1e-9; d=A_(face,float); D=d-T*(T@d)[:,None]; D/=np.linalg.norm(D,axis=1)[:,None]+1e-9; S=np.cross(T,D); w=np.sin(np.pi*np.clip(t,0,1)**.62)**.62
+    if cone: w=np.where(t<.13,.17*np.sqrt(np.clip(t/.05,0,1)),.17+(np.sin(np.pi*np.clip((t-.13)/.87,0,1)**.55*.97+.03)**.6)*.83*sm((t-.13)/.12))
+    w=np.maximum(w,.015); a=np.linspace(0,2*np.pi,2*ns); ca,sa=np.cos(a),np.sin(a); x=W*w[:,None]*ca[None]; z=th*np.sqrt(w)[:,None]*np.sign(sa)[None]*np.abs(sa)[None]**1.5; z=z+rip*np.sin(t[:,None]*22+ph)*np.abs(ca[None])**4*w[:,None]*np.sign(ca[None])*W
+    return (Q[:,None]+x[...,None]*S[:,None]+z[...,None]*D[:,None]).reshape(-1,3)
+def leafc(n,ns=33,body=(.44,.20,.11),gut=(.13,.045,.03),organs=True):
+    t=np.repeat(np.linspace(0,1,n),2*ns); a=np.tile(np.linspace(0,2*np.pi,2*ns),n); u=np.cos(a); fr=np.sin(a)>-.2; c=np.tile(A_(body),(len(t),1))*(1+.08*nz(np.column_stack([t*12,u*4]),1.2,4))[:,None]
+    br=np.abs(((t*13-np.abs(u)*2.4)%1)-.5)<.17; st=np.abs(np.abs(u)-.20)<.055; c=paint(c,(br*(np.abs(u)>.20)*(np.abs(u)<.93)+st)*(t>.12)*(t<.95)*.75,gut)
+    if organs: c=paint(c,(np.hypot((t-.27)/.05,u/.20)<1)*1.,(.86,.66,.34)); c=paint(c,(np.abs(u)<.15)*(t>.45)*(t<.8)*(.5+.5*np.sin(t*90+u*20)),(.84,.66,.50))
+    return paint(c,(np.hypot((t-.02)/.022,u/.6)<1)*1.,(.86,.62,.50))
