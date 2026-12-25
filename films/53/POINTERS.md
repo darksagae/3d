@@ -29,7 +29,7 @@ Positions are (x, y) as parts of the picture, from the top left corner, read by 
 - benzo: Diazepam in its own pocket, f 84-200 (.57, .37); GABA (.43, .35); Alpha is red, beta is blue, gamma is yellow.
 - barb: Phenobarbital (pink), down in the membrane, f 68-200 (.50, .55); No GABA, gate still open, f 155-200 (.50, .36).
 - flum: Diazepam, f 0-60 (.57, .37); Flumazenil (blue) takes its place, f 94-148 (.57, .37); Flumazenil leaves, f 172-200.
-- breath: Brainstem: the rhythm centre (.50, .25); Phrenic nerve (.42, .37); Diaphragm (.50, .80); Long pause, f 206-240 (.50, .60).
+- breath: Brainstem: the rhythm centre (.55, .22); Phrenic nerve (.58, .37); Diaphragm (.45, .65); Air through the nose, f 6-20 (.40, .22); Long pause, f 206-240 (.45, .50).
 - ssri: Serotonin (green), f 30-70 (.45, .47); Pump that takes it back, blue (.50, .41); SSRI, white, f 90-160 (.50, .43).
 - alco: Brake: GABA A (.13, .45); Accelerator: NMDA receptor, pink (.38, .42); Alcohol, white and red, f 60-220 (.50, .18); Brakes are taken inside, f 116-150 (.60, .80); More accelerators, f 170-220 (.62, .42).
 - storm: Calcium floods in, f 60-125 (.60, .72); Diazepam on the brake, f 155-190 (.18, .45); Calm again, f 180-240 (.50, .75).
