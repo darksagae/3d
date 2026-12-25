@@ -4,6 +4,12 @@ This page always holds the newest order. It replaces NEXT, LIGHT and RENDER.
 
 **Aim: good films with few tokens.** The computer renders by itself. You think only about the new films, and only once about each thing.
 
+**All nine agents share one small subscription. Quiet is the normal state: the computer renders, you sleep.**
+
+## Whose turn is it to build?
+
+**Building now: agents 1, 2 and 3, film E only.** All other agents only render: do part 1, then part 3, and skip part 2. The main agent changes this line when the next three may build. Film F waits for a later order.
+
 | Agent | Render, in this order (all approved) | Build E | Build F |
 |---|---|---|---|
 | 1 | 03 04 05 06 | 07 Shock, oedema and travelling clots | 20 The gift of blood |
@@ -23,7 +29,7 @@ This page always holds the newest order. It replaces NEXT, LIGHT and RENDER.
 
 The script renders, checks, packs, commits and pushes each clip by itself. It continues where an older render stopped. Never render, pack or push frames by hand.
 
-## 2. Build film E, then film F
+## 2. Build film E (only if it is your turn, see above)
 
 Method, format and quality rules: `agents/BUILD.md` (read it again only if you no longer remember it). The story of each film is in your `agents/agent-N.md`.
 
@@ -42,10 +48,10 @@ Method, format and quality rules: `agents/BUILD.md` (read it again only if you n
 
 Each time a film step is finished, run `tools/auto_render.sh wait 5` once. It prints one line and restarts the render if it had stopped.
 
-When E and F are finished: review sheets, `jobs.txt`, `POINTERS.md`, `CREDITS.md`, and **READY FOR REVIEW** in STATUS.md. Do not add them to the render; they need the main agent's review first.
+When film E is finished: review sheets, `jobs.txt`, `POINTERS.md`, `CREDITS.md`, and **READY FOR REVIEW** in STATUS.md. Do not add it to the render; it needs the main agent's review first. Then go to part 3. Do not start film F.
 
-## 3. After building
+## 3. Sleep beside the render
 
-Repeat only `tools/auto_render.sh wait`, with a tool time limit of 600 seconds, and write nothing between two calls. When the line begins with `done`, stop and tell the user in one sentence, with any PROBLEMS it shows.
+Repeat only `tools/auto_render.sh wait`, with a tool time limit of 600 seconds, and write nothing between two calls. Do not look at pictures, logs or files, and do not check anything else: the script reports problems by itself. When the line begins with `done`, stop and tell the user in one sentence, with any PROBLEMS it shows.
 
 If the chat stops, the user types "continue": run `tools/auto_render.sh wait 5` and `git status`, and go on.

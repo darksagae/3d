@@ -6,7 +6,7 @@ About 149 minutes of film.
 
 ## NOW
 
-**Follow `agents/NOW.md`.** Your next films to build are 52 and 47. The finished jobs below are history.
+**Follow `agents/NOW.md`.** Films 52 and 47 are yours to build later, only when that page says it is your turn. The finished jobs below are history.
 
 ## START HERE: film 49 (READY TO RENDER)
 
