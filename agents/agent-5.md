@@ -4,11 +4,9 @@ Branch: `agent-5`. You work only on this branch and only on the films below. Rea
 
 About 122 minutes of film.
 
-## NOW: finish building films 37 and 40 (films 34 and 38 are approved, rendering is arranged by the main agent)
+## NOW: render only
 
-**Read `agents/LIGHT.md` and follow it: finish building, do not render, use as little as possible.** `agents/NEXT.md` only explains the table of films. Films 34 and 38 are approved. Finish film 37 (The failing kidney), then film 40 (The long war with TB). Older jobs below are finished; do not repeat them.
-
-No repairs needed.
+All four of your films are approved. **Read `agents/RENDER.md` and nothing else.** Everything below is history.
 
 ## START HERE: film 39 (READY TO RENDER)
 

@@ -1,3 +1,5 @@
+**Finished. The current order is `agents/RENDER.md`.**
+
 # Light work order, 25 December: least usage, same quality
 
 This replaces `agents/NEXT.md`. Quality stays: the picture must match the voice, the anatomy must be right, the facts must have sources. What goes away is everything that costs usage without making the film better.
