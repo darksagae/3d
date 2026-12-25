@@ -4,9 +4,11 @@ Branch: `agent-3`. You work only on this branch and only on the films below. Rea
 
 About 121 minutes of film.
 
-## NOW: build film 23, then film 24
+## NOW: render films 23 and 24, and build films 21 and 27
 
-Read `agents/BUILD.md` and follow it. The older render and correction jobs below are finished and accepted; do not repeat them.
+Read `agents/NEXT.md` and follow it. Films 23 and 24 are approved. While they render in the background, build film 21 (Life and death of a cell), then film 27 (Enzymes, broken genes and repair). Older jobs below are finished; do not repeat them.
+
+**Repair before film 24, scene `jaw`:** two loose jaws look like dentures, not like a boy. Agent 9 built a see-through head in `films/67`. Copy the files you need (`git show origin/agent-9:films/67/...`) into `films/24`, put the jaws inside that head at the right size and place, make it a child, and let the swelling push out one side of the face, first at the jaw. Film 23 needs no repair.
 
 ## START HERE: film 22 (READY TO RENDER)
 
