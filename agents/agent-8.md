@@ -4,9 +4,13 @@ Branch: `agent-8`. You work only on this branch and only on the films below. Rea
 
 About 156 minutes of film.
 
-## NOW: build film 53, then film 56
+## NOW: render films 53 and 56, and build films 59 and 55
 
-Read `agents/BUILD.md` and follow it. The older render and correction jobs below are finished and accepted; do not repeat them.
+Read `agents/NEXT.md` and follow it. Films 53 and 56 are approved. While they render in the background, build film 59 (Infection reaches the brain), then film 55 (Pain and how to stop it). Older jobs below are finished; do not repeat them.
+
+**Repair before film 53, scene `breath`:** the diaphragm has a torn, jagged edge and hangs in a V, the windpipe is too short to reach the mouth, and the breath comes out beside the neck. Use the diaphragm of agent 5 (`git show origin/agent-5:films/38/...`, scene `lungs`): a smooth dome that moves down when breathing in. Put brain, airway and lungs inside the see-through body of agent 9 (`origin/agent-9:films/67`), and let the breath pass through the nose or mouth. Copy files into your own film folder.
+
+**Repair before film 56, scene `side`:** organs lying on a floor without a body look strange. Use the same see-through body, lying on its side, head tilted back a little, so that the tongue falls forward and the fluid runs out of the mouth. Keep the light pulses slow, as you did.
 
 ## START HERE: film 57 (READY TO RENDER)
 
