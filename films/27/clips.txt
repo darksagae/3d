@@ -1,0 +1,13 @@
+# clip scene env frames
+baby baby - 241
+lock enz MODE=lock 201
+rate enz MODE=rate 241
+block enz MODE=block 241
+leak leak - 221
+urea urea MODE=ok 241
+urea0 urea MODE=off 241
+astro astro - 241
+path path - 241
+aav aav - 241
+lnp lnp - 241
+edit edit - 221
