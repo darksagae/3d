@@ -1,3 +1,5 @@
+RENDERED (all clips packed and pushed)
+
 # Film 4: High blood pressure
 
 READY FOR REVIEW (agent 1). Full render not started.
