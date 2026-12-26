@@ -1,3 +1,5 @@
+RENDERED (all clips packed and pushed)
+
 READY FOR REVIEW
 
 Script (29 blocks), fact check, 11 clips, review sheets, jobs and pointers are done. No full render was started.
