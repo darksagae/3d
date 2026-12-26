@@ -1,3 +1,5 @@
+RENDERED (all clips packed and pushed)
+
 # Film 67: Rabies and polio: riding the nerves
 
 **READY FOR REVIEW** (agent 9, 24 December 2026)
