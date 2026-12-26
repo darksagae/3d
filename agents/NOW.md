@@ -1,4 +1,4 @@
-# The current order for every agent (25 December, midday)
+# The current order for every agent (26 December, morning)
 
 This page always holds the newest order. It replaces NEXT, LIGHT and RENDER.
 
@@ -8,7 +8,11 @@ This page always holds the newest order. It replaces NEXT, LIGHT and RENDER.
 
 ## Whose turn is it to build?
 
-**Building now: agents 1, 2 and 3.** All other agents only render: do part 1, then part 3, and skip part 2. The main agent changes this line when the next three may build.
+**Building now: agents 4, 5 and 6.** All other agents only render: do part 1, then part 3, and skip part 2. The main agent changes this line when the next three may build.
+
+- Agent 4: lengthen film 29. Agent 5: lengthen film 34.
+- Agent 6: lengthen film 45, then film 41, in the same turn. (Films 46 and 43 come in a later turn. The sudden belly fluid in `cirr` is hidden in the final edit.)
+- Agents 1, 2 and 3: the long versions of films 03, 09 and 23 are approved, very good work. Your extra clips are rendered after your four films, see part 1.
 
 ## Full-length films
 
@@ -31,11 +35,13 @@ The user wants long films, as planned: **the story decides the length, 4 to 30 m
 1. `git checkout agent-N && git pull --no-edit origin main`
 2. `tools/auto_render.sh start FILM FILM FILM FILM` with your four films.
 
+If it answers `already running`, leave it. **When the line begins with `done`, pull main and run `start` with the same films once more:** this renders the approved extra clips (`jobs_more.txt`) of the long versions. If it says `done` again, everything is finished.
+
 The script renders, checks, packs, commits and pushes each clip by itself. It continues where an older render stopped. Never render, pack or push frames by hand.
 
 ## 2. Make your films long (only if it is your turn, see above)
 
-Your four films were built too short. Bring them to their planned length, in render order, **one film per turn**: the first one now. New films E and F come after that, at full length from the start.
+Your four films were built too short. Bring them to their planned length, **one film per turn** unless the list above says otherwise. New films E and F come after that, at full length from the start.
 
 Minutes now → minutes planned (about 160 spoken words are one minute):
 
@@ -72,6 +78,6 @@ How to lengthen a film:
 
 ## 3. Sleep beside the render
 
-Repeat only `tools/auto_render.sh wait`, with a tool time limit of 600 seconds, and write nothing between two calls. Do not look at pictures, logs or files, and do not check anything else: the script reports problems by itself. When the line begins with `done`, stop and tell the user in one sentence, with any PROBLEMS it shows.
+Repeat only `tools/auto_render.sh wait`, with a tool time limit of 600 seconds, and write nothing between two calls. Do not look at pictures, logs or files, and do not check anything else: the script reports problems by itself. When the line begins with `done` also after the second `start` (part 1), stop and tell the user in one sentence, with any PROBLEMS it shows.
 
 If the chat stops, the user types "continue": run `tools/auto_render.sh wait 5` and `git status`, and go on.
