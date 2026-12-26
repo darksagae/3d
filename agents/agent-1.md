@@ -4,11 +4,9 @@ Branch: `agent-1`. You work only on this branch and only on the films below. Rea
 
 About 145 minutes of film.
 
-## NOW: render films 3 and 4, and build films 5 and 6
+## NOW
 
-Read `agents/NEXT.md` and follow it. Films 3 and 4 are approved. While they render in the background, build film 5 (Valves, heart muscle and the sac), then film 6 (When rhythm breaks). Older jobs below are finished; do not repeat them.
-
-No repairs needed.
+**Follow `agents/NOW.md`.** Films 7 and 20 are yours to build later, only when that page says it is your turn. The finished jobs below are history.
 
 ## START HERE: re-render one scene of film 2 (READY TO RENDER)
 
