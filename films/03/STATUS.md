@@ -1,3 +1,5 @@
+RENDERED (all clips packed and pushed)
+
 **LONG VERSION READY FOR REVIEW** (25 December 2026)
 
 - 65 blocks, 3004 words, about 19 minutes. The story is complete there, nothing was added only to reach 20.
