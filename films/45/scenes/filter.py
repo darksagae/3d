@@ -1,13 +1,13 @@
 # the wall of the kidney filter: blood above, windows, mesh, cells with feet below, urine at the bottom. 0-45 water passes, albumin stays. 45-150 the feet melt together, albumin leaks. 160-240 the feet grow back
-exec(open(HERE+'/lib2.py').read()); r=R3(8); view=std((.3,-13.6,1.6),(0,0,-.35),fs=2.8); X=np.linspace(-7.5,7.5,300); wv=lambda x:.10*np.sin(x*.9)
+exec(open(HERE+'/lib2.py').read()); r=R3(8); view=std((.3,-11.2,1.6),(0,0,-.10),fs=2.8); X=np.linspace(-7.5,7.5,300); wv=lambda x:.10*np.sin(x*.9)
 def slab(z0,h,m,y0=-1.2,y1=4.6,x0=-7.5,x1=7.5): x=np.linspace(x0,x1,160); y=np.linspace(y0,y1,14); A,B=np.meshgrid(x,y,indexing='ij'); obj(np.stack([A,B,z0+h/2+wv(A)],-1).reshape(-1,3),grid(160,14),m); obj(np.stack([A,B,z0-h/2+wv(A)],-1).reshape(-1,3),grid(160,14)[:,::-1],m); q=np.linspace(-h/2,h/2,8); A,B=np.meshgrid(x,q,indexing='ij'); obj(np.stack([A,0*A+y0-.02,z0+B+wv(A)],-1).reshape(-1,3),grid(160,8),m)
 em=F_('fen',(.88,.46,.38),bump=.3,coat=.3); WX=np.arange(-6.6,6.7,.95)
 for i,x in enumerate(WX): t=np.linspace(-1,1,30); [inst(tubedr(np.c_[x+.33*t,0*t+y,1.05+wv(x)+0*t],.15*np.sqrt(np.clip(1-np.abs(t)**6,0,1))+.02,em,12)) for y in (-1.15,-.3,.6,1.5,2.4)]
 slab(.60,.34,F_('gbm',(.90,.80,.52),bump=.6,nscale=9,coat=.15,mottled=.3)); gm=F_('gbmf',(.76,.62,.34),bump=.2)
 for i in range(46): x=r.uniform(-7,6.5); t=np.linspace(0,1,18); tube(np.c_[x+1.3*t,0*t-1.24,.60+wv(x+1.3*t)+.13*np.sin(t*r.uniform(4,12)+i)],.018,gm,6)
-FX=np.arange(-5.94,6.0,.66); fm=F_('pod',(.46,.62,.58),bump=.3,nscale=5,coat=.35); fm2=F_('pod2',(.56,.70,.54),bump=.3,nscale=5,coat=.35); v5,f5=ico(5); FT=[]
+FX=np.arange(-5.94,6.0,.66); fm=F_('pod',(.60,.80,.74),bump=.3,nscale=5,coat=.35); fm2=F_('pod2',(.74,.86,.66),bump=.3,nscale=5,coat=.35); v5,f5=ico(5); FT=[]
 for i,x in enumerate(FX): FT.append((obj(v5*1.,f5,fm if i%2 else fm2),x,i))
-for k,(x,R) in enumerate(((-2.4,1.25),(2.5,1.15))):
+for k,(x,R) in enumerate(((-3.5,1.1),(.0,1.2),(3.5,1.1))):
     c=Cell(R,30+k,mem=fm if k else fm2,cyt=F_('podc',(.74,.84,.78),rough=.55,bump=.3),nuc=((0,.02,.36,.34,0),),gran=((MI(),12,.05,.08),),l=5); c.at((x,-.3,-2.75))
     for j in range(5): a=x-1.45+.72*j; t=np.linspace(0,1,24); P=bez((x+(-.7+.35*j)*R,-.35,-2.0),(a,-.6,-1.3),(a,-.7,-.12),0)*0+np.array([bez((x+(-.7+.35*j)*R,-.35,-1.95),(a,-.6,-1.4),(a,-.7,-.10),q) for q in t]); inst(tubedr(P,.20-.08*t,fm if k else fm2,12))
 zi=F_('zip',(.96,.88,.70),coat=.4); ZP=[(inst(tubedr(np.c_[np.linspace(-.12,.12,8),0*np.linspace(0,1,8),0*np.linspace(0,1,8)],.022,zi,6),((FX[i]+FX[i+1])/2,-1.02+.0*j,.16+.09*j)),i) for i in range(len(FX)-1) for j in range(3)]

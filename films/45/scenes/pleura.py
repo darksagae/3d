@@ -7,11 +7,11 @@ rb=F_('rib',(.93,.86,.74),bump=.25,coat=.25)   # ribs, only at the sides, so tha
 for j in range(8):
     for sg in (-1,1): a=np.linspace(-.12,1.75,60); z=2.9-.93*j; Rx=3.15+.75*math.sin(min(1,(j+1.)/5)*np.pi/2); inst(tubedr(np.c_[sg*Rx*np.cos(a-.12),-.2+2.9*np.sin(a-.12),z+.55*np.sin(a)],.13,rb,10))
 hm=F_('hrt',(.66,.16,.14),bump=.3,coat=.5); v,fF=ico(5); obj(v*A_([1.05,.95,1.25])*(1+.05*nz(v,2,3))[:,None]+A_([.45,-1.0,-1.35]),fF,hm)
-fl=see('eff',(.95,.80,.30),.52,rough=.12,coat=.7); NA_,NH=90,40; FL=obj(np.zeros(((NA_)*(NH+14),3)),grid(NA_,NH+14),fl); nd=empty(); ml=F_('ndl',(.82,.85,.90),rough=.15,coat=1.); inst(tubedr(np.c_[np.linspace(0,2.6,20),0*np.linspace(0,1,20),0*np.linspace(0,1,20)],.045,ml,10),par=nd); gl=see('syr',(.88,.94,1.),.30,rough=.05,coat=1.); inst(tubedr(np.c_[np.linspace(2.5,4.6,20),0*np.linspace(0,1,20),0*np.linspace(0,1,20)],.32,gl,24),par=nd); ff=inst(tubedr(np.c_[np.linspace(0,1,20),0*np.linspace(0,1,20),0*np.linspace(0,1,20)],.27,F_('efs',(.95,.76,.22),coat=.7),24),(2.55,0,0),par=nd)
+fl=see('eff',(.95,.80,.30),.52,rough=.12,coat=.7); NA_,NH=90,40; FL=obj(np.zeros(((NA_)*(NH+14),3)),grid(NA_,NH+14),fl); nd=empty(); ml=F_('ndl',(.82,.85,.90),rough=.15,coat=1.); inst(tubedr(np.c_[np.linspace(0,1.15,20),0*np.linspace(0,1,20),0*np.linspace(0,1,20)],.045,ml,10),par=nd); gl=see('syr',(.88,.94,1.),.30,rough=.05,coat=1.); inst(tubedr(np.c_[np.linspace(1.1,2.9,20),0*np.linspace(0,1,20),0*np.linspace(0,1,20)],.32,gl,24),par=nd); ff=inst(tubedr(np.c_[np.linspace(0,1,20),0*np.linspace(0,1,20),0*np.linspace(0,1,20)],.27,F_('efs',(.95,.76,.22),coat=.7),24),(1.15,0,0),par=nd)
 def frame(f):
     br=.5-.5*math.cos(2*np.pi*f/50.); s=ss(f,6,122); tk=.16*ss(f,164,192); s=s*(1-tk); lv=-3.75+3.9*s
     for o,V in LL: c=A_([1.35,.3,1.7]); P=(V-c)*A_([1-.20*s,1-.16*s,1-.38*s])*(1+.02*br*(1-.8*s))+c+A_([-.22*s,0,.75*s]); setv(o,P)
     a=np.linspace(0,2*np.pi,NA_); zz=np.linspace(-4.1,lv,NH); rows=[]
     for z in zz: Rx=1.62*np.clip(1-((z+.3)/4.6)**4,.2,1); men=.40*np.exp(-(lv-z)/.25); rows.append(np.c_[2.02+(Rx+.04)*np.cos(a),.05+2.35*np.sin(a),z+0*a+.42*np.exp(-(lv-z)/.35)*np.clip(np.cos(a),0,1)**2])
     top=rows[-1]; [rows.append(top*(1-q)+A_([2.02,.05,lv])*q) for q in np.linspace(0,1,14)]; V=np.array(rows).transpose(1,0,2).copy(); B=base(V[...,0],V[...,1])+.03; V[...,2]=np.maximum(V[...,2],B); setv(FL,V.reshape(-1,3)); hide(FL,s<.02)
-    n=ss(f,128,152)-ss(f,193,212); put(nd,(2.75+3.8*(1-n),-1.75,-1.75),(0,0,-.25)); q=ss(f,162,192); ff.scale=(.03+1.6*q,1,1); hide(ff,q<.02); hide(nd,f<126)
+    n=ss(f,128,152)-ss(f,193,212); put(nd,(1.70+3.8*(1-n),-1.75,-1.75),(0,0,-.25)); q=ss(f,162,192); ff.scale=(.03+1.5*q,1,1); hide(ff,q<.02); hide(nd,f<126)
