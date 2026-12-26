@@ -1,0 +1,21 @@
+# the road through the body: foot vein (0-44), right heart and lungs (44-110), left heart and out (110-150), portal vein and liver (150-219)
+_s=open(ROOT+'/films/64/scenes/body.py').read(); _a=_s.index("G=organ('gut')"); exec(_s[:_a].replace("1.25,(len","1.15,(len"))
+exec(open(HERE+'/lib.py').read()); o_=lambda v,f,m:obj(A_(v,float)/100.+OFF,f,m); G=organ('gut'); Lg=organ('lungs'); D=np.load(ROOT+'/heart/heart_data.npz')
+lgm=see('lngs',(.86,.50,.46),.30,rough=.5,coat=.1); LU=[o_(Lg[k][0],Lg[k][1],lgm) for k in ('ll','rl','ru','lu','rm')]; HT=o_(D['wall_v'].astype(float)+D['C0'],D['wall_f'],see('hrts',(.72,.10,.08),.62,rough=.35,coat=.4))
+lvm=vmat('lvv',rough=.35,bump=.25,ns=7,coat=.35,mott=.12); lv=G['liv'][0]/100.+OFF; LV=cmesh('liv',lv,G['liv'][1],np.tile(A_([.46,.13,.08]),(len(lv),1)),lvm); lvm.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value=.72; o_(*G['spl'],F_('spl',(.40,.10,.14),coat=.3)); o_(*G['sto'],see('stoS',(.82,.50,.42),.45))
+vb=glow('vbl',(.20,.30,.62),.30); vr=glow('vrd',(.75,.12,.10),.30); vp=glow('vpt',(.45,.30,.62),.40)
+V1=sp([(.62,-1.6,.25),(.55,-.75,.9),(.70,-.85,2.4),(.76,-.80,4.6),(.72,-.85,7.4),(.35,-.75,8.8),(-.10,-.62,9.8),(-.16,-.66,11.2),(-.18,-.85,12.2),(-.14,-1.15,12.45)],240); V2=sp([(-.14,-1.15,12.45),(.02,-1.45,12.25),(.08,-1.38,12.8),(.02,-1.05,13.1)],80); PLR=[sp([(.02,-1.05,13.1),(g*.45,-.95,13.0),(g*.85,-.95,12.6+dz),(g*1.05,-.95+dy,12.1+1.6*dz)],70) for g,dz,dy in ((-1,.35,-.2),(-1,-.05,.1),(1,.35,-.2),(1,0,.15))]; PVR=[q[::-1]+A_([0,.10,-.12]) for q in PLR]
+V3=sp([(.02,-.95,12.98),(.20,-1.05,12.55),(.32,-1.35,12.15),(.12,-1.15,12.9),(.10,-.75,13.3),(.10,-.42,12.9),(.08,-.42,11.4),(.05,-.55,10.6),(.10,-.95,10.2)],160); V4=[sp([(.10,-.95,10.2),(.55,-1.3,9.7),(.95,-1.35,9.2)],50),sp([(.10,-.95,10.2),(.0,-1.45,9.6),(.1,-1.5,9.0)],50),sp([(.10,-.95,10.2),(-.6,-1.3,9.6),(-.95,-1.3,9.1)],50)]
+PO=[q[::-1]+A_([0,-.07,.06]) for q in V4]; PT=sp([(.10,-1.02,10.26),(.0,-1.05,10.7),(-.18,-1.10,11.05),(-.42,-1.12,11.25)],70); PB=[sp([(-.42,-1.12,11.25),p,q],50) for p,q in (((-.7,-1.2,11.4),(-.98,-1.25,11.3)),((-.55,-1.0,11.5),(-.8,-.85,11.62)),((-.1,-1.35,11.35),(.25,-1.5,11.35)),((-.6,-1.3,11.1),(-.85,-1.35,10.85)))]
+for q,ra,m in [(V1,.050,vb),(V2,.055,vb),(V3,.055,vr),(PT,.060,vp)]+[(q,.030,vb) for q in PLR]+[(q,.030,vr) for q in PVR]+[(q,.030,vr) for q in V4]+[(q,.034,vp) for q in PO+PB]: inst(tubedr(q+OFF,np.full(len(q),ra),m,10))
+PTH=[np.vstack([V1,V2,PLR[k%4],PVR[k%4],V3,V4[k%3],PO[k%3],PT,PB[k%4]]) for k in range(12)]; PTH=[np.column_stack([np.interp(np.linspace(0,1,900),np.r_[0,np.cumsum(np.linalg.norm(np.diff(q,axis=0),axis=1))]/np.linalg.norm(np.diff(q,axis=0),axis=1).sum(),q[:,i]) for i in range(3)]) for q in PTH]
+hot=glow('wrm',(.98,.90,.45),2.6); wm=ball(hot,3,(.075,.038,.038)); r=R3(5); W=[(inst(wm),k%12,r.uniform(0,1),r.normal(0,1,3)) for k in range(26)]
+def prog(f,q):   # fraction of the road at frame f : slow in the lung
+    d=np.r_[0,np.cumsum(np.linalg.norm(np.diff(q,axis=0),axis=1))]; d/=d[-1]; i1=int(np.argmin(np.linalg.norm(q-A_([-.14,-1.15,12.45]),axis=1))); L_=[np.linalg.norm(q-A_(p),axis=1).argmin() for p in ((.32,-1.35,12.15),)]; iL=L_[0]; iP=np.linalg.norm(q-PT[0],axis=1).argmin(); i2=i1+int((iL-i1)*.42); return np.interp(f,[0,46,62,108,122,152,166,196],[.0,i1/899.,i2/899.-.02,i2/899.+.03,iL/899.,iP/899.-.05,iP/899.,1.])
+AL.default_value=.26; setc(H,base); H.data.update()
+world(col=(.22,.18,.20),k=.9,bg=(.020,.014,.022)); cyc.area('k',(-8,-14,10),(0,0,1),6,2400,(1,.95,.9)); cyc.area('r',(9,8,6),(0,0,1),5,2200,(.70,.80,1)); cyc.area('f',(8,-14,-4),(0,0,0),9,850,(.86,.91,1)); c_=kit.camera(50); c_.data.dof.use_dof=False
+def frame(f):
+    for o,k,u,v in W:
+        q=PTH[k]; g=f-20*u; p=float(np.clip(prog(max(0,g),q),0,1)); i=int(p*899); T=q[min(899,i+4)]-q[max(0,i-4)]; T/=np.linalg.norm(T)+1e-9; e=ss(f,196,214); P=q[i]+.022*v+A_([.10*v[0],-.10,.10*v[2]])*e; Y=np.cross([.3,1,.2],T); Y/=np.linalg.norm(Y); basis(o,T,Y,np.cross(T,Y),P+OFF,1.+.35*e+.10*math.sin(f*.4+k)); o.hide_render=False
+    b=ss(f,190,219); setc(LV,np.tile(A_([.46,.13,.08])*(1+.25*b),(len(lv),1))); LV.data.update(); hb=1+.03*math.sin(f*2*np.pi/18)
+    z=ss(f,30,64); a=-.20+.42*f/219.; Dd=33.5*(1-z)+15.0*z-2.5*ss(f,150,190); T=lerp((0,0,-1.35),(0,0,3.6),z)+A_([-.1,0,-1.0])*ss(f,146,186); kit.look(c_,(Dd*math.sin(a),-Dd*math.cos(a),T[2]+1.6),tuple(T))
