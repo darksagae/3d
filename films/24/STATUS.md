@@ -1,3 +1,5 @@
+RENDERED (all clips packed and pushed)
+
 READY FOR REVIEW
 
 Agent 3. Script (33 blocks), fact check, 12 clips (1422 pictures), review sheets, `jobs.txt`, `POINTERS.md`. No full render started.
