@@ -18,10 +18,10 @@ XE=1.45; ZB=1.55; sp_=np.linspace(0,1,140); CC=[(XE-.1,7.6),(XE-.05,4.5),(XE-.35
 from scipy.interpolate import CubicSpline
 cs=CubicSpline(np.linspace(0,1,len(CC)),A_(CC))
 def low(j):   # lower oesophagus: from the windpipe (j 0) to the upper part (j 1), then down to the stomach
-    a=A_([XT+.62,-.95])*(1-j)+A_([XE,ZB-.25])*j; b=A_([.35,-1.0])*(1-j)+A_([XE,.4])*j; c=A_([1.25,-2.3])*(1-j)+A_([XE,-1.8])*j; d=A_([XE-.05,-7.8]); return ((1-p)**3)[:,None]*a+(3*(1-p)**2*p)[:,None]*b+(3*(1-p)*p*p)[:,None]*c+(p**3)[:,None]*d
+    a=A_([XT+.62,-.95])*(1-j)+A_([XE,ZB+.10])*j; b=A_([.35,-1.0])*(1-j)+A_([XE,.4])*j; c=A_([1.25,-2.3])*(1-j)+A_([XE,-1.8])*j; d=A_([XE-.05,-7.8]); return ((1-p)**3)[:,None]*a+(3*(1-p)**2*p)[:,None]*b+(3*(1-p)*p*p)[:,None]*c+(p**3)[:,None]*d
 def frame(f):
-    j=ss(f,164,190); cut=ss(f,152,164); jn=ss(f,186,200); fill_=ss(f,2,46)*(1-ss(f,142,156)); R=.62+.16*np.exp(-((7.2-5.6*p-2.6)/1.5)**2)*(1-.6*jn); Pz=7.2-(7.2-ZB)*p; Ru=R*np.sqrt(np.clip(1-np.clip((p-.90)/.10,0,1)**2*(1-jn),0,1)); UPP.go(np.c_[XE+0*p,Pz],np.maximum(Ru,.02))
-    L=low(j); Rl=(.34+.16*sm(p/.5))*1.+.12*jn*np.exp(-(p/.2)**2); pinch=(1-j)*0+cut*(1-jn); Rl=Rl*(1-.75*pinch*np.exp(-(p/.10)**2)); L=L+A_([.55*cut*(1-j),-.25*cut*(1-j)])*np.exp(-(p/.35)**2)[:,None]; LO.go(L,Rl,w=.12,y0=.02+.0*j)
+    j=ss(f,164,190); cut=ss(f,152,164); jn=ss(f,186,200); fill_=ss(f,2,46)*(1-ss(f,142,156)); R=.62+.16*np.exp(-((7.2-5.6*p-2.6)/1.5)**2)*(1-.6*jn)-.10*jn*sm((p-.75)/.25); Pz=7.2-(7.2-ZB)*p; Ru=R*np.sqrt(np.clip(1-np.clip((p-.90)/.10,0,1)**2*(1-jn),0,1)); UPP.go(np.c_[XE+0*p,Pz],np.maximum(Ru,.02))
+    L=low(j); Rl=(.34+.16*sm(p/.5))*1.+.17*jn*np.exp(-(p/.2)**2); pinch=(1-j)*0+cut*(1-jn); Rl=Rl*(1-.75*pinch*np.exp(-(p/.10)**2)); L=L+A_([.55*cut*(1-j),-.25*cut*(1-j)])*np.exp(-(p/.35)**2)[:,None]; LO.go(L,Rl,w=.12,y0=.02+.0*j)
     lev=ZB+.2+5.0*fill_
     for o,u_,x,y,s in SA:   # fills the bag, then runs over into the windpipe
         a0=4+34*u_; k=max(0,(f-a0)/16.); zt=ZB+.15+5.2*u_

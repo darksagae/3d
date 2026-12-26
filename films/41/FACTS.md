@@ -26,4 +26,26 @@ No lecture PDFs were attached. (T) = standard textbook knowledge that I did not 
 | Tobacco, alcohol, very hot drinks | PMC2584326 (smoking, Mulago); PMC5763498; IARC: very hot drinks "probably" cause it (T) | yes. In the Uganda Cancer Institute series 62 % used neither tobacco nor alcohol, so these are not the whole answer |
 | Late presentation; stent | Daily Monitor report quoting Mulago surgeons; PMC8348283 (Zambia) | yes |
 
-Left out, to keep to 8 minutes: caustic soda, pharyngeal pouch, scleroderma, iron deficiency web, tablets that burn, varices (film 46).
+
+## Long version, added 26 December
+
+| Claim in the script | Source | Sure? |
+|---|---|---|
+| Five pairs of cranial nerves, more than 25 pairs of muscles | (T) | yes |
+| Water test by teaspoon, then half a glass; stop if wet voice or cough | (T), close to the GUSS and Toronto tests; ESO-ESSD 2021 for early screening | yes. Use the test of your hospital |
+| Feeding tube: stomach if pH is 5.5 or less; blowing air is not safe | (T), NHS / NPSA rule | yes. X-ray if the pH is higher |
+| Chin tuck, thicker food, mouth care; most recover within about two weeks | (T); ESO-ESSD 2021 | yes. Evidence for thick fluids is moderate |
+| Pharyngeal pouch: food after hours, barium first, danger of piercing it, cut the gate | (T) | yes |
+| Achalasia: cancer risk is higher after years | ACG 2020 (above) | yes, the absolute risk is small |
+| Scleroderma: no wave, open gate | (T) | yes |
+| Pregnancy: antacid first, omeprazole considered safe; babies who spit and grow need no drug | (T) | yes |
+| Tablets that burn: doxycycline and others; full glass of water, upright for 30 minutes | Medsafe 1999 and 2003; PubMed 25003679; Pharmacy Times | yes |
+| Caustic soda: alkali goes deeper; no vomiting, no neutralising, no blind tube; clear mouth proves nothing | MSD Manual, Caustic ingestion; Stellenbosch guideline; PMC8051635 | yes |
+| Camera within one to two days; scar from the third week; many dilatations | PMC6983767 (12-24 h, average 15 dilatations); Stellenbosch (24-48 h); Bull WHO 87:950 | yes. Guidelines differ on the hour |
+| Oesophageal atresia about 1 in 3000-5000; tube stops and curls; early referral decides; high mortality in Uganda | PMC10757763; synapsesocial entry of a Ugandan cohort; core.ac.uk 478441048 | yes. Tube stops at about 10 cm (T) |
+| Iodine: healthy cells brown, cancer pale; six biopsies or more | (T) | yes |
+| Top layer only: remove through the camera; deeper: nodes | PMC9958251; PMC7369173 | yes |
+| Radiotherapy with chemotherapy can cure squamous cancer without operation in some | PMC9958251; PMC10999767 | yes |
+| Stent care | (T) | yes |
+
+Left out: iron deficiency web, diffuse spasm, pressure measurement in detail, staging, immune drugs for cancer, gut replacement of the oesophagus.

@@ -1,4 +1,8 @@
-READY FOR REVIEW
+LONG VERSION READY FOR REVIEW
+
+26 December: now about 24 minutes, 70 blocks, 3,800 words. 11 new clips, 1033 pictures in jobs_more.txt. The old clips are unchanged. New blocks, clips and labels: second part of POINTERS.md; sources: second part of FACTS.md. The new scene chole uses the approved scene tree as its base.
+
+First version:
 
 Built by agent 6, 25 December 2026. 29 blocks, about 8 minutes. 15 clips, 1239 pictures (jobs.txt). Not rendered in full.
 Open first: review/*.jpg, FACTS.md, POINTERS.md (which clip goes with which block).

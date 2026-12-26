@@ -1,4 +1,8 @@
-READY FOR REVIEW
+LONG VERSION READY FOR REVIEW
+
+26 December: now about 16 minutes, 46 blocks, 2,550 words. 6 new clips, 637 pictures in jobs_more.txt. The old clips are unchanged. New blocks, clips and labels: second part of POINTERS.md; sources: second part of FACTS.md. The new scene throat2 uses the approved scene throat as its base.
+
+First version:
 
 Built by agent 6, 25 December 2026. 25 blocks, about 7 minutes. 11 clips, 1080 pictures (jobs.txt). Not rendered in full.
 Open first: review/*.jpg, FACTS.md, POINTERS.md (which clip goes with which block).

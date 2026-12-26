@@ -34,3 +34,33 @@ Positions are x,y in per cent of the picture (0,0 = top left; 100,100 = bottom r
 - **battery**: battery with its double edge (50,44); windpipe with white rings (8,40); great artery (90,40); burn (50,42 at F 190).
 - **squam**: flat surface cells (15,33 at F 0); bottom cells (15,55); floor (15,60); cancer cells with big dark nuclei (50,45 at F 118); break through the floor (50,60 at F 145); lymph vessel (50,82); smoke and other harm = dark specks (50,15 at F 0-60).
 - **tumour**: tumour (55,45 at F 120); food stopped above it (50,28 at F 120); metal stent (50,48 at F 190); tea = brown drops from F 192.
+
+# Long version (26 December): new blocks
+
+script.py now has 46 blocks. The table above still holds for the old ones. New blocks, in order of the script:
+
+| Block (first words) | Clip and pictures |
+|---|---|
+| Five pairs of nerves | throat, loop |
+| Listen to the rhythm too | throat_stroke 40-160 |
+| Testing is simple | throat_stroke 0-100, slowly |
+| Until he is safe / Then help the muscles | ngt 0-120 / 120-190 |
+| In an old man / This is a pharyngeal pouch | pouch 0-130 / 100-210 |
+| It is a treatment, not a cure | achal 186-240 |
+| There is also a disease that does the reverse | reflux 14-96 |
+| Two groups need calm words | reflux 0-60 |
+| One more thing makes swallowing painful / Doxycycline is the classic | pill 0-130 / 124-220 |
+| Now the children / What must you not do / A camera should look | caustic 0-60 / 30-95 / 95-215 |
+| And one child cannot swallow / Pass a soft tube | baby 0-94 / 94-225 |
+| The camera shows it / If it is still only | scope 0-88 / 88-200 |
+| For squamous cancer | tumour 80-140 forward and back |
+| A stent needs some care | tumour 186-240 |
+
+## Labels, new clips
+
+- **ngt**: tube = yellow; nose (35,21); behind the voice box (62,56); oesophagus (62,80); windpipe (45,80) stays free; food flows from F 128.
+- **pouch**: tongue (20,30); voice box (35,55); windpipe (35,80); upper gate and oesophagus (57,65); pouch (66,58 at F 100); food in it from F 45; cut F 142-170.
+- **pill**: capsule (57,48 at F 45); great artery (88,50); ulcer (58,48 at F 124); water = blue from F 148.
+- **caustic**: caustic soda = white drops; dead lining = grey-white F 20-60; raw wall = red F 60-95; scar (50,45 at F 156); dilator = blue from F 166.
+- **baby**: windpipe with rings (30,25); two main branches (15,75 and 45,75); lungs behind them; blind bag of the oesophagus (72,20); lower part, coming out of the windpipe (65,65); acid = yellow; saliva = pale bubbles; tube curled in the bag F 110-140; ends joined from F 200.
+- **scope**: camera (50,12); flat early cancer (45,55); brown = healthy lining after iodine, from F 60; pale island = cancer; blister F 92-120; cut F 122-154; piece lifted out from F 160.

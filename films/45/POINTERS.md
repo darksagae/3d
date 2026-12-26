@@ -43,3 +43,45 @@ Positions are x,y in per cent of the picture (0,0 = top left; 100,100 = bottom r
 - **factory**: blood (50,15); cell membrane (50,29); bubbles with albumin (60,37); Golgi = packing station (70,50); folded sheets = rough ER (50,75), dots = ribosomes, albumin = blue inside.
 - **factory_il6**: interleukin six = pale yellow (50,12); its receptor = teal (26,26 and 47,26); C reactive protein = orange rings (35,35 at F 170); fibrinogen = gold rods (52,38 at F 170).
 - **run** at F 160: lanes: normal (22,28), nephrotic (49,28), myeloma (77,28). Left lane from below: albumin (22,69), alpha one (22,61), alpha two (22,55), beta (22,48), gamma cloud (22,36). Middle: alpha two strong (49,55). Right: the sharp myeloma band (77,38).
+
+# Long version (26 December): new and moved blocks
+
+script.py now has 70 blocks. The table above still holds for the old ones. New blocks, in order of the script:
+
+| Block (first words) | Clip and pictures |
+|---|---|
+| Esther noticed it first | leak, loop (yellow on blue albumin) |
+| Follow that drop / A small part of it | colon, loop 0-118 |
+| There is also a harmless way (Gilbert) | hepato, loop, point at the enzyme |
+| Bile has a second job / The claws catch / A newborn has almost no | vitk 0-70 / 70-160 / 0-70 slowly |
+| Yellow on the first day / The Coombs test | antib 0-90 / 90-170 |
+| Do not judge the level | light, loop |
+| And there is one yellow baby / So every baby | atresia 0-112 / 112-220 |
+| Ultrasound finds a stone | stone 140-200, forward and back |
+| Then the pain moves to the middle | stuck 150-240 |
+| The duct is open / The surgeon looks / The gallbladder comes away | chole 0-10 slowly / 10-134 / 134-200 |
+| Between the two beds / At a normal dose / On the first day / By vein | para 0-60 / 20-140 / 100-160 / 145-216 |
+| The height of the ALT | hepato, loop, point at ALT |
+| So remember the picture (liver failure) | factory, loop |
+| Albumin is only one / In some people | serpin 0-170 / serpin_stick 0-150 |
+| Others are carriers | factory, loop |
+| Go down into one / In Moses / And albumin does not leave alone / First we looked / His mother learned | filter 0-46 / 46-130 / 90-160 / 130-240 / 200-240 forward and back |
+| Two more follow | factory_il6 110-200 |
+| If the whole gamma cloud | run 128-160, held |
+| And always count / If it is simple cirrhosis | leak_infl 50-160 / leak_low 60-160 |
+| Fluid around the lung / Pressure means the heart | pleura 0-125 / 125-200 |
+| The last fluid / So when it is cloudy / If the cells are lymphocytes | csf 0-60 forward and back / 60-200 / 150-200 forward and back |
+| Do you see the pattern | leak, loop |
+
+## Labels, new clips
+
+- **colon**: bacteria = coloured rods (35,40); bilirubin green at the left, yellow in the middle, brown at the right; white rings = sugar acids; stool (88,52); wall with glands (50,68); blood vessel (50,85).
+- **vitk**: clotting factor = blue (52,28); enzyme = violet; vitamin K = yellow; claws = red; calcium = white; platelet membrane (50,66 to 70); the second factor, without claws, passes from F 85.
+- **antib**: antibodies of the mother = violet Y; red cells of the baby; macrophage of the spleen (50,66); bilirubin = yellow, from F 110.
+- **atresia**: liver, cut (50,15), green from F 60; small bile ducts (50,18); big bile duct (50,60), closed at F 112; loop of gut joined to the liver (50,60 from F 172).
+- **chole**: gallbladder with stones (38,58); cystic duct (57,38) and artery, red (50,36), each with clips; big bile duct (62,45), stays whole; gallbladder leaves from F 136.
+- **para**: paracetamol = white; tag = pale ring; poison = red; glutathione = green; mitochondria = brown ovals with folds; acetylcysteine = blue, from F 146.
+- **serpin**: elastase = red; elastic fibres = gold (50,75); neutrophil (15,52); alpha one antitrypsin = blue with a yellow loop; air sac behind (52,22). **serpin_stick**: grey traps in chains, inside the folded sheets of a liver cell; the few good ones = blue.
+- **filter**: blood (50,15); lining with windows; mesh = yellow band; feet and slits just below it; podocytes = pale cells; urine space (50,75); albumin = blue, leaks from F 64.
+- **pleura**: seen from the front, so the patient's left is on the right. Fluid = yellow (80,60); lung pushed up (75,40); heart (58,50); needle F 128-212.
+- **csf**: fluid (50,25); tight cells with yellow zips (50,55); blood (50,72); glucose = white rings; bacteria = green rods from F 62; neutrophils from F 90; albumin in the fluid from F 100.
