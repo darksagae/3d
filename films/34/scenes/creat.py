@@ -20,7 +20,7 @@ gd=ball(glow('gold2',(1.,.50,.03),.9),2); GO=[(inst(gd),i%12,(i//12)/4.) for i i
 view=std((.4,-11.8,1.9),(0,0,.95),fs=24)
 def frame(f):
     cy=2*np.pi*f/60.; fr=frac(f)
-    for i,(e,lv,dd) in enumerate(G): s=ss(f,TD[i],TD[i]+18); big=1+.24*ss(1-fr,.05,.5)*(TD[i]>900 or s<.02); put(lv,s=max((1-.35*s)*(big if s==0 else 1.0*(1-s)+1*s),1e-3)*(1.02 if s<1 else .6)); put(dd,s=.55+.35*s,hide=s<=0)
+    for i,(e,lv,dd) in enumerate(G): s=ss(f,TD[i],TD[i]+18); big=1+.24*ss(1-fr,.05,.5)*(TD[i]>900 or s<.02); put(lv,s=max((1-.35*s)*(big if s==0 else 1.0*(1-s)+1*s),1e-3)*1.02,hide=s>=1); put(dd,s=.55+.35*s,hide=s<=0)
     for o,x,y,z,ph in RB: put(o,((x+6+12*f/120.)%12-6,y,z),ph+A_([0,.0,0]))
     for o,x,y,z,ph,t in T_:
         w=x+6+12*f/120.; w0=x+6+12*t/120.; sh=t<0 or math.floor(w/12)>math.floor(w0/12); put(o,(w%12-6,y,z+.04*math.sin(cy+ph[0])),ph,s=1.,hide=not sh)
