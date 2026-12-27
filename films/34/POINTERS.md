@@ -30,6 +30,3 @@ Positions are x, y as a share of the picture (0,0 = top left). Left and right ar
 - **water:** aquaporin (blue) .45,.52 at 60 to 243 · bubble with channels .50,.67 at 0 to 15 · ADH (pale pink) .33,.84 on its receptor (green) · blood and salty tissue .50,.90
 - **bladder:** ureter .12,.25 · wave with a drop .11,.27 at 25 · slanting tunnel .29,.55 · jet .43,.55 at 25 · bladder muscle .22,.40 · sphincter .43,.70
 
-## Script block to picture
-
-Blocks 0 to 28 name their clip in `script.py`. For **nephron**: block 3 whole loop, block 9 frames 10 to 72, block 13 frames 72 to 110, block 18 frames 110 to 160, block 27 whole loop. For **glom** block 6, **barrier** block 8, **prox** blocks 11 and 12, **tal** blocks 15 to 17, **dct** block 20, **cd** blocks 22 and 23, **water** block 25 and **bladder** block 26, use the one-time part, then hold its end.
