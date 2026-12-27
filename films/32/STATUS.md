@@ -1,3 +1,5 @@
+RENDERED (all clips packed and pushed)
+
 # Film 32: A new kidney
 
 READY FOR REVIEW
