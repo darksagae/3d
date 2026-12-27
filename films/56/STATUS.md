@@ -1,3 +1,5 @@
+RENDERED (all clips packed and pushed)
+
 READY FOR REVIEW
 
 Agent 8 wrote the script (28 blocks, about 8 minutes), `FACTS.md`, 10 scene files giving 17 clips, `review/`, `jobs.txt` and `POINTERS.md`. The full render has not been started.
