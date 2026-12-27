@@ -25,3 +25,19 @@ Notes for the edit
 - axis: only one vessel each way is drawn. In the body, both hormones travel in the whole blood stream.
 - Blocks 13, 19, 22 and 24 speak of signs in the whole person. No person is shown; the gland or cell stays on screen.
 - papillary: the lymph channel is drawn right under the stalks. In the body it lies deeper in the gland.
+
+## Long version (blocks counted from 0 in the new script.py)
+
+The "Blocks" column above uses the old numbers; the clip name in each script line is what counts.
+
+| Clip | Blocks | Frames to use | Labels |
+|---|---|---|---|
+| scan | 13, 14 | 13: 0 to 112. 14: 125 to 239 | Healthy glow 0 to 50. Graves, all bright, 85 to 112. Hot nodule, patient's right lobe (22, 50), 142 to 172. Cold nodule, same place, from 205 |
+| burst | 19, 20 | 19: 0 to 160. 20: 120 to 239 | Broken wall (72, 48) from 60. Hormone running out. Macrophages, violet. Empty pool |
+| radio | 26, 27, 48 | 26: 0 to 239. 27: 150 to 239. 48: 0 to 150 | Radioactive iodine, yellow-green. Rays, thin light lines, from 60. Dying cells from 84. Scar ring from 140 |
+| behind | 28, 29 | 28: 0 to 100. 29: 60 to 239 | Seen from BEHIND: the patient's left is on the left. Nerve to the vocal cord, pale yellow (43, 70) and (62, 70). Parathyroid glands, ochre, four. Gullet, see-through, in front of the windpipe rings. Thyroid artery, red. The gland is taken away from 105 |
+| crossing | 38, 39 | 38: 0 to 105. 39: 115 to 239 | T4, yellow and violet. Antibody, red Y. Child's vessel inside the finger of the placenta |
+| wire | 41, 42 | 41: 0 to 239. 42: 170 to 239 | Left: with hormone. Right: without. Signals, white, from 172 |
+| medull | 46 | 0 to 239 | C cells, blue-violet, at the edge of the follicles. Calcitonin, light blue. Nests from 60. Amyloid, pink, between the nests |
+
+Old clips in new blocks: nucleus 6: 0 to 60. axis 9: 170 to 239. goitre 15: 110 to 200. graves 31, 32: 130 to 239 (the yellow-green drug on the peroxidase stands for propylthiouracil here). hashi 36: 130 to 200. follicular 47: 45 to 200.
