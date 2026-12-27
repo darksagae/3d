@@ -71,3 +71,58 @@ Positions are x %, y % of the picture, from the top left corner, read off the re
 | ulcer | hole | narrow channel at the bottom, 55, 75 |
 
 `kinds` is used for two blocks: start the first at f 0 and the second (sugar) at about f 160. `antibody` is used for two blocks: start the second at about f 90.
+
+## Clips of the long version (jobs_more.txt)
+`stomach` is the scene of film 42, `fever` of film 22, `thymus` of film 30, rendered again into this film. `stomach` loops (0 to 119).
+
+| Clip | Label | Where |
+|---|---|---|
+| stomach | stomach | 68, 45 |
+| stomach | way out to the small intestine | 40, 57 |
+| family | stem cell | 50, 14 |
+| family | lymphoid road / myeloid road | 20, 30 / 69, 30 (from f 60) |
+| family | T cell / B cell / natural killer cell | 11, 46 / 11, 62 / 12, 77 (from f 130) |
+| family | neutrophil / monocyte | 44, 46 / 82, 47 (from f 145) |
+| family | eosinophil / basophil | 45, 63 / 82, 63 (from f 165) |
+| family | red cells / platelets | 44, 80 / 82, 80 (from f 180) |
+| toll | endotoxin | orange fringe of the germ, 25, 16 (from f 52) |
+| toll | Toll like receptor four | blue pair, 27, 32 |
+| toll | Toll like receptor five | orange pair, 75, 32 |
+| toll | tail of the germ | 70, 21 (from f 52) |
+| toll | NF kappa B | orange and yellow, 32, 58 (f 0 to 80); on the DNA 45, 84 (from f 180) |
+| toll | alarm signals | coloured, 50, 25 (from f 170) |
+| iga | plasma cell | 24, 76 (from f 60) |
+| iga | carrier | violet, on the lower side of the cells, 50, 63 |
+| iga | antibody pair in its bubble | 38, 50 (from f 110) |
+| iga | antibody with a piece of the carrier | turquoise with violet, 50, 22 (from f 200) |
+| vacuole | bubble with typhoid | 58, 57 |
+| vacuole | needles | pale blue, 75, 57 (f 40 to 110) |
+| vacuole | lysosome | violet balls, 23, 48 |
+| vacuole | T H one cell | 23, 22 (from f 130) |
+| vacuole | interferon gamma | green, 33, 34 (from f 140) |
+| spread | Peyer patch | 35, 87 |
+| spread | lymph nodes | 35, 73 |
+| spread | thoracic duct | pale vessel, 67, 30 |
+| spread | liver / spleen | 28, 42 / 80, 48 |
+| spread | bone marrow | vertebra, 45, 69 |
+| spread | gallbladder | 30, 60 (germs from f 170) |
+| vdj | V / D / J pieces | blue 44, 22 / yellow 44, 47 / green 44, 68 (f 0) |
+| vdj | RAG | pink pair, 40, 50 (from f 32) |
+| vdj | piece that is cut out | ring on the right, 65, 50 (f 170) |
+| vdj | extra letters | small lights at the joints, 44, 50 (from f 200) |
+| thymus | teacher cell | 22, 24 and 78, 36 |
+| thymus | young T cell | 45, 14 (f 0) |
+| thymus | vessel through which they leave | 50, 80 |
+| baby | mother's blood | 50, 15 |
+| baby | immunoglobulin M, stays outside | pink star, 45, 12 |
+| baby | immunoglobulin G | golden Y, 45, 45 |
+| baby | carrier (neonatal Fc receptor) | blue, below the Y in a bubble, 37, 53 |
+| baby | blood of the child | 50, 77 |
+| fever | thermostat (hypothalamus) | 37, 56 |
+| fever | signals in the blood | small dots, 43, 78 |
+| herd | first sick child | 47, 58 (f 0) |
+| herd95 | protected people | golden shells |
+| herd95 | newborn without a vaccine | white bundle, 21, 74 |
+| herd95 | the sick child | 50, 60 (f 0 to 110) |
+
+Where to start when a clip serves several blocks: `family` second block f 110, third f 180 (hold the end). `toll` second f 70, third f 160. `iga` first block (transport) f 100, second (they came home) f 0. `vacuole` first f 0, second f 105. `spread` first (the taxi) f 0; the spleen block f 130; the test, Widal and treatment blocks f 150 to 230, held. `vdj` second f 115. `thymus` second f 120. `baby` second f 80. Old clips used again: `killer` f 0 to 45 for interferon (no killer yet); `helper` f 196 for oral tolerance; `synapse` f 150 for the brake; `clone` f 60; `node` f 0 for the swollen gland; `vaccine` f 60 for adjuvant, doses and adrenaline (needle in muscle); `kinds` f 40 to 134 for heat and ice.
