@@ -27,3 +27,22 @@ Notes for the edit
 - beta: sugar is drawn above the cell for clarity. In the body it comes from the same capillaries.
 - Block 26 (semaglutide): no separate drug is drawn; use beta 90 to 145.
 - Blocks 24 and 16 use the same clip; the tablet must not be visible in block 16, so stop at 150.
+
+## Long version (blocks counted from 0 in the new script.py)
+
+The "Blocks" column above uses the old numbers; the clip name in each script line is what counts.
+
+| Clip | Blocks | Frames to use | Labels |
+|---|---|---|---|
+| glycogen | 8, 9 | 8: 0 to 45. 9: 20 to 239 | Glycogen tree, white (45, 32). Glucagon, violet (45, 81) from 40. Receptor, brown (45, 73). Cutting enzyme, blue, from 72. Sugar gate, green (12, 73). Blood below |
+| shrink | 22 to 25 | 22: 0 to 239. 23: 120 to 239. 24: 0 to 115. 25: 90 to 175 | Brain cell (30, 35). Water, blue. Blood vessel with sugar (50, 81). Cells small at 110, too large at 239 |
+| retina | 41, 42 | 41: 0 to 122. 42: 122 to 239 | Optic disc (67, 43). Centre of sight (34, 45). Red dots from 22, larger bleeds from 62, yellow deposits from 80. New vessels at the disc from 126. Blood in front of the retina (55, 53) from 198 |
+| kidney | 43, 44 | 43: 0 to 125. 44: 110 to 239 | Artery in (5, 40), wide from 70. Artery out (8, 52), wide from 190. Filter (58, 45). Albumin, green, from 72. Losartan, blue, from 126 |
+| incretin | 56, 57, 59 | 56, 57: 0 to 120. 59: 140 to 239 | L cell, green (38, 27). GLP-1, teal. Enzyme DPP-4, grey-blue, on the vessel wall (72, 82). Drug, teal with golden tail, from 130 |
+| baby | 61 to 63 | 61: 0 to 60. 62: 55 to 239. 63: 0 to 60 | Finger of the placenta (47, 60). Baby's vessel (33, 30). Mother's blood around it. Mother's insulin, amber, stays outside |
+| needle | 60, 64 to 66 | 60, 64: 0 to 239. 65: 110 to 239. 66: 0 to 60 | Skin (15, 28). Fat (15, 45). Muscle (50, 90). Insulin groups of six, orange, from 46. Capillary (20, 71) |
+| hypo | 68, 69 | 68: 0 to 165. 69: 100 to 239 | Nerve cell (45, 35). Signals, white, stop at 150 and come back from 190. Capillary (50, 80) |
+
+Borrowed clips, already approved: "43 sglt" = film 43, clip sglt. "23 foot" = film 23, clip foot (block 46: 0 to 150, block 47: 150 to 240). "02 art_grow" = film 02, clip art_grow.
+
+Old clips in new blocks: islet 11: 45 to 200; 12: 200 to 239 (killers present, beta cells gone); 36: 0 to 45. beta 14: 90 to 145; 34: 0 to 150. tubule 16: 62 to 145. keto 18, 20, 70: 100 to 200. fat 28, 29: 0 to 100 and 90 to 200. resist 31: 60 to 160. gate 33: 130 to 200. nerve 48: 85 to 145. vessel 51: 95 to 239. liver 53: 175 to 239. pancreas 38, 71: loop.

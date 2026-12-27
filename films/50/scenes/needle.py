@@ -18,7 +18,7 @@ view=std((.5,-13.0,1.6),(.0,0,.35),fs=2.8)
 def frame(f):
     tip=ZT+2.0-(ZT+2.0-.35)*ss(f,5,42)+(ZT+4.2)*ss(f,96,122); put(ND,(0,-1.18,tip),hide=False); hide(ND,f>121)
     for o,u,rt,v in RB: x=((u+f/170.)%1)*12-6; put(o,(x,-1.0+.05*v[1],float(cz_(x))+.05*np.clip(v[2],-1,1)),rt+f*.04)
-    g=ss(f,46,90); put(PO,s=max(1e-3,g*(1-.75*ss(f,125,235))),hide=g<=0)
+    g=ss(f,40,66); put(PO,s=max(1e-3,g*(1-.75*ss(f,125,235))),hide=g<=0)
     for o,h,j,d,u,v in MO:
         t=46+h/len(H)*36; q=ss(f,t,t+12); c=DP+A_([0,.05,.28])*(1-q)+(H[h][0]-DP)*q; p=c+d*q; tb=112+90*((h*.618)%1)+3*j; k=(f-tb)/58.
         if k>0:
