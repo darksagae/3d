@@ -1,0 +1,9 @@
+# upper end of a real thigh bone, sawn open: red marrow between the beams near the hip, yellow fat marrow in the shaft. 0..119 slow turn (loop)
+V,F=organ('bones')['fem']; zc=np.arange(560,850,10.); yc=A_([(V[np.abs(V[:,2]-z)<8][:,1].min()+V[np.abs(V[:,2]-z)<8][:,1].max())/2 for z in zc]); V=V.copy(); w_=1-sm((V[:,2]-690)/50); V[:,1]-=w_*(np.interp(V[:,2],zc,yc)+84.); C0=A_([-88,-78,740.]); K=1/17.5; YC=-84.; V1,F1=clipmesh(V,F,1,YC,1); k=(V1[:,2]>600); F1=F1[k[F1].all(1)]; e=empty(); o=obj((V1-C0)*K,F1,F_('bone',(.90,.82,.66),bump=.3,nscale=2.4,mottled=.18,coat=.2)); o.parent=e
+X,Z,H=capface([(V,F)],1,YC,(-146,-32),(560,846),(620,1300)); H=H[0]
+from scipy.ndimage import distance_transform_edt
+dx=X[1]-X[0]; D=distance_transform_edt(H)*dx; Xg,Zg=np.meshgrid(X,Z,indexing='ij'); sh=np.clip((Zg-690)/60,0,1); cw=1.8+4.0*(1-sh); q=R3(5); W1=np.hypot(Xg+150,Zg-742); W2=np.hypot(Xg+20,Zg-712); wv=sum(np.sin(Xg*q.normal(0,.17)+Zg*q.normal(0,.17)+q.uniform(0,6)) for _ in range(8)); t1=np.abs(np.sin(W1*.50+1.5*wv)); t2=np.abs(np.sin(W2*.54+1.5*wv+1)); th=.22; beam=np.maximum(sm((th-t1)/.10),sm((th-t2)/.10)); mar=np.clip((Zg-712)/40,0,1); beam=beam*mar; cort=sm((cw-D)/.8); B_=np.maximum(cort,beam)
+P2=np.column_stack([Xg.ravel(),Zg.ravel()]); lob=nz(P2,1.1,4); redd=sm((Zg.ravel()-700+9*nz(P2,.12,8))/34); m_=mix((.90,.66,.24),(.56,.055,.05),redd); m_=m_*(1+.10*lob)[:,None]; c=m_*(1-B_.ravel()[:,None])+A_([.94,.86,.70])[None]*B_.ravel()[:,None]; c=np.clip(c*(1+.04*nz(P2,.4,3))[:,None],0,1)
+dep=(1-B_)*.20; G=grid(620,1300); G=G[H.ravel()[G].all(1)]; PV=np.column_stack([(Xg.ravel()-C0[0])*K,(YC-C0[1])*K+.02+.55*dep.ravel()+.02*lob*(1-B_.ravel()),(Zg.ravel()-C0[2])*K]); fo=cmesh('face',PV,G,c,vmat('bf',rough=.42,bump=.25,ns=8,coat=.35)); fo.parent=e
+view=std((.3,-19.5,1.4),(-.1,0,.1),fs=30)
+def frame(f): e.rotation_euler=(0,0,.28*math.sin(2*np.pi*f/120))
