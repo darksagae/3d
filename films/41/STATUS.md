@@ -1,3 +1,5 @@
+RENDERED (all clips packed and pushed)
+
 LONG VERSION READY FOR REVIEW
 
 26 December: now about 16 minutes, 46 blocks, 2,550 words. 6 new clips, 637 pictures in jobs_more.txt. The old clips are unchanged. New blocks, clips and labels: second part of POINTERS.md; sources: second part of FACTS.md. The new scene throat2 uses the approved scene throat as its base.
