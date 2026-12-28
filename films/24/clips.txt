@@ -1,0 +1,13 @@
+# clip scene env frames
+sheet sheet - 241
+dna dna - 241
+ras ras - 241
+brake brake - 241
+hpv hpv - 241
+jaw jaw - 201
+burkitt burkitt - 241
+ball ball - 241
+invade invade - 241
+travel travel - 241
+liver liver - 221
+tcell tcell - 241

@@ -1,0 +1,21 @@
+# free radicals (red sparks) steal from the membrane fats; the damage runs from one to the next; the firemen (green) stop it once; then they run out and the membrane breaks. 0..240
+r=R3(9); view=std((.8,-13.2,4.6),(0,.4,.1),fs=2.2); M=Mem(x=(-4.6,4.7),y=(-1.3,4.6),h=.20,r=.105,th=.40); BM_=ball(F_('burnt',(.16,.055,.035),rough=.7,bump=.6,coat=.05),2); HD=[(o,x,y,z,u) for o,x,y,z,u in M.o if z==0 or (y<-1.2 and abs(z+.40)<.01)]; XY=A_([[x,y] for _,x,y,_,_ in HD]); BU=[inst(BM_) for _ in HD]; nj=nz(XY,1.6,3)
+S1,S2=A_([-1.5,.2]),A_([1.3,1.0]); D1=np.linalg.norm(XY-S1,axis=1)*(1+.16*nj); D2=np.linalg.norm(XY-S2,axis=1)*(1+.16*nj)
+rad=beads([[0,0,0],[.13,0,.05],[.05,.02,-.12],[-.11,0,.07]],[.10,.055,.05,.05],glow('rad',(1.,.16,.07),1.9),l=2); RA=[(inst(rad),r.uniform(0,2*np.pi),r.uniform(),r.uniform(.4,1.)) for _ in range(34)]
+gs=blob(F_('gsh',(.22,.68,.36),bump=.2,coat=.4),5,.17,3,l=3); gu=blob(F_('gsu',(.42,.42,.38),bump=.3,coat=.1),5,.17,3,l=3); GS=[(inst(gs),inst(gu),i/26*2*np.pi*2.6,.35+1.55*math.sqrt((i+.5)/26),r.uniform(),r.uniform(0,6,3)) for i in range(26)]
+mo=Cell(1.0,3,mem=F_('mito',(.62,.28,.14),bump=.35,coat=.3),cyt=F_('mitc',(.80,.52,.34),rough=.5,coat=.15),nuc=(),l=5,rough=.05,squash=(1.7,.8,.72),par=None); mo.at((-.3,.2,-3.1),(0,.1,0)); x_=np.linspace(-1.,1.,160); inst(tubed(np.column_stack([x_*1.45,0*x_-.30,.55*np.sqrt(np.clip(1-(x_*.98)**2,0,1))*np.sign(np.sin(x_*20))*np.abs(np.sin(x_*20))**.45]),.045,F_('mcr',(.62,.24,.10),coat=.35),8),(-.3,.2,-3.1),(0,.1,0))
+ox=O2(.10); OX=[(inst(ox),r.uniform(-2.5,2.5),r.uniform(),r.uniform(0,6,3),r.uniform(-1.6,-.6)) for _ in range(30)]; SP=[(inst(ball(glow('spk',(1.,.45,.12),2.),1)),r.uniform(0,2*np.pi),r.uniform(),k) for k in (0,1) for _ in range(26)]; fm=[(inst(BM_),r.normal(0,1,3),r.uniform(),r.uniform()) for _ in range(40)]
+CB=[blob(F_('cy%d'%(i%3),((.40,.28,.32),(.32,.28,.38),(.42,.34,.28))[i%3],bump=.2),6,.22,i,l=2) for i in range(9)]; [inst(CB[i%9],(r.uniform(-5,5),r.uniform(1.6,4.6),r.uniform(-6.5,-1.2)),r.uniform(0,6,3)) for i in range(90)]
+def frame(f):
+    w1=1.75*ss(f,46,104); w2=4.6*ss(f,166,236)**.9; hol=2.1*ss(f,192,239); wv=lambda x,y:.05*np.sin(x*1.4+f*.05)+.04*np.sin(y*1.7+f*.04); heal=ss(f,112,146)
+    H=lambda x,y,u:(np.hypot(x-S2[0],y-S2[1])*(1+.18*nz(np.column_stack([x,y]),1.6,3)+.10*((u[:,0] if np.ndim(u)>1 else u)-.5))<hol); M.go(wv,(lambda x,y,u:H(x,y,u)) if hol>.05 else None)
+    k1=sm((w1-D1)/.25)*(1-heal*sm((D1*1.0-(1.9-2.1*heal))/.3)); k2=sm((w2-D2)/.25) if w2>0 else 0*D2; K=np.maximum(k1,k2); Z=wv(XY[:,0],XY[:,1]); hh=H(XY[:,0],XY[:,1],A_([u[0] for *_,u in HD])) if hol>.05 else np.zeros(len(K),bool)
+    for o,(q,x,y,z,u),k,zz,h in zip(BU,HD,K,Z,hh): o.location=(x,y,z+zz); o.scale=(.105*(.6+.52*k),)*3; o.hide_render=bool(k<.02 or h)
+    for o,a,u,k in SP:   # the running edge glows
+        w,S,on=(w1,S1,ss(f,46,54)*(1-ss(f,100,114))) if k==0 else (w2,S2,ss(f,166,174)*(1-ss(f,228,239)*.0)); p=S+A_([math.cos(a),math.sin(a)])*w*(.93+.1*u); vis=on>0 and p[1]>-1.3 and abs(p[0])<4.6 and p[1]<4.5; put(o,(p[0],p[1],.14+float(wv(p[0],p[1]))),s=.06*on*(.6+.5*math.sin(f*.9+u*9))+1e-3,hide=not vis)
+    for i,(o,a,u,sp) in enumerate(RA):
+        k=((f-6)/64.-u); per=math.floor(k) if k>0 else -1; k=k%1 if k>0 else -1; tg=S1 if i%2 else S2; s0=A_([-.3+1.3*math.cos(a),-1.0,-3.0+.5*math.sin(a)]); e=A_([tg[0]*.9+.6*math.cos(a*3),-1.55,-.55]) if i%3 else A_([2.8*math.cos(a),-1.5,-.7]); q=s0+(e-s0)*sm(k)+A_([.18*math.sin(k*17+a),0,.10*math.cos(k*13+a)]); put(o,q,(f*.2,a,f*.13),s=min(1,6*max(k,0),5*(1-k))*ss(f,14,34)+1e-3,hide=k<0)
+    for o,g,a,q,u,rt in GS:
+        c=ss(f,84+22*u,118+22*u); used=ss(f,128+30*u,146+30*u); lv=ss(f,150+34*u,190+34*u); tg=A_([S1[0]+q*math.cos(a),max(-1.25,S1[1]+q*math.sin(a)),.32]); s0=tg+A_([-1.5+3*u,-.6,4.2+u]); p=s0+(tg-s0)*c+A_([1.5*(u-.5),-.4,4.5])*lv; put(o,p,rt+f*.02,s=max(1e-3,1-used),hide=c<=0 or used>=1); put(g,p,rt+f*.02,s=max(1e-3,used*.98),hide=used<=0 or lv>=1)
+    for o,x,u,rt,y in OX: k=(f/70.+u)%1; al=ss(f,0,12)*(1-ss(f,150,200)); p=A_([x*(1-.6*k),y,4.2-6.6*k]); put(o,p+A_([0,-.6*math.sin(np.pi*k),0]),rt+f*.04,s=min(1,8*k,5*(1-k))*al+1e-3,hide=al<=0)
+    for o,d,u,v in fm: k=ss(f,196+26*u,239+20*u); put(o,A_([S2[0]+d[0]*.7,S2[1]-1.2+.4*d[1],.1])+A_([d[0]*.5,-.5,1.2*(v-.4)*2])*k*1.3,s=.10*min(1,k*8)*(1-.3*k)+1e-3,hide=k<=0)

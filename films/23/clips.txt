@@ -1,0 +1,12 @@
+# clip scene env frames
+cut block MODE=cut 161
+plug plug - 181
+clean clean - 201
+sheet sheet - 201
+sprout sprout - 221
+helix helix - 241
+remodel remodel - 201
+close block MODE=close 201
+wide block MODE=wide 241
+keloid block MODE=keloid 161
+sore sore - 241
